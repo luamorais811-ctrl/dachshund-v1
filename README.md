@@ -39,6 +39,8 @@ Não há framework frontend, etapa de compilação nem `package.json`. O fronten
 .
 ├── server.py                    # Servidor web, endpoints, Gemini e persistência
 ├── requirements.txt             # Dependências Python do backend
+├── .python-version              # Fixa Python 3.12 no Render
+├── render.yaml                  # Blueprint Render em plano gratuito, sem disco
 ├── .env.example                 # Modelo sem chaves secretas
 ├── .gitignore                   # Exclui segredos, dados e caches
 ├── tests/
@@ -135,7 +137,9 @@ node --test tests/*.test.cjs
 
 ## 6. Deploy no Render
 
-Crie um **Web Service** conectado ao repositório GitHub. O projeto usa a raiz do repositório e executa o backend Python. Valores para copiar no formulário:
+O repositório já inclui `render.yaml` e `.python-version`. No painel Render, crie um Blueprint e conecte o repositório privado `luamorais811-ctrl/dachshund-v1`. Autorize o acesso desse repositório na integração GitHub do Render. O Blueprint usa a raiz do repositório, cria um Web Service gratuito e não configura disco nem chave Gemini.
+
+Se preferir criar o serviço manualmente em **New → Web Service**, use estes valores:
 
 - **Runtime:** Python 3.12 (compatível com a aplicação; não há dependência de Node para a execução).
 - **Root Directory:** deixar em branco, usando a raiz do repositório.
@@ -143,7 +147,9 @@ Crie um **Web Service** conectado ao repositório GitHub. O projeto usa a raiz d
 - **Start Command:** `python server.py`
 - **Health Check Path:** `/api/health`
 
-O servidor usa `HOST=0.0.0.0` por padrão e lê a porta `PORT` fornecida pelo Render. Configure no painel, como variável secreta, `GEMINI_API_KEY` se quiser habilitar caricaturas. Para `GEMINI_IMAGE_MODEL`, use o modelo escolhido e habilitado na sua conta; o código tem um padrão caso o campo não seja configurado.
+O arquivo `.python-version` seleciona Python 3.12. O servidor usa `HOST=0.0.0.0` por padrão e lê a porta `PORT` fornecida pelo Render. Configure `GEMINI_API_KEY` como variável secreta no serviço somente quando decidir ativar geração de caricaturas. Chamadas à Gemini podem ter custo por uso; defina limites e acompanhe o painel da sua conta. O Blueprint não recebe nem configura essa chave.
+
+Documentação oficial: [Blueprints](https://render.com/docs/blueprint-spec), [versões Python](https://render.com/docs/python-version), [Web Services](https://render.com/docs/web-services) e [limitações do plano gratuito](https://render.com/docs/free).
 
 ### Persistência e plano gratuito
 
