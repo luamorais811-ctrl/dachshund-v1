@@ -14,7 +14,8 @@
       quickPresets: { puppy: 'Filhote · 4m', young: 'Jovem · 1a 6m', adult: 'Adulto · 3a', senior: 'Sênior · 9a' },
       nameLabel: 'Nome do dachshund',
       namePlaceholder: 'Ex.: Amora',
-      birthLabel: 'Data de nascimento',
+      birthLabel: 'Data de nascimento (DD/MM/AAAA)',
+      birthPlaceholder: 'DD/MM/AAAA',
       remember: 'Lembrar neste dispositivo',
       rememberNote: 'Opcional. O nome e a data ficam apenas neste navegador; desmarque para não salvar.',
       calculate: 'Ver idade e fase agora',
@@ -173,9 +174,9 @@
       },
       errors: {
         name: 'Digite o nome do dachshund.',
-        birth: 'Informe a data de nascimento.',
+        birth: 'Informe a data de nascimento no formato DD/MM/AAAA.',
         future: 'A data de nascimento não pode estar no futuro.',
-        invalid: 'Confira a data de nascimento e tente novamente.'
+        invalid: 'Confira a data no formato DD/MM/AAAA (ex.: 15/03/2024).'
       },
       messages: {
         copied: 'Link copiado. Ele contém o nome e a data de nascimento.',
@@ -195,7 +196,8 @@
       quickPresets: { puppy: 'Puppy · 4m', young: 'Young · 1y 6m', adult: 'Adult · 3y', senior: 'Senior · 9y' },
       nameLabel: 'Dachshund’s name',
       namePlaceholder: 'e.g., Poppy',
-      birthLabel: 'Date of birth',
+      birthLabel: 'Date of birth (DD/MM/YYYY)',
+      birthPlaceholder: 'DD/MM/YYYY',
       remember: 'Remember on this device',
       rememberNote: 'Optional. Name and date stay in this browser only; leave unchecked to avoid saving.',
       calculate: 'Check age & stage now',
@@ -354,9 +356,9 @@
       },
       errors: {
         name: 'Enter the dachshund’s name.',
-        birth: 'Enter a date of birth.',
+        birth: 'Enter the date of birth as DD/MM/YYYY.',
         future: 'The date of birth cannot be in the future.',
-        invalid: 'Check the date of birth and try again.'
+        invalid: 'Check the date in DD/MM/YYYY format (e.g., 15/03/2024).'
       },
       messages: {
         copied: 'Link copied. It contains the dog’s name and date of birth.',
@@ -376,7 +378,8 @@
       quickPresets: { puppy: 'Cachorro · 4m', young: 'Joven · 1a 6m', adult: 'Adulto · 3a', senior: 'Sénior · 9a' },
       nameLabel: 'Nombre del dachshund',
       namePlaceholder: 'Ej.: Mora',
-      birthLabel: 'Fecha de nacimiento',
+      birthLabel: 'Fecha de nacimiento (DD/MM/AAAA)',
+      birthPlaceholder: 'DD/MM/AAAA',
       remember: 'Recordar en este dispositivo',
       rememberNote: 'Opcional. El nombre y la fecha se guardan solo en este navegador; déjalo sin marcar para no guardarlos.',
       calculate: 'Ver edad y etapa ahora',
@@ -535,9 +538,9 @@
       },
       errors: {
         name: 'Escribe el nombre del dachshund.',
-        birth: 'Indica la fecha de nacimiento.',
-        future: 'La fecha de nacimiento no puede ser futura.',
-        invalid: 'Comprueba la fecha de nacimiento e inténtalo de nuevo.'
+        birth: 'Indica la fecha de nacimiento en formato DD/MM/AAAA.',
+        future: 'La fecha de nacimiento no puede estar en el futuro.',
+        invalid: 'Revisa la fecha en formato DD/MM/AAAA (ej.: 15/03/2024).'
       },
       messages: {
         copied: 'Enlace copiado. Incluye el nombre y la fecha de nacimiento.',
@@ -648,6 +651,31 @@
     return localDateString(d);
   }
 
+  function maskBrazilianDate(raw) {
+    const digits = String(raw || '').replace(/\D+/g, '').slice(0, 8);
+    if (digits.length <= 2) return digits;
+    if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+    return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+  }
+
+  function formatForInputBR(value) {
+    if (!value) return '';
+    if (typeof calculator.formatDateBR === 'function') {
+      const formatted = calculator.formatDateBR(value);
+      if (formatted) return formatted;
+    }
+    return maskBrazilianDate(value);
+  }
+
+  function parseBirthToIso(raw) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) return null;
+    if (typeof calculator.normalizeToIso === 'function') {
+      return calculator.normalizeToIso(trimmed);
+    }
+    return /^\d{4}-\d{2}-\d{2}$/.test(trimmed) ? trimmed : null;
+  }
+
   function setLocale(nextLocale) {
     locale = ['pt', 'en', 'es'].includes(nextLocale) ? nextLocale : 'pt';
     const words = copy[locale];
@@ -699,6 +727,7 @@
       if (label) label.textContent = words.stageNames[item.dataset.ageStage];
     });
     if (elements.name) elements.name.placeholder = words.namePlaceholder;
+    if (elements.birth && words.birthPlaceholder) elements.birth.placeholder = words.birthPlaceholder;
     elements.sourceLinks.forEach(link => {
       const key = link.dataset.ageSource;
       if (words.sources[key]) link.textContent = words.sources[key];
@@ -952,7 +981,7 @@
       const sampleName = sampleNames[locale]?.[preset] || 'Amora';
       const sampleDob = dateMonthsAgo(monthsMap[preset] || 38);
       elements.name.value = sampleName;
-      elements.birth.value = sampleDob;
+      elements.birth.value = formatForInputBR(sampleDob);
       setStatus('');
       renderResult(sampleName, sampleDob, true);
       if (window.innerWidth <= 920) {
@@ -965,15 +994,21 @@
     event.preventDefault();
     const words = copy[locale];
     const name = elements.name.value.trim();
-    const birthDate = elements.birth.value;
+    const rawBirth = elements.birth.value.trim();
     setStatus('');
     if (!name) {
       setStatus(words.errors.name, 'name');
       elements.name.focus();
       return;
     }
-    if (!birthDate) {
+    if (!rawBirth) {
       setStatus(words.errors.birth, 'birth');
+      elements.birth.focus();
+      return;
+    }
+    const birthDate = parseBirthToIso(rawBirth);
+    if (!birthDate) {
+      setStatus(words.errors.invalid, 'invalid');
       elements.birth.focus();
       return;
     }
@@ -987,6 +1022,7 @@
       elements.birth.focus();
       return;
     }
+    elements.birth.value = formatForInputBR(birthDate);
     elements.quickButtons.forEach(b => b.classList.remove('is-active'));
     saveProfile(name, birthDate);
     renderResult(name, birthDate, true);
@@ -1039,17 +1075,22 @@
   elements.shareUrl.addEventListener('click', event => event.currentTarget.select());
   document.addEventListener('localechange', event => setLocale(event.detail?.locale));
 
-  elements.birth.max = localDateString();
+  elements.birth.addEventListener('input', event => {
+    const input = event.currentTarget;
+    const masked = maskBrazilianDate(input.value);
+    if (input.value !== masked) input.value = masked;
+  });
   setLocale(currentLocale());
 
   const params = new URLSearchParams(window.location.search);
   const linkedName = params.get('dogName');
   const linkedBirth = params.get('dogDob');
   if (linkedName && linkedBirth) {
+    const normalizedLinked = parseBirthToIso(linkedBirth);
     elements.name.value = linkedName.slice(0, 40);
-    elements.birth.value = linkedBirth;
-    if (elements.name.value && elements.birth.value) {
-      commitRender(elements.name.value.trim(), elements.birth.value, false);
+    elements.birth.value = normalizedLinked ? formatForInputBR(normalizedLinked) : maskBrazilianDate(linkedBirth);
+    if (elements.name.value && normalizedLinked) {
+      commitRender(elements.name.value.trim(), normalizedLinked, false);
       if (!elements.output.hidden) {
         document.querySelector('#idade')?.scrollIntoView({ behavior: 'instant', block: 'start' });
       }
@@ -1058,10 +1099,11 @@
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
       if (saved && typeof saved.name === 'string' && typeof saved.birthDate === 'string') {
+        const normalizedSaved = parseBirthToIso(saved.birthDate);
         elements.name.value = saved.name.slice(0, 40);
-        elements.birth.value = saved.birthDate;
+        elements.birth.value = normalizedSaved ? formatForInputBR(normalizedSaved) : maskBrazilianDate(saved.birthDate);
         elements.rememberCheckbox.checked = true;
-        commitRender(saved.name.slice(0, 40), saved.birthDate, false);
+        if (normalizedSaved) commitRender(saved.name.slice(0, 40), normalizedSaved, false);
       }
     } catch (error) { /* Ignore storage errors */ }
   }

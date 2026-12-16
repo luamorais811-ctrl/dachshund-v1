@@ -6,7 +6,9 @@ const {
   getLifeStage,
   getFocusKey,
   getDetailedMomentKey,
-  estimateHumanYears
+  estimateHumanYears,
+  normalizeToIso,
+  formatDateBR
 } = require('../public/age-calculator.js');
 
 test('birth date today starts at zero days', () => {
@@ -124,4 +126,17 @@ test('detailed moment windows and educational human-year estimates stay accurate
   assert.equal(estimateHumanYears(24), 24);
   assert.equal(estimateHumanYears(84), 44);
   assert.equal(estimateHumanYears(-1), null);
+});
+
+test('Brazilian DD/MM/YYYY date format is parsed, validated, and formatted accurately', () => {
+  assert.equal(normalizeToIso('15/03/2024'), '2024-03-15');
+  assert.equal(normalizeToIso('29/02/2024'), '2024-02-29');
+  assert.equal(normalizeToIso('31/02/2024'), null);
+  assert.equal(normalizeToIso('13/25/2024'), null);
+  assert.equal(formatDateBR('2024-03-15'), '15/03/2024');
+  assert.equal(formatDateBR('15/03/2024'), '15/03/2024');
+  const age = calculateAge('15/01/2020', '20/07/2025');
+  assert.equal(age.years, 5);
+  assert.equal(age.remainingMonths, 6);
+  assert.equal(age.daysSinceAnniversary, 5);
 });

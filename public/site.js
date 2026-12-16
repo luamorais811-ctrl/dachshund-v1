@@ -3,10 +3,31 @@
    Troque apenas os campos abaixo quando fechar com o canil comprador.
    ========================================================================== */
 const KENNEL_BRAND = {
-  name: 'Canil Casa Teckel',
-  shortTag: 'CONCIERGE DE FILHOTES · CANIL CASA TECKEL',
+  name: 'Canil Filhotes do Vale',
+  shortTag: 'CONCIERGE DE FILHOTES · CANIL FILHOTES DO VALE',
   whatsappDigits: '5511999990000', // Substituir pelo WhatsApp real do canil com DDI+DDD
   city: 'São Paulo & Entregas Assistidas no Brasil'
+};
+
+/* ==========================================================================
+   CONFIGURAÇÃO DA ABA EXCLUSIVA DE NUTRIÇÃO · ROYAL CANIN DACHSHUND
+   Troque os links de redirecionamento e o cupom padrão do canil abaixo.
+   ========================================================================== */
+const NUTRITION_PARTNER = {
+  brand: 'Royal Canin',
+  suggestedCoupon: 'FILHOTESDOVALE',
+  utmSource: 'canil-filhotes-do-vale',
+  products: {
+    puppy: {
+      url: 'https://www.royalcanin.com/br/dogs/products/retail-products/dachshund-puppy-3004'
+    },
+    adult: {
+      url: 'https://www.royalcanin.com/br/dogs/products/retail-products/dachshund-adult-3005'
+    },
+    wet: {
+      url: 'https://www.royalcanin.com/br/dogs/products/retail-products/dachshund-adult-wet-3006'
+    }
+  }
 };
 
 const menuButton = document.querySelector('.menu-toggle');
@@ -646,6 +667,142 @@ const guideCopy = {
   }
 };
 
+/* Aba Exclusiva Royal Canin — Nutrição Preparada + Redirecionamento + Cupom de Desconto */
+const royalNutritionCopy = {
+  pt: {
+    eyebrow: 'ABA EXCLUSIVA · ROYAL CANIN DACHSHUND',
+    badge: 'NUTRIÇÃO PREPARADA · PARCEIRO INDICADO',
+    title: 'Nutrição preparada para a coluna e o metabolismo do Dachshund.',
+    lead: 'Escolha a linha Royal Canin adequada à fase do seu cão, insira seu cupom de desconto abaixo e siga direto para a página oficial com o benefício pronto para uso.',
+    tabs: {
+      puppy: {
+        label: 'Filhote · até 10m',
+        title: 'Royal Canin Dachshund Puppy',
+        desc: 'Formulada para os primeiros 10 meses de crescimento rápido: aporte equilibrado de cálcio e fósforo para ossos curtos e coluna, além de suporte às defesas naturais.',
+        highlights: ['Suporte ósseo & articular', 'Croquete adaptado ao filhote', 'Digestão saudável e fezes firmes'],
+        cta: 'Ir para Royal Canin Filhote'
+      },
+      adult: {
+        label: 'Adulto · 10m+',
+        title: 'Royal Canin Dachshund Adult',
+        desc: 'Desenvolvida para proteger articulações e manter o peso magro ideal da raça, ajudando a reduzir a sobrecarga na coluna com croquete desenhado para a mandíbula longa.',
+        highlights: ['Proteção de ossos e coluna', 'Controle do peso ideal', 'Redução de tártaro e odor fecal'],
+        cta: 'Ir para Royal Canin Adulto'
+      },
+      wet: {
+        label: 'Patê Úmido',
+        title: 'Royal Canin Dachshund Wet (Patê)',
+        desc: 'Textura macia e altamente palatável para combinar com a ração seca (mix feeding), auxiliando na hidratação diária e na manutenção do tônus muscular.',
+        highlights: ['Alta palatabilidade', 'Hidratação complementar', 'Ideal para mix feeding controlado'],
+        cta: 'Ir para Royal Canin Úmido'
+      }
+    },
+    couponTitle: 'Espaço para cupom de desconto',
+    couponLabel: 'Digite ou aplique seu cupom de desconto',
+    couponPlaceholder: 'Ex.: FILHOTESDOVALE',
+    applyBtn: 'Aplicar cupom',
+    usePartnerBtn: `Usar cupom ${NUTRITION_PARTNER.suggestedCoupon}`,
+    copyBtn: 'Copiar código',
+    redirectWithCoupon: code => `Ir para a loja com cupom ${code}`,
+    statusApplied: code => `Cupom “${code}” aplicado ao redirecionamento. Cole no carrinho caso a loja solicite confirmação.`,
+    statusCopied: code => `Cupom “${code}” copiado! Pronto para colar no checkout.`,
+    statusEmpty: 'Digite um código de cupom ou toque no cupom sugerido do canil.',
+    disclaimer: 'Redirecionamento externo seguro. Consulte sempre o médico-veterinário para ajustar a porção diária ideal ao porte do seu Dachshund.'
+  },
+  en: {
+    eyebrow: 'EXCLUSIVE TAB · ROYAL CANIN DACHSHUND',
+    badge: 'TAILORED NUTRITION · PARTNER SELECTION',
+    title: 'Tailored nutrition for Dachshund spine and weight care.',
+    lead: 'Choose the Royal Canin Dachshund formula for your dog’s stage, enter your discount coupon below, and head straight to the official store page.',
+    tabs: {
+      puppy: {
+        label: 'Puppy · up to 10m',
+        title: 'Royal Canin Dachshund Puppy',
+        desc: 'Crafted for the first 10 months of rapid growth with balanced calcium and phosphorus for short limbs, spine support, and immune development.',
+        highlights: ['Bone & joint support', 'Puppy-adapted kibble', 'Digestive balance'],
+        cta: 'Go to Royal Canin Puppy'
+      },
+      adult: {
+        label: 'Adult · 10m+',
+        title: 'Royal Canin Dachshund Adult',
+        desc: 'Designed to support joint and spinal health while maintaining lean body condition, with an exclusive kibble shape for the dachshund’s elongated jaw.',
+        highlights: ['Joint & spine support', 'Lean weight maintenance', 'Dental & stool support'],
+        cta: 'Go to Royal Canin Adult'
+      },
+      wet: {
+        label: 'Wet Loaf',
+        title: 'Royal Canin Dachshund Wet',
+        desc: 'Soft, appetizing loaf crafted for mix feeding with dry kibble, supporting daily hydration and healthy muscle tone.',
+        highlights: ['High palatability', 'Extra hydration', 'Great for controlled mix feeding'],
+        cta: 'Go to Royal Canin Wet'
+      }
+    },
+    couponTitle: 'Discount coupon area',
+    couponLabel: 'Enter or apply your discount coupon',
+    couponPlaceholder: 'e.g., FILHOTESDOVALE',
+    applyBtn: 'Apply coupon',
+    usePartnerBtn: `Use ${NUTRITION_PARTNER.suggestedCoupon}`,
+    copyBtn: 'Copy code',
+    redirectWithCoupon: code => `Go to store with coupon ${code}`,
+    statusApplied: code => `Coupon “${code}” attached to redirect link. Paste it at checkout if requested.`,
+    statusCopied: code => `Coupon “${code}” copied and ready for checkout.`,
+    statusEmpty: 'Enter a coupon code or tap the suggested kennel coupon.',
+    disclaimer: 'Safe external redirect. Always confirm daily portions with your veterinarian.'
+  },
+  es: {
+    eyebrow: 'PESTAÑA EXCLUSIVA · ROYAL CANIN DACHSHUND',
+    badge: 'NUTRICIÓN PREPARADA · ALIADO RECOMENDADO',
+    title: 'Nutrición preparada para la columna y el peso del Dachshund.',
+    lead: 'Elige la línea Royal Canin según la etapa de tu perro, ingresa tu cupón de descuento abajo y ve directo a la página oficial con el beneficio listo.',
+    tabs: {
+      puppy: {
+        label: 'Cachorro · hasta 10m',
+        title: 'Royal Canin Dachshund Puppy',
+        desc: 'Formulada para los primeros 10 meses de crecimiento rápido con aporte equilibrado de calcio y fósforo para huesos cortos, columna y defensas naturales.',
+        highlights: ['Soporte óseo y articular', 'Croqueta adaptada al cachorro', 'Digestión saludable'],
+        cta: 'Ir a Royal Canin Cachorro'
+      },
+      adult: {
+        label: 'Adulto · 10m+',
+        title: 'Royal Canin Dachshund Adult',
+        desc: 'Pensada para cuidar articulaciones y mantener el peso magro ideal de la raza, con croqueta diseñada para la mandíbula alargada del dachshund.',
+        highlights: ['Cuidado de huesos y columna', 'Control del peso ideal', 'Soporte dental y digestivo'],
+        cta: 'Ir a Royal Canin Adulto'
+      },
+      wet: {
+        label: 'Alimento Húmedo',
+        title: 'Royal Canin Dachshund Wet (Paté)',
+        desc: 'Textura suave y muy palatable para combinar con alimento seco (mix feeding), apoyando la hidratación diaria y el tono muscular.',
+        highlights: ['Alta palatabilidad', 'Hidratación complementaria', 'Ideal para mix feeding'],
+        cta: 'Ir a Royal Canin Húmedo'
+      }
+    },
+    couponTitle: 'Espacio para cupón de descuento',
+    couponLabel: 'Ingresa o aplica tu cupón de descuento',
+    couponPlaceholder: 'Ej.: FILHOTESDOVALE',
+    applyBtn: 'Aplicar cupón',
+    usePartnerBtn: `Usar cupón ${NUTRITION_PARTNER.suggestedCoupon}`,
+    copyBtn: 'Copiar código',
+    redirectWithCoupon: code => `Ir a la tienda con cupón ${code}`,
+    statusApplied: code => `Cupón “${code}” aplicado al enlace. Pégalo en el carrito si la tienda lo solicita.`,
+    statusCopied: code => `Cupón “${code}” copiado y listo para el checkout.`,
+    statusEmpty: 'Ingresa un código de cupón o toca el cupón sugerido del criadero.',
+    disclaimer: 'Redirección externa segura. Consulta siempre con tu veterinario la ración diaria ideal.'
+  }
+};
+
+let activeRoyalTab = 'adult';
+let activeRoyalCoupon = '';
+
+function buildRoyalRedirectUrl(tabKey, couponCode) {
+  const product = NUTRITION_PARTNER.products[tabKey] || NUTRITION_PARTNER.products.adult;
+  const url = new URL(product.url);
+  url.searchParams.set('utm_source', NUTRITION_PARTNER.utmSource);
+  url.searchParams.set('utm_medium', 'referral');
+  if (couponCode) url.searchParams.set('coupon', couponCode);
+  return url.toString();
+}
+
 /* Traduções do Concierge Comercial White-Label (Sem Valores) */
 const conciergeCopy = {
   pt: {
@@ -903,6 +1060,54 @@ function makeGuideSection(locale) {
     <section class="guide-panel" id="cio-castracao"><p class="eyebrow">02 · ${c.cycleTitle}</p><h3>${c.cycleTitle}</h3><p>${c.cycleIntro}</p><div class="guide-columns"><article><h4>${c.cycleTitle}</h4><p>${c.cycleSigns}</p><p>${c.cycleCare}</p></article><article><h4>${c.sterilizeTitle}</h4><p>${c.sterilizeText}</p><p>${c.studyText}</p></article></div></section>
     <section class="guide-panel" id="coluna"><p class="eyebrow">03 · ${c.ivddTitle}</p><h3>${c.ivddTitle}</h3><p>${c.ivddIntro}</p><div class="guide-columns"><article class="guide-alert"><h4>${c.actionTitle}</h4><p>${c.ivddSigns}</p></article><article><h4>${c.preventionTitle}</h4><p>${c.ivddPrevention}</p></article></div></section>
     <section class="guide-panel" id="alimentacao"><p class="eyebrow">04 · ${c.foodTitle}</p><h3>${c.foodTitle}</h3><p>${c.foodIntro}</p><div class="guide-columns"><article><h4>${c.foodChecks}</h4><p>${c.foodChecklist}</p></article><article><h4>${c.foodFollow}</h4><p>${c.foodBody}</p></article></div></section>
+    ${(() => {
+      const rc = royalNutritionCopy[locale] || royalNutritionCopy.pt;
+      const tabData = rc.tabs[activeRoyalTab] || rc.tabs.adult;
+      const redirectUrl = buildRoyalRedirectUrl(activeRoyalTab, activeRoyalCoupon);
+      const tabButtons = ['puppy', 'adult', 'wet'].map(key => `
+        <button type="button" class="royal-tab-btn${key === activeRoyalTab ? ' is-active' : ''}" data-royal-tab="${key}" role="tab" aria-selected="${key === activeRoyalTab ? 'true' : 'false'}">${rc.tabs[key].label}</button>
+      `).join('');
+      const chips = tabData.highlights.map(item => `<span>✦ ${item}</span>`).join('');
+      return `
+      <section class="guide-panel royal-nutrition-hub" id="nutricao-royal" aria-labelledby="royal-nutrition-title">
+        <div class="royal-hub-topbar">
+          <p class="eyebrow royal-eyebrow">${rc.eyebrow}</p>
+          <span class="royal-partner-badge">${rc.badge}</span>
+        </div>
+        <h3 id="royal-nutrition-title">${rc.title}</h3>
+        <p class="royal-lead">${rc.lead}</p>
+
+        <div class="royal-tabs" role="tablist" aria-label="${rc.eyebrow}">${tabButtons}</div>
+
+        <div class="royal-hub-grid">
+          <article class="royal-product-card">
+            <span class="royal-brand-kicker">ROYAL CANIN · BREED HEALTH NUTRITION</span>
+            <h4 id="royal-tab-title">${tabData.title}</h4>
+            <p id="royal-tab-desc">${tabData.desc}</p>
+            <div class="royal-highlights" id="royal-tab-highlights">${chips}</div>
+            <a class="button royal-redirect-cta" id="royal-redirect-btn" href="${redirectUrl}" target="_blank" rel="noopener noreferrer">
+              <span id="royal-redirect-label">${activeRoyalCoupon ? rc.redirectWithCoupon(activeRoyalCoupon) : tabData.cta}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <aside class="royal-coupon-card" aria-label="${rc.couponTitle}">
+            <span class="royal-coupon-kicker">${rc.couponTitle}</span>
+            <label for="royal-coupon-input" class="royal-coupon-label">${rc.couponLabel}</label>
+            <div class="royal-coupon-row">
+              <input id="royal-coupon-input" type="text" maxlength="32" autocomplete="off" value="${activeRoyalCoupon}" placeholder="${rc.couponPlaceholder}" />
+              <button type="button" class="royal-apply-btn" id="royal-coupon-apply">${rc.applyBtn}</button>
+            </div>
+            <div class="royal-coupon-helpers">
+              <button type="button" class="royal-chip-btn" id="royal-coupon-preset">${rc.usePartnerBtn}</button>
+              <button type="button" class="royal-chip-btn" id="royal-coupon-copy">${rc.copyBtn}</button>
+            </div>
+            <p class="royal-coupon-status" id="royal-coupon-status" role="status" aria-live="polite">${activeRoyalCoupon ? rc.statusApplied(activeRoyalCoupon) : ''}</p>
+          </aside>
+        </div>
+        <p class="royal-disclaimer">${rc.disclaimer}</p>
+      </section>`;
+    })()}
     <section class="source-panel" id="fontes"><p class="eyebrow">${c.referencesTitle}</p><h3>${c.referencesTitle}</h3><p>${c.referencesText}</p><ul class="source-list">${refs}</ul></section></div></section>`;
 }
 
@@ -1073,6 +1278,84 @@ function renderGuides(locale) {
       if (playing && !document.hidden && !coatLightbox?.open) step(1);
     }, 5200);
   }
+
+  /* Interatividade da Aba Exclusiva Royal Canin (abas + cupom + redirecionamento) */
+  const rc = royalNutritionCopy[locale] || royalNutritionCopy.pt;
+  const royalTitleEl = mount.querySelector('#royal-tab-title');
+  const royalDescEl = mount.querySelector('#royal-tab-desc');
+  const royalHighlightsEl = mount.querySelector('#royal-tab-highlights');
+  const royalRedirectBtn = mount.querySelector('#royal-redirect-btn');
+  const royalRedirectLabel = mount.querySelector('#royal-redirect-label');
+  const royalCouponInput = mount.querySelector('#royal-coupon-input');
+  const royalCouponStatus = mount.querySelector('#royal-coupon-status');
+
+  function syncRoyalPanel() {
+    const data = rc.tabs[activeRoyalTab] || rc.tabs.adult;
+    if (royalTitleEl) royalTitleEl.textContent = data.title;
+    if (royalDescEl) royalDescEl.textContent = data.desc;
+    if (royalHighlightsEl) {
+      royalHighlightsEl.innerHTML = data.highlights.map(item => `<span>✦ ${item}</span>`).join('');
+    }
+    if (royalRedirectBtn) royalRedirectBtn.href = buildRoyalRedirectUrl(activeRoyalTab, activeRoyalCoupon);
+    if (royalRedirectLabel) {
+      royalRedirectLabel.textContent = activeRoyalCoupon ? rc.redirectWithCoupon(activeRoyalCoupon) : data.cta;
+    }
+    mount.querySelectorAll('.royal-tab-btn').forEach(btn => {
+      const isCurrent = btn.dataset.royalTab === activeRoyalTab;
+      btn.classList.toggle('is-active', isCurrent);
+      btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+    });
+  }
+
+  mount.querySelectorAll('.royal-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeRoyalTab = btn.dataset.royalTab || 'adult';
+      syncRoyalPanel();
+    });
+  });
+
+  function applyRoyalCoupon(rawCode) {
+    const cleaned = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
+    if (royalCouponInput) royalCouponInput.value = cleaned;
+    activeRoyalCoupon = cleaned;
+    syncRoyalPanel();
+    if (royalCouponStatus) {
+      royalCouponStatus.textContent = cleaned ? rc.statusApplied(cleaned) : rc.statusEmpty;
+      royalCouponStatus.classList.toggle('is-applied', Boolean(cleaned));
+    }
+  }
+
+  mount.querySelector('#royal-coupon-apply')?.addEventListener('click', () => {
+    applyRoyalCoupon(royalCouponInput?.value || '');
+  });
+
+  royalCouponInput?.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      applyRoyalCoupon(royalCouponInput.value);
+    }
+  });
+
+  mount.querySelector('#royal-coupon-preset')?.addEventListener('click', () => {
+    applyRoyalCoupon(NUTRITION_PARTNER.suggestedCoupon);
+  });
+
+  mount.querySelector('#royal-coupon-copy')?.addEventListener('click', async () => {
+    const code = (royalCouponInput?.value || activeRoyalCoupon || NUTRITION_PARTNER.suggestedCoupon)
+      .trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
+    if (!code) {
+      if (royalCouponStatus) royalCouponStatus.textContent = rc.statusEmpty;
+      return;
+    }
+    applyRoyalCoupon(code);
+    try {
+      await navigator.clipboard.writeText(code);
+      if (royalCouponStatus) {
+        royalCouponStatus.textContent = rc.statusCopied(code);
+        royalCouponStatus.classList.add('is-applied');
+      }
+    } catch { /* clipboard optional */ }
+  });
 }
 
 /* Ecrã 2: Seletor interativo de variedades (#variedades) */
@@ -1575,3 +1858,4 @@ const initialLocale = new URLSearchParams(location.search).get('lang') || savedL
 })();
 
 applyLocale(initialLocale);
+  let protocol = `FV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;

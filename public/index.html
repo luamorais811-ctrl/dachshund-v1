@@ -72,7 +72,7 @@
     <section class="kennel-concierge" id="contato-canil" aria-labelledby="concierge-heading">
       <div class="kennel-concierge-shell">
         <div class="kennel-topbar">
-          <span class="screen-top-label"><span class="live-pulse-dot" aria-hidden="true"></span><span id="concierge-brand-bar">CONCIERGE DE FILHOTES · CANIL CASA TECKEL</span></span>
+          <span class="screen-top-label"><span class="live-pulse-dot" aria-hidden="true"></span><span id="concierge-brand-bar">CONCIERGE DE FILHOTES · CANIL FILHOTES DO VALE</span></span>
           <span class="kennel-demo-pill" id="concierge-demo-pill">ATENDIMENTO PERSONALIZADO · SEM INTERMEDIÁRIOS</span>
         </div>
 
@@ -198,7 +198,7 @@
 
           <div class="concierge-success" id="concierge-success" hidden>
             <div class="concierge-success-badge" aria-hidden="true">✓</div>
-            <p class="concierge-protocol" id="concierge-protocol-display">PROTOCOLO #CT-2026-0000</p>
+            <p class="concierge-protocol" id="concierge-protocol-display">PROTOCOLO #FV-2026-0000</p>
             <h4 id="concierge-success-title">Seu interesse foi registrado com carinho!</h4>
             <p id="concierge-success-copy"></p>
             <div class="concierge-success-actions">
@@ -236,8 +236,11 @@
           <label for="dog-name" id="age-name-label">Nome do dachshund</label>
           <input id="dog-name" name="dogName" type="text" maxlength="40" autocomplete="off" required placeholder="Ex.: Amora" />
 
-          <label for="dog-birth" id="age-birth-label">Data de nascimento</label>
-          <div class="age-date-field"><input id="dog-birth" name="dogDob" type="date" required /></div>
+          <label for="dog-birth" id="age-birth-label">Data de nascimento (DD/MM/AAAA)</label>
+          <div class="age-date-field">
+            <input id="dog-birth" name="dogDob" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="DD/MM/AAAA" required />
+            <span class="age-date-badge" aria-hidden="true">BR</span>
+          </div>
 
           <div class="age-quick-presets">
             <span class="age-quick-label" id="age-quick-label">Testar um exemplo rápido:</span>

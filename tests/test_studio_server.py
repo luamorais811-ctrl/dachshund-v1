@@ -121,7 +121,7 @@ class StudioServerTests(unittest.TestCase):
                 data_dir=data_dir,
             )
             self.assertEqual(record["tutorName"], "Marina Silva")
-            self.assertTrue(record["protocol"].startswith("CT-"))
+            self.assertTrue(record["protocol"].startswith("FV-"))
             self.assertEqual(record["coatType"], "smooth")
             self.assertEqual(server.count_puppy_inquiries(data_dir=data_dir), 1)
 

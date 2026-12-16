@@ -16,12 +16,40 @@
         day: value.getDate(),
       };
     }
-    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-    const [year, month, day] = value.split('-').map(Number);
+    if (typeof value !== 'string') return null;
+    const trimmed = value.trim();
+    let year;
+    let month;
+    let day;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+      [year, month, day] = trimmed.split('-').map(Number);
+    } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(trimmed)) {
+      [day, month, year] = trimmed.split('/').map(Number);
+    } else {
+      return null;
+    }
     if (year < 1 || month < 1 || month > 12 || day < 1 || day > 31) return null;
     const date = new Date(utcDay(year, month - 1, day));
     if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
     return { year, month, day };
+  }
+
+  function normalizeToIso(value) {
+    const parts = parseDate(value);
+    if (!parts) return null;
+    const year = String(parts.year).padStart(4, '0');
+    const month = String(parts.month).padStart(2, '0');
+    const day = String(parts.day).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function formatDateBR(value) {
+    const parts = parseDate(value);
+    if (!parts) return '';
+    const day = String(parts.day).padStart(2, '0');
+    const month = String(parts.month).padStart(2, '0');
+    const year = String(parts.year).padStart(4, '0');
+    return `${day}/${month}/${year}`;
   }
 
   function utcDay(year, monthIndex, day) {
@@ -146,5 +174,7 @@
     getFocusKey,
     getDetailedMomentKey,
     estimateHumanYears,
+    normalizeToIso,
+    formatDateBR,
   };
 });

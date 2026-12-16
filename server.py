@@ -536,7 +536,7 @@ def save_puppy_inquiry(
 
     inquiry_id = secrets.token_hex(12)
     year = datetime.now(TIME_ZONE).year
-    protocol = f"CT-{year}-{secrets.randbelow(9000) + 1000}"
+    protocol = f"FV-{year}-{secrets.randbelow(9000) + 1000}"
     created_at = int(time.time() * 1000)
 
     with _db_lock:

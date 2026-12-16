@@ -5,10 +5,10 @@ Todos os arquivos estão organizados individualmente (sem pasta ZIP) para abrir 
 ## Nova sequência das páginas (Jornada de Conversão)
 
 1. **Página 01 (`#inicio`) — Abertura limpa**: Dachshund branco de olhos azuis sem textos sobre a foto, novo botão chamativo **"Calcular idade & fase do meu cão"** e botão intuitivo **"Criar caricatura do meu pet"**.
-2. **Página 02 (`#contato-canil`) — Pronto para encontrar o seu Dachshund?**: Concierge Comercial white-label (`Canil Casa Teckel`) logo após a abertura para atrair e converter visitantes de imediato (sem valores, com pré-seleção de pelagens, protocolo e WhatsApp direto).
-3. **Página 03 (`#idade`) — Calculadora de Idade & Comportamento**: Nome + data de nascimento ou 4 exemplos rápidos, leitura animada com 4 medidores de comportamento e cuidados recomendados da fase.
+2. **Página 02 (`#contato-canil`) — Pronto para encontrar o seu Dachshund?**: Concierge Comercial (`Canil Filhotes do Vale`, protocolo `FV-`) logo após a abertura para atrair e converter visitantes de imediato (sem valores, com pré-seleção de pelagens, protocolo e WhatsApp direto).
+3. **Página 03 (`#idade`) — Calculadora de Idade & Comportamento**: Nome + data de nascimento em **padrão brasileiro (`DD/MM/AAAA`)** com máscara automática ou 4 exemplos rápidos, leitura animada com 4 medidores de comportamento e cuidados recomendados da fase.
 4. **Página 04 (`#retratos`) — Caricatura do Pet + Galeria ao Vivo**: Textos diretos e fáceis de entender com prévia das 4 caricaturas somente com Dachshunds e link direto para criar na hora (`/caricatura.html`).
-5. **Página 05 em diante — Guia completo da raça**: História (`#sobre`, `#historia`), variedades de pelagem (`#variedades`), cuidados (`#cuidados`), saúde e coluna (`#saude`), galeria interativa das **39 pelagens e Piebalds** (`#guias` / `#galeria`), filhotes (`#filhotes`) e artigos (`#artigos`).
+5. **Página 05 em diante — Guia completo da raça + Aba Exclusiva Royal Canin**: História (`#sobre`, `#historia`), variedades de pelagem (`#variedades`), cuidados (`#cuidados`), saúde e coluna (`#saude`), galeria interativa das **39 pelagens e Piebalds** (`#guias` / `#galeria`), **Aba Exclusiva Royal Canin (`#nutricao-royal`)** com nutrição preparada (Filhote, Adulto e Patê Úmido), redirecionamento direto e espaço para inserir cupom de desconto, filhotes (`#filhotes`) e artigos (`#artigos`).
 
 ## Estrutura completa de pastas
 
