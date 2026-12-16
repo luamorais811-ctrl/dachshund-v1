@@ -31,8 +31,13 @@ MAX_REQUEST_BYTES = 8 * 1024 * 1024
 MAX_GALLERY_ITEMS = 60
 MAX_PET_NAME_CHARS = 36
 MAX_CAPTION_CHARS = 160
+MAX_LEAD_NAME_CHARS = 64
+MAX_LEAD_CONTACT_CHARS = 40
+MAX_LEAD_CITY_CHARS = 64
+MAX_LEAD_MESSAGE_CHARS = 420
 RATE_LIMIT = int(os.getenv("STUDIO_RATE_LIMIT", "12"))
 GALLERY_POST_LIMIT = int(os.getenv("GALLERY_POST_LIMIT", "20"))
+LEAD_POST_LIMIT = int(os.getenv("LEAD_POST_LIMIT", "25"))
 RATE_WINDOW_SECONDS = 60 * 60
 TIME_ZONE = ZoneInfo("America/Sao_Paulo")
 
@@ -90,6 +95,7 @@ except ImportError:
 _rate_lock = threading.Lock()
 _rate_history: dict[str, list[float]] = {}
 _gallery_rate_history: dict[str, list[float]] = {}
+_lead_rate_history: dict[str, list[float]] = {}
 _db_lock = threading.Lock()
 
 
@@ -162,6 +168,10 @@ def allow_request(client_id: str, now: float | None = None) -> bool:
 
 def allow_gallery_post(client_id: str, now: float | None = None) -> bool:
     return _allow_bucket(_gallery_rate_history, client_id, GALLERY_POST_LIMIT, now)
+
+
+def allow_lead_post(client_id: str, now: float | None = None) -> bool:
+    return _allow_bucket(_lead_rate_history, client_id, LEAD_POST_LIMIT, now)
 
 
 def _manus_image_configured() -> bool:
@@ -332,6 +342,24 @@ def _ensure_gallery_storage(data_dir: Path | None = None) -> tuple[Path, Path]:
             )
             """
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS puppy_inquiries (
+                id TEXT PRIMARY KEY,
+                protocol TEXT NOT NULL,
+                tutor_name TEXT NOT NULL,
+                whatsapp TEXT NOT NULL,
+                city TEXT NOT NULL,
+                coat_type TEXT NOT NULL,
+                color_pref TEXT NOT NULL,
+                size_pref TEXT NOT NULL,
+                sex_pref TEXT NOT NULL,
+                message TEXT NOT NULL,
+                locale TEXT NOT NULL,
+                created_at INTEGER NOT NULL
+            )
+            """
+        )
         conn.commit()
     return db_path, uploads_dir
 
@@ -473,6 +501,90 @@ def resolve_gallery_image(file_name: str, data_dir: Path | None = None) -> tuple
     return target, EXT_TO_MIME[match.group(2)]
 
 
+ALLOWED_COAT_TYPES = {"smooth", "long", "wire", "any"}
+ALLOWED_SIZES = {"standard", "miniature", "kaninchen", "any"}
+ALLOWED_SEXES = {"male", "female", "any"}
+
+
+def save_puppy_inquiry(
+    tutor_name: object,
+    whatsapp: object,
+    city: object,
+    coat_type: object,
+    color_pref: object,
+    size_pref: object,
+    sex_pref: object,
+    message: object,
+    locale: object = "pt",
+    data_dir: Path | None = None,
+) -> dict[str, Any]:
+    clean_name = sanitize_text(tutor_name, MAX_LEAD_NAME_CHARS)
+    clean_whatsapp = sanitize_text(whatsapp, MAX_LEAD_CONTACT_CHARS)
+    clean_city = sanitize_text(city, MAX_LEAD_CITY_CHARS)
+    clean_color = sanitize_text(color_pref, 80) or "any"
+    clean_message = sanitize_text(message, MAX_LEAD_MESSAGE_CHARS)
+    clean_coat = coat_type if isinstance(coat_type, str) and coat_type in ALLOWED_COAT_TYPES else "any"
+    clean_size = size_pref if isinstance(size_pref, str) and size_pref in ALLOWED_SIZES else "any"
+    clean_sex = sex_pref if isinstance(sex_pref, str) and sex_pref in ALLOWED_SEXES else "any"
+    clean_locale = locale if isinstance(locale, str) and locale in {"pt", "en", "es"} else "pt"
+
+    if len(clean_name) < 2:
+        raise StudioInputError("invalid_tutor_name")
+    digits = re.sub(r"\D+", "", clean_whatsapp)
+    if len(digits) < 8:
+        raise StudioInputError("invalid_whatsapp")
+
+    inquiry_id = secrets.token_hex(12)
+    year = datetime.now(TIME_ZONE).year
+    protocol = f"CT-{year}-{secrets.randbelow(9000) + 1000}"
+    created_at = int(time.time() * 1000)
+
+    with _db_lock:
+        db_path, _ = _ensure_gallery_storage(data_dir)
+        with sqlite3.connect(db_path) as conn:
+            conn.execute(
+                """
+                INSERT INTO puppy_inquiries
+                    (id, protocol, tutor_name, whatsapp, city, coat_type, color_pref, size_pref, sex_pref, message, locale, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    inquiry_id,
+                    protocol,
+                    clean_name,
+                    clean_whatsapp,
+                    clean_city,
+                    clean_coat,
+                    clean_color,
+                    clean_size,
+                    clean_sex,
+                    clean_message,
+                    clean_locale,
+                    created_at,
+                ),
+            )
+            conn.commit()
+
+    return {
+        "id": inquiry_id,
+        "protocol": protocol,
+        "tutorName": clean_name,
+        "coatType": clean_coat,
+        "colorPref": clean_color,
+        "sizePref": clean_size,
+        "sexPref": clean_sex,
+        "createdAt": created_at,
+    }
+
+
+def count_puppy_inquiries(data_dir: Path | None = None) -> int:
+    with _db_lock:
+        db_path, _ = _ensure_gallery_storage(data_dir)
+        with sqlite3.connect(db_path) as conn:
+            row = conn.execute("SELECT COUNT(*) FROM puppy_inquiries").fetchone()
+            return int(row[0]) if row else 0
+
+
 class DachshundHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(PUBLIC_DIR), **kwargs)
@@ -519,6 +631,8 @@ class DachshundHandler(SimpleHTTPRequestHandler):
                     "engine": os.getenv("GEMINI_IMAGE_MODEL", "gemini-nano-banana-3"),
                     "publicGalleryEnabled": True,
                     "publicGalleryCount": len(items),
+                    "conciergeEnabled": True,
+                    "inquiryCount": count_puppy_inquiries(),
                 },
             )
             return
@@ -555,6 +669,9 @@ class DachshundHandler(SimpleHTTPRequestHandler):
             return
         if route == "/api/gallery":
             self._handle_gallery_publish()
+            return
+        if route == "/api/leads":
+            self._handle_lead_submit()
             return
         self._json(404, {"error": "not_found"})
 
@@ -627,6 +744,30 @@ class DachshundHandler(SimpleHTTPRequestHandler):
         except Exception as exc:
             print(f"Gallery publish failed ({type(exc).__name__}).", flush=True)
             self._json(500, {"error": "publish_failed"})
+
+    def _handle_lead_submit(self):
+        if not allow_lead_post(self.client_address[0]):
+            self._json(429, {"error": "rate_limited"})
+            return
+        try:
+            body = self._read_json_body()
+            record = save_puppy_inquiry(
+                tutor_name=body.get("tutorName", ""),
+                whatsapp=body.get("whatsapp", ""),
+                city=body.get("city", ""),
+                coat_type=body.get("coatType", "any"),
+                color_pref=body.get("colorPref", "any"),
+                size_pref=body.get("sizePref", "any"),
+                sex_pref=body.get("sexPref", "any"),
+                message=body.get("message", ""),
+                locale=body.get("locale", "pt"),
+            )
+            self._json(201, {"inquiry": record})
+        except StudioInputError as exc:
+            self._json(400, {"error": str(exc)})
+        except Exception as exc:
+            print(f"Lead submission failed ({type(exc).__name__}).", flush=True)
+            self._json(500, {"error": "lead_failed"})
 
     def log_message(self, format: str, *args):
         # Request logs contain paths and status only; never log bodies, prompts, or tokens.

@@ -12,6 +12,7 @@ class StudioServerTests(unittest.TestCase):
     def setUp(self):
         server._rate_history.clear()
         server._gallery_rate_history.clear()
+        server._lead_rate_history.clear()
 
     def test_accepts_valid_jpeg_data_url(self):
         sample = b"small image bytes"
@@ -97,6 +98,32 @@ class StudioServerTests(unittest.TestCase):
 
             self.assertTrue(server.delete_public_portrait(item["id"], token, data_dir=data_dir))
             self.assertEqual(server.list_public_gallery(data_dir=data_dir), [])
+
+    def test_puppy_inquiry_validates_fields_and_generates_protocol(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp)
+            with self.assertRaisesRegex(server.StudioInputError, "invalid_tutor_name"):
+                server.save_puppy_inquiry("A", "(11) 99999-8888", "São Paulo", "smooth", "Piebald", "miniature", "female", "", data_dir=data_dir)
+
+            with self.assertRaisesRegex(server.StudioInputError, "invalid_whatsapp"):
+                server.save_puppy_inquiry("Marina Silva", "1234", "Campinas", "smooth", "Piebald", "miniature", "female", "", data_dir=data_dir)
+
+            record = server.save_puppy_inquiry(
+                "  Marina Silva \x00 ",
+                "(11) 98888-7766",
+                "Campinas - SP",
+                "smooth",
+                "Branco Pelo Curto · Olhos Azuis",
+                "miniature",
+                "female",
+                "Temos quintal telado e rampa no sofá.",
+                locale="pt",
+                data_dir=data_dir,
+            )
+            self.assertEqual(record["tutorName"], "Marina Silva")
+            self.assertTrue(record["protocol"].startswith("CT-"))
+            self.assertEqual(record["coatType"], "smooth")
+            self.assertEqual(server.count_puppy_inquiries(data_dir=data_dir), 1)
 
 
 if __name__ == "__main__":

@@ -5,13 +5,13 @@
 
   const copy = {
     pt: {
-      eyebrow: 'ECRÃ BIOLÓGICO · IDADE & MOMENTO',
-      title: 'Descubra a idade e o momento do seu dachshund.',
-      intro: 'Informe o nome e a data de nascimento — ou teste um perfil rápido — para abrir no ecrã a idade exata, o equivalente educativo em anos humanos e o painel completo de cuidados do momento atual.',
+      eyebrow: 'ECRÃ BIOLÓGICO · IDADE & COMPORTAMENTO',
+      title: 'Descubra a idade e o comportamento do momento.',
+      intro: 'Informe o nome e a data de nascimento — ou teste um dos 4 perfis rápidos — para ativar o ecrã biológico com leitura animada da idade exata, comportamento típico da fase e telemetria completa de cuidados.',
       formTitle: 'Console do companheiro',
       formSubtitle: 'Preencha os dados para ativar o ecrã ao lado',
       quickLabel: 'Testar um momento no ecrã:',
-      quickPresets: { puppy: 'Filhote · 4m', adult: 'Adulto · 3a', senior: 'Sênior · 9a' },
+      quickPresets: { puppy: 'Filhote · 4m', young: 'Jovem · 1a 6m', adult: 'Adulto · 3a', senior: 'Sênior · 9a' },
       nameLabel: 'Nome do dachshund',
       namePlaceholder: 'Ex.: Amora',
       birthLabel: 'Data de nascimento',
@@ -20,9 +20,11 @@
       calculate: 'Analisar no ecrã',
       screenBrand: 'ECRÃ BIOLÓGICO · MONITOR DE FASE',
       screenStandby: 'EM ESPERA',
+      screenScanning: 'ANALISANDO FASE…',
       screenLive: 'PERFIL ATIVO · AO VIVO',
+      scanLabel: 'Lendo janela biológica e comportamento do momento…',
       emptyTitle: 'Ecrã pronto para leitura',
-      emptyCopy: 'Digite o nome e a data de nascimento no console ao lado (ou clique em um exemplo rápido) para exibir o diagnóstico educativo completo do momento do seu dachshund.',
+      emptyCopy: 'Digite o nome e a data de nascimento no console ao lado (ou clique em um exemplo rápido) para exibir o diagnóstico educativo completo do momento e do comportamento do seu dachshund.',
       resultEyebrow: 'MOMENTO ATUAL DO COMPANHEIRO',
       agePhrase: 'de idade',
       humanAgeLabel: 'Equivalente educativo',
@@ -32,6 +34,13 @@
       milestoneTitle: 'Próximo marco mensal',
       milestoneProgressLabel: 'Progresso até o próximo mês completo',
       milestoneText: (month, date, days) => `Próximo marco: ${month} ${month === 1 ? 'mês completo' : 'meses completos'} em ${date}. Faltam ${days} ${days === 1 ? 'dia' : 'dias'}.`,
+      behaviorTitle: 'Comportamento & Energia do Momento',
+      behaviorMeters: {
+        energy: 'Energia & Disposição',
+        curiosity: 'Curiosidade & Faro',
+        bonding: 'Apego & Vínculo',
+        spine: 'Atenção à Coluna (IVDD)'
+      },
       careGridTitle: 'Telemetria de cuidados para este momento',
       careLabels: {
         spine: 'Coluna & Movimento (IVDD)',
@@ -42,6 +51,10 @@
       moments: {
         neonatal: {
           badge: '0–1 MÊS · NEONATAL',
+          mood: 'Aconchego & Sono Profundo',
+          behaviorSummary: 'Quase todo o dia é dedicado a mamar, dormir e sentir o calor do ninho. Olhos e ouvidos abrem gradualmente e o olfato já guia a busca por conforto.',
+          meters: { energy: 24, curiosity: 38, bonding: 92, spine: 68 },
+          signals: ['Sono longo e reparador', 'Busca instintiva por calor', 'Primeiros passinhos trêmulos'],
           spine: 'Apenas manuseio gentil apoiando sempre peito e quadril; zero escadas ou superfícies elevadas.',
           nutrition: 'Amamentação materna ou fórmula específica orientada pelo médico-veterinário; ganho de peso acompanhado diariamente.',
           vet: 'Ambiente aquecido, higiênico e silencioso; alinhar vermifugação inicial e primeira consulta pediátrica.',
@@ -49,6 +62,10 @@
         },
         socialization: {
           badge: '2–3 MESES · JANELA DE SOCIALIZAÇÃO',
+          mood: 'Pequeno Descobridor',
+          behaviorSummary: 'Mente esponja: cada som, piso e pessoa apresentados com gentileza moldam a confiança para a vida toda. Alterna picos de alegria com sonecas profundas.',
+          meters: { energy: 76, curiosity: 96, bonding: 90, spine: 74 },
+          signals: ['Explora tudo com a boca', 'Aprende rotina super rápido', 'Picos de energia + soneca'],
           spine: 'Ossos e placas de crescimento muito sensíveis: use pisos antiderrapantes e carregue no colo com apoio completo das costas.',
           nutrition: 'Ração completa para filhotes de porte pequeno (WSAVA) dividida em 3 a 4 refeições medidas ao dia.',
           vet: 'Calendário vacinal em curso e controle parasitário; passeios no chão somente após liberação veterinária.',
@@ -56,6 +73,10 @@
         },
         puppyGrowth: {
           badge: '4–8 MESES · CRESCIMENTO RÁPIDO',
+          mood: 'Explorador Destemido',
+          behaviorSummary: 'Troca dentária e surto de coragem típica do Dachshund: quer escalar sofás, cavar cobertores e testar limites com charme. Reforço positivo e rampas fazem milagres agora.',
+          meters: { energy: 92, curiosity: 95, bonding: 86, spine: 84 },
+          signals: ['Mordisca na troca de dentes', 'Vontade de cavar mantas', 'Atenção máxima a cheiros'],
           spine: 'Instale rampas desde cedo para sofá e cama. Evite saltos repetidos e brincadeiras bruscas enquanto o dorso se alonga.',
           nutrition: 'Acompanhe o escore corporal magro (4–5/9) durante a troca dentária; evite excesso de petiscos calóricos.',
           vet: 'Revise reforços vacinais, dentição permanente e converse com o veterinário sobre o momento individual da castração (estudos citam cautela antes de 12 meses).',
@@ -63,6 +84,10 @@
         },
         youngAdult: {
           badge: '9–35 MESES · JOVEM ADULTO ATIVO',
+          mood: 'Energia & Personalidade no Auge',
+          behaviorSummary: 'Determinado, expressivo e extremamente leal ao tutor. O faro de caçador pede desafios mentais diários; sem enriquecimento, tende a vocalizar para avisar qualquer movimento.',
+          meters: { energy: 89, curiosity: 94, bonding: 94, spine: 86 },
+          signals: ['Sombra fiel pela casa', 'Faro investigativo intenso', 'Adora desafios com petiscos'],
           spine: 'Musculatura dorsal forte protege a coluna: prefira caminhadas regulares em ritmo constante e mantenha rampas no dia a dia.',
           nutrition: 'Transição para dieta de adulto completo (por volta de 10–12 meses, conforme porte) com porções pesadas em balança.',
           vet: 'Check-up anual, atualização vacinal, escovação dentária frequente e controle contínuo de pulgas, carrapatos e verminoses.',
@@ -70,6 +95,10 @@
         },
         primeAdult: {
           badge: '3–6 ANOS · FASE ADULTA DE PICO',
+          mood: 'Guardião Carinhoso & Equilibrado',
+          behaviorSummary: 'Personalidade madura e previsível: ama cochilar enrolado em cobertores quentinhos, mas liga o modo explorador no primeiro clique da guia. Excelente foco para rotinas.',
+          meters: { energy: 74, curiosity: 86, bonding: 98, spine: 96 },
+          signals: ['Ama rotina e cobertores', 'Vigilância atenta da casa', 'Vínculo profundo com a família'],
           spine: 'Janela de maior incidência de hérnia de disco (IVDD) na raça: mantenha peso impecável, zero pulos de móveis e atenção imediata a rigidez ou dor.',
           nutrition: 'Controle rigoroso de calorias diárias (petiscos ≤ 10% do total) e monitoramento semestral da cintura e costelas palpáveis.',
           vet: 'Consultas preventivas anuais com avaliação ortopédica, neurológica básica, limpeza periodontal e exames de rotina.',
@@ -77,6 +106,10 @@
         },
         seniorCare: {
           badge: '7+ ANOS · MATURIDADE & SÊNIOR',
+          mood: 'Sabedoria Serena & Afeto',
+          behaviorSummary: 'Ritmo mais tranquilo e muito apego emocional. Continua adorando farejar sem pressa e descansar em lugares aquecidos; valoriza previsibilidade, colo apoiado e pisos seguros.',
+          meters: { energy: 48, curiosity: 72, bonding: 99, spine: 95 },
+          signals: ['Prefere passeios sem pressa', 'Busca conforto térmico', 'Carinho constante com o tutor'],
           spine: 'Priorize rampas de inclinação suave, tapetes aderentes em toda a casa, cama ortopédica e passeios mais curtos e frequentes.',
           nutrition: 'Reavalie proteína de alta qualidade, ômega-3 e densidade calórica com o veterinário conforme massa muscular e exames.',
           vet: 'Consultas semestrais recomendadas pela AAHA: check-up cardíaco, renal, hepático, ocular, pressão arterial e saúde oral.',
@@ -153,13 +186,13 @@
       days: ['dia', 'dias'], months: ['mês', 'meses'], years: ['ano', 'anos']
     },
     en: {
-      eyebrow: 'BIOLOGICAL SCREEN · AGE & MOMENT',
-      title: 'Discover your dachshund’s age and current moment.',
-      intro: 'Enter a name and date of birth—or tap a quick sample—to display exact chronological age, educational human-year equivalent, and updated stage-by-stage care telemetry on the screen.',
+      eyebrow: 'BIOLOGICAL SCREEN · AGE & BEHAVIOR',
+      title: 'Discover your dachshund’s age and current behavior.',
+      intro: 'Enter a name and date of birth—or tap one of 4 quick samples—to launch an animated readout of exact age, current behavioral energy, and stage-by-stage care telemetry.',
       formTitle: 'Companion console',
       formSubtitle: 'Enter details to activate the live screen beside',
       quickLabel: 'Try a moment on screen:',
-      quickPresets: { puppy: 'Puppy · 4m', adult: 'Adult · 3y', senior: 'Senior · 9y' },
+      quickPresets: { puppy: 'Puppy · 4m', young: 'Young · 1y 6m', adult: 'Adult · 3y', senior: 'Senior · 9y' },
       nameLabel: 'Dachshund’s name',
       namePlaceholder: 'e.g., Poppy',
       birthLabel: 'Date of birth',
@@ -168,9 +201,11 @@
       calculate: 'Analyze on screen',
       screenBrand: 'BIOLOGICAL SCREEN · STAGE MONITOR',
       screenStandby: 'STANDBY',
+      screenScanning: 'SCANNING STAGE…',
       screenLive: 'PROFILE ACTIVE · LIVE',
+      scanLabel: 'Reading biological window and current behavior…',
       emptyTitle: 'Screen ready for readout',
-      emptyCopy: 'Enter name and birth date on the console beside (or pick a quick sample) to display your dachshund’s full educational stage telemetry.',
+      emptyCopy: 'Enter name and birth date on the console beside (or pick a quick sample) to display your dachshund’s full educational stage and behavioral telemetry.',
       resultEyebrow: 'CURRENT COMPANION MOMENT',
       agePhrase: 'old',
       humanAgeLabel: 'Educational equivalent',
@@ -180,6 +215,13 @@
       milestoneTitle: 'Next monthly milestone',
       milestoneProgressLabel: 'Progress to the next completed month',
       milestoneText: (month, date, days) => `Next milestone: ${month} completed ${month === 1 ? 'month' : 'months'} on ${date}. ${days} ${days === 1 ? 'day' : 'days'} to go.`,
+      behaviorTitle: 'Current Behavior & Energy',
+      behaviorMeters: {
+        energy: 'Energy & Drive',
+        curiosity: 'Curiosity & Scent',
+        bonding: 'Bonding & Closeness',
+        spine: 'Spine Watch (IVDD)'
+      },
       careGridTitle: 'Care telemetry for this moment',
       careLabels: {
         spine: 'Spine & Movement (IVDD)',
@@ -190,6 +232,10 @@
       moments: {
         neonatal: {
           badge: '0–1 MONTH · NEONATAL',
+          mood: 'Warmth & Deep Sleep',
+          behaviorSummary: 'Almost the entire day centers on nursing, deep rest, and warmth. Eyes and ears gradually open while scent already guides comfort seeking.',
+          meters: { energy: 24, curiosity: 38, bonding: 92, spine: 68 },
+          signals: ['Long restorative naps', 'Instinctive warmth seeking', 'First wobbly steps'],
           spine: 'Gentle handling supporting both chest and hindquarters; zero stairs or elevated furniture.',
           nutrition: 'Maternal nursing or vet-guided puppy formula; track daily weight gain closely.',
           vet: 'Warm, clean, quiet environment; plan initial deworming and pediatric wellness check.',
@@ -197,6 +243,10 @@
         },
         socialization: {
           badge: '2–3 MONTHS · SOCIALIZATION WINDOW',
+          mood: 'Tiny Explorer',
+          behaviorSummary: 'Sponge-like mind: every calm sound, surface, and greeting shapes lifelong confidence. Alternates joyful bursts with deep puppy naps.',
+          meters: { energy: 76, curiosity: 96, bonding: 90, spine: 74 },
+          signals: ['Explores with gentle nibbles', 'Learns routines quickly', 'Zoomies followed by naps'],
           spine: 'Growth plates are delicate: provide non-slip flooring and full-back support when lifting.',
           nutrition: 'Complete small-breed puppy diet (WSAVA criteria) split into 3–4 measured daily meals.',
           vet: 'Core vaccination schedule and parasite prevention underway; confirm safe outdoor ground access with your vet.',
@@ -204,6 +254,10 @@
         },
         puppyGrowth: {
           badge: '4–8 MONTHS · RAPID GROWTH',
+          mood: 'Fearless Explorer',
+          behaviorSummary: 'Teething and classic teckel bravery arrive together: eager to burrow under blankets and test rules with charm. Positive training and ramps pay off now.',
+          meters: { energy: 92, curiosity: 95, bonding: 86, spine: 84 },
+          signals: ['Chewing during teething', 'Burrowing into blankets', 'High scent curiosity'],
           spine: 'Introduce sofa/bed ramps early. Avoid repeated jumping and rough tumbling as the back elongates.',
           nutrition: 'Keep a lean body condition (4–5/9) through teething; keep treats counted within daily calories.',
           vet: 'Review vaccine boosters, permanent teeth, and discuss individualized neuter timing with your vet.',
@@ -211,6 +265,10 @@
         },
         youngAdult: {
           badge: '9–35 MONTHS · ACTIVE YOUNG ADULT',
+          mood: 'Peak Energy & Personality',
+          behaviorSummary: 'Determined, expressive, and deeply loyal. That hunting nose thrives on daily scent games; without mental outlets, dachshunds love announcing every doorway sound.',
+          meters: { energy: 89, curiosity: 94, bonding: 94, spine: 86 },
+          signals: ['Loyal room-to-room shadow', 'Intense nose-work drive', 'Loves treat puzzles'],
           spine: 'Strong core and back muscles help protect discs: favor steady regular walks and keep ramps in daily use.',
           nutrition: 'Transition to complete adult food around 10–12 months with accurately weighed portions.',
           vet: 'Annual wellness exam, vaccine updates, regular toothbrushing, and year-round parasite control.',
@@ -218,6 +276,10 @@
         },
         primeAdult: {
           badge: '3–6 YEARS · PRIME ADULT STAGE',
+          mood: 'Affectionate & Balanced Guardian',
+          behaviorSummary: 'Mature, charming rhythm: adores curling deep under warm throws yet shifts straight into adventure mode when the leash clicks.',
+          meters: { energy: 74, curiosity: 86, bonding: 98, spine: 96 },
+          signals: ['Loves cozy blanket naps', 'Alert home watchdog', 'Deep family attachment'],
           spine: 'Peak IVDD risk window for the breed: keep lean body condition, prevent furniture leaps, and act promptly on pain or stiffness.',
           nutrition: 'Strict daily calorie awareness (treats ≤ 10%) and regular check of waist tuck and rib feel.',
           vet: 'Annual check-ups covering orthopedic/neurological screening, dental health, and baseline lab work.',
@@ -225,6 +287,10 @@
         },
         seniorCare: {
           badge: '7+ YEARS · MATURE & SENIOR',
+          mood: 'Serene Wisdom & Devotion',
+          behaviorSummary: 'Calmer pace and heartfelt closeness. Still treasures unhurried sniff walks and warm beds; flourishes with steady routines, traction rugs, and supported cuddles.',
+          meters: { energy: 48, curiosity: 72, bonding: 99, spine: 95 },
+          signals: ['Prefers unhurried strolls', 'Seeks warm sunny spots', 'Constant gentle closeness'],
           spine: 'Gentle-angle ramps, traction rugs across smooth floors, orthopedic bedding, and shorter frequent walks.',
           nutrition: 'Review high-quality protein, omega-3s, and calorie balance with your vet based on muscle mass and labs.',
           vet: 'Twice-yearly AAHA senior visits: cardiac, renal, liver, eye, blood pressure, and oral screenings.',
@@ -301,13 +367,13 @@
       days: ['day', 'days'], months: ['month', 'months'], years: ['year', 'years']
     },
     es: {
-      eyebrow: 'PANTALLA BIOLÓGICA · EDAD Y MOMENTO',
-      title: 'Descubre la edad y el momento de tu dachshund.',
-      intro: 'Escribe el nombre y la fecha de nacimiento —o prueba un perfil rápido— para ver en pantalla la edad exacta, el equivalente educativo en años humanos y el panel actualizado de cuidados.',
+      eyebrow: 'PANTALLA BIOLÓGICA · EDAD Y CONDUCTA',
+      title: 'Descubre la edad y el comportamiento del momento.',
+      intro: 'Escribe el nombre y la fecha de nacimiento —o prueba uno de los 4 perfiles rápidos— para activar la lectura animada de la edad exacta, energía conductual y panel completo de cuidados.',
       formTitle: 'Consola del compañero',
       formSubtitle: 'Completa los datos para activar la pantalla al lado',
       quickLabel: 'Probar un momento en pantalla:',
-      quickPresets: { puppy: 'Cachorro · 4m', adult: 'Adulto · 3a', senior: 'Sénior · 9a' },
+      quickPresets: { puppy: 'Cachorro · 4m', young: 'Joven · 1a 6m', adult: 'Adulto · 3a', senior: 'Sénior · 9a' },
       nameLabel: 'Nombre del dachshund',
       namePlaceholder: 'Ej.: Mora',
       birthLabel: 'Fecha de nacimiento',
@@ -316,9 +382,11 @@
       calculate: 'Analizar en pantalla',
       screenBrand: 'PANTALLA BIOLÓGICA · MONITOR DE ETAPA',
       screenStandby: 'EN ESPERA',
+      screenScanning: 'ANALIZANDO ETAPA…',
       screenLive: 'PERFIL ACTIVO · EN VIVO',
+      scanLabel: 'Leyendo ventana biológica y conducta actual…',
       emptyTitle: 'Pantalla lista para lectura',
-      emptyCopy: 'Introduce el nombre y la fecha de nacimiento en la consola (o elige un ejemplo rápido) para mostrar el panel educativo completo de tu dachshund.',
+      emptyCopy: 'Introduce el nombre y la fecha de nacimiento en la consola (o elige un ejemplo rápido) para mostrar el panel educativo completo y el comportamiento actual de tu dachshund.',
       resultEyebrow: 'MOMENTO ACTUAL DEL COMPAÑERO',
       agePhrase: 'de edad',
       humanAgeLabel: 'Equivalente educativo',
@@ -328,6 +396,13 @@
       milestoneTitle: 'Próximo hito mensual',
       milestoneProgressLabel: 'Progreso hasta el próximo mes completo',
       milestoneText: (month, date, days) => `Próximo hito: ${month} ${month === 1 ? 'mes completo' : 'meses completos'} el ${date}. Faltan ${days} ${days === 1 ? 'día' : 'días'}.`,
+      behaviorTitle: 'Comportamiento y Energía del Momento',
+      behaviorMeters: {
+        energy: 'Energía y Vitalidad',
+        curiosity: 'Curiosidad y Olfato',
+        bonding: 'Apego y Vínculo',
+        spine: 'Atención a la Columna (IVDD)'
+      },
       careGridTitle: 'Telemetría de cuidados para este momento',
       careLabels: {
         spine: 'Columna y Movimiento (IVDD)',
@@ -338,6 +413,10 @@
       moments: {
         neonatal: {
           badge: '0–1 MES · NEONATAL',
+          mood: 'Abrigo y Sueño Profundo',
+          behaviorSummary: 'Casi todo el día gira en torno a mamar, dormir y sentir calor. Ojos y oídos se abren poco a poco mientras el olfato ya guía la búsqueda de calma.',
+          meters: { energy: 24, curiosity: 38, bonding: 92, spine: 68 },
+          signals: ['Siestas largas y reparadoras', 'Búsqueda instintiva de calor', 'Primeros pasos tímidos'],
           spine: 'Manejo suave sosteniendo siempre pecho y cadera; cero escaleras o superficies elevadas.',
           nutrition: 'Lactancia materna o fórmula específica indicada por el veterinario; seguimiento diario de peso.',
           vet: 'Entorno cálido, limpio y tranquilo; planifica la desparasitación inicial y primera consulta pediátrica.',
@@ -345,6 +424,10 @@
         },
         socialization: {
           badge: '2–3 MESES · VENTANA DE SOCIALIZACIÓN',
+          mood: 'Pequeño Descubridor',
+          behaviorSummary: 'Mente esponja: cada sonido, textura y persona presentados con calma moldean su confianza futura. Alterna ratos alegres con siestas profundas.',
+          meters: { energy: 76, curiosity: 96, bonding: 90, spine: 74 },
+          signals: ['Explora suavemente con la boca', 'Aprende rutinas rápido', 'Ráfagas de juego y siesta'],
           spine: 'Placas de crecimiento muy delicadas: usa suelos antideslizantes y sujeta toda la espalda al levantarlo.',
           nutrition: 'Alimento completo para cachorros pequeños (WSAVA) repartido en 3 a 4 tomas medidas al día.',
           vet: 'Calendario vacunal y control antiparasitario en curso; confirma con tu veterinario cuándo pisar la calle.',
@@ -352,6 +435,10 @@
         },
         puppyGrowth: {
           badge: '4–8 MESES · CRECIMIENTO RÁPIDO',
+          mood: 'Explorador Valiente',
+          behaviorSummary: 'Cambio dental y valentía clásica del teckel: quiere cavar mantas y poner a prueba los límites con encanto. El refuerzo positivo y las rampas son esenciales ahora.',
+          meters: { energy: 92, curiosity: 95, bonding: 86, spine: 84 },
+          signals: ['Mordisqueo por dentición', 'Le encanta cavar mantas', 'Olfato en alerta constante'],
           spine: 'Instala rampas desde temprano para sofá y cama. Evita saltos repetidos mientras se alarga su columna.',
           nutrition: 'Mantén condición corporal delgada (4–5/9) durante el cambio dental; controla los premios calóricos.',
           vet: 'Revisa refuerzos de vacunas, dentición permanente y conversa con el veterinario sobre el momento individual de esterilizar.',
@@ -359,6 +446,10 @@
         },
         youngAdult: {
           badge: '9–35 MESES · ADULTO JOVEN ACTIVO',
+          mood: 'Energía y Personalidad al Máximo',
+          behaviorSummary: 'Decidido, expresivo y muy leal a su familia. Su olfato cazador pide juegos mentales a diario; sin retos, disfruta anunciando cualquier ruido de la casa.',
+          meters: { energy: 89, curiosity: 94, bonding: 94, spine: 86 },
+          signals: ['Sombra fiel por toda la casa', 'Instinto de olfato activo', 'Ama juegos de búsqueda'],
           spine: 'Una musculatura fuerte protege los discos: prioriza paseos regulares y conserva las rampas a diario.',
           nutrition: 'Transición a alimento de adulto completo hacia los 10–12 meses con raciones pesadas.',
           vet: 'Revisión anual, actualización vacunal, cepillado dental habitual y prevención antiparasitaria todo el año.',
@@ -366,6 +457,10 @@
         },
         primeAdult: {
           badge: '3–6 AÑOS · ETAPA ADULTA PLENA',
+          mood: 'Guardián Cariñoso y Equilibrado',
+          behaviorSummary: 'Personalidad madura y encantadora: ama acurrucarse bajo mantas tibias, pero activa su modo aventura al escuchar el clic de la correa.',
+          meters: { energy: 74, curiosity: 86, bonding: 98, spine: 96 },
+          signals: ['Adora las mantas y rutinas', 'Vigilante atento del hogar', 'Vínculo familiar profundo'],
           spine: 'Ventana de mayor atención a la hernia discal (IVDD): peso impecable, cero saltos de muebles y consulta rápida ante rigidez o dolor.',
           nutrition: 'Control estricto de calorías diarias (premios ≤ 10%) y revisión frecuente de cintura y costillas.',
           vet: 'Chequeos preventivos anuales con valoración ortopédica, neurológica básica, salud dental y analíticas.',
@@ -373,6 +468,10 @@
         },
         seniorCare: {
           badge: '7+ AÑOS · MADUREZ Y SÉNIOR',
+          mood: 'Sabiduría Serena y Ternura',
+          behaviorSummary: 'Ritmo tranquilo y muchísimo apego. Sigue disfrutando los paseos calmos para olfatear y los lugares cálidos; valora rutinas previsibles y suelos adherentes.',
+          meters: { energy: 48, curiosity: 72, bonding: 99, spine: 95 },
+          signals: ['Paseos tranquilos sin prisa', 'Busca rincones cálidos', 'Cariño sereno y constante'],
           spine: 'Rampas de pendiente suave, alfombras antideslizantes, cama ortopédica y paseos más cortos y frecuentes.',
           nutrition: 'Revisa proteína de calidad, omega-3 y calorías con tu veterinario según masa muscular y análisis.',
           vet: 'Consultas semestrales recomendadas por AAHA: corazón, riñones, hígado, vista, presión y boca.',
@@ -465,8 +564,11 @@
     rememberNote: document.querySelector('#age-remember-note'),
     submitLabel: document.querySelector('#age-submit-label'),
     submit: document.querySelector('#age-submit'),
+    screenBezel: document.querySelector('#age-screen-bezel'),
     screenBrand: document.querySelector('#age-screen-brand'),
     screenState: document.querySelector('#age-screen-state'),
+    scanOverlay: document.querySelector('#age-scan-overlay'),
+    scanLabel: document.querySelector('#age-scan-label'),
     emptyTitle: document.querySelector('#age-empty-title'),
     emptyCopy: document.querySelector('#age-empty-copy'),
     output: document.querySelector('#age-output'),
@@ -484,6 +586,11 @@
     milestoneProgressLabel: document.querySelector('#age-milestone-progress-label'),
     milestoneProgress: document.querySelector('#age-milestone-progress'),
     milestonePercent: document.querySelector('#age-milestone-percent'),
+    behaviorTitle: document.querySelector('#age-behavior-title'),
+    behaviorMood: document.querySelector('#age-behavior-mood'),
+    behaviorSummary: document.querySelector('#age-behavior-summary'),
+    behaviorMeters: document.querySelector('#age-behavior-meters'),
+    behaviorTags: document.querySelector('#age-behavior-tags'),
     careGridTitle: document.querySelector('#age-care-grid-title'),
     careSpineLabel: document.querySelector('#age-care-spine-label'),
     careSpineCopy: document.querySelector('#age-care-spine-copy'),
@@ -516,7 +623,9 @@
   };
 
   const storageKey = 'dachshund-age-profile-v1';
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let locale = 'pt';
+  let scanTimeoutId = null;
 
   function currentLocale() {
     const language = document.documentElement.lang.toLowerCase();
@@ -560,12 +669,14 @@
     if (elements.submitLabel) elements.submitLabel.textContent = words.calculate;
     else set(elements.submit, words.calculate);
     set(elements.screenBrand, words.screenBrand);
+    set(elements.scanLabel, words.scanLabel);
     const isActive = elements.output && !elements.output.hidden;
     set(elements.screenState, isActive ? words.screenLive : words.screenStandby);
     set(elements.emptyTitle, words.emptyTitle);
     set(elements.emptyCopy, words.emptyCopy);
     set(elements.resultEyebrow, words.resultEyebrow);
     set(elements.humanAgeLabel, words.humanAgeLabel);
+    set(elements.behaviorTitle, words.behaviorTitle);
     set(elements.focusTitle, words.focusTitle);
     set(elements.milestoneTitle, words.milestoneTitle);
     set(elements.milestoneProgressLabel, words.milestoneProgressLabel);
@@ -595,7 +706,7 @@
     const messageKey = elements.status?.dataset.messageKey;
     if (messageKey) set(elements.status, words.messages[messageKey] || words.errors[messageKey] || '');
     if (isActive && elements.resultName?.dataset.dogName) {
-      renderResult(elements.resultName.dataset.dogName, elements.resultName.dataset.birthDate);
+      renderResult(elements.resultName.dataset.dogName, elements.resultName.dataset.birthDate, false);
     }
     if (elements.shareOpen && !elements.shareOpen.hidden && elements.shareUrl?.value) {
       const sharedUrl = new URL(elements.shareUrl.value, window.location.href);
@@ -622,7 +733,82 @@
     return parts[0] || plural(0, words.days);
   }
 
-  function renderResult(name, birthDate) {
+  function animateValue(target, duration, onUpdate) {
+    if (prefersReducedMotion() || duration <= 0) {
+      onUpdate(target);
+      return;
+    }
+    const start = performance.now();
+    const tick = now => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      onUpdate(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function renderBehaviorPanel(words, momentData, animate) {
+    if (elements.behaviorMood) elements.behaviorMood.textContent = momentData.mood || '';
+    if (elements.behaviorSummary) elements.behaviorSummary.textContent = momentData.behaviorSummary || '';
+
+    if (elements.behaviorMeters && momentData.meters) {
+      const entries = [
+        { key: 'energy', val: momentData.meters.energy, tone: 'meter-energy' },
+        { key: 'curiosity', val: momentData.meters.curiosity, tone: 'meter-curiosity' },
+        { key: 'bonding', val: momentData.meters.bonding, tone: 'meter-bonding' },
+        { key: 'spine', val: momentData.meters.spine, tone: 'meter-spine' }
+      ];
+      elements.behaviorMeters.replaceChildren(...entries.map(item => {
+        const row = document.createElement('div');
+        row.className = 'behavior-meter-item';
+        const head = document.createElement('div');
+        head.className = 'behavior-meter-head';
+        const lbl = document.createElement('span');
+        lbl.textContent = words.behaviorMeters[item.key];
+        const pct = document.createElement('strong');
+        pct.textContent = animate && !prefersReducedMotion() ? '0%' : `${item.val}%`;
+        head.append(lbl, pct);
+
+        const track = document.createElement('div');
+        track.className = 'behavior-meter-track';
+        const fill = document.createElement('div');
+        fill.className = `behavior-meter-fill ${item.tone}`;
+        fill.style.width = animate && !prefersReducedMotion() ? '0%' : `${item.val}%`;
+        track.append(fill);
+
+        row.append(head, track);
+        if (animate && !prefersReducedMotion()) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              fill.style.width = `${item.val}%`;
+            });
+          });
+          animateValue(item.val, 620, current => { pct.textContent = `${current}%`; });
+        }
+        return row;
+      }));
+    }
+
+    if (elements.behaviorTags && Array.isArray(momentData.signals)) {
+      elements.behaviorTags.replaceChildren(...momentData.signals.map((sig, idx) => {
+        const span = document.createElement('span');
+        span.className = 'behavior-signal-pill';
+        span.style.animationDelay = `${idx * 75}ms`;
+        span.textContent = `✦ ${sig}`;
+        return span;
+      }));
+    }
+  }
+
+  function triggerRevealAnimation() {
+    if (!elements.output || prefersReducedMotion()) return;
+    elements.output.classList.remove('age-output-enter');
+    void elements.output.offsetWidth;
+    elements.output.classList.add('age-output-enter');
+  }
+
+  function commitRender(name, birthDate, animate) {
     const age = calculator.calculateAge(birthDate, new Date());
     if (!age) return false;
     const words = copy[locale];
@@ -637,30 +823,50 @@
     if (elements.screenState) {
       elements.screenState.textContent = words.screenLive;
       elements.screenState.classList.add('is-live');
+      elements.screenState.classList.remove('is-scanning');
     }
     elements.resultName.textContent = name;
     elements.resultName.dataset.dogName = name;
     elements.resultName.dataset.birthDate = birthDate;
     if (elements.momentBadge) elements.momentBadge.textContent = momentData.badge;
     elements.resultAge.textContent = `${formatAge(age)} ${words.agePhrase}`;
-    if (elements.humanAgeValue) elements.humanAgeValue.textContent = words.humanAgeUnit(humanYears);
-    elements.ageMonth.textContent = `${words.monthLabel}: ${age.completedMonths}`;
 
     const milestone = calculator.getNextMonthMilestone(birthDate, new Date());
     const numberLocale = locale === 'pt' ? 'pt-BR' : locale;
+    const formatter = new Intl.NumberFormat(numberLocale);
     const milestoneDate = new Date(`${milestone.date}T00:00:00Z`);
     const formattedMilestoneDate = new Intl.DateTimeFormat(numberLocale, {
       day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
     }).format(milestoneDate);
-    elements.totalDays.textContent = `${words.totalDaysLabel}: ${new Intl.NumberFormat(numberLocale).format(age.totalDays)}`;
+
+    elements.ageMonth.textContent = `${words.monthLabel}: ${age.completedMonths}`;
     elements.milestoneCopy.textContent = words.milestoneText(
       milestone.nextCompletedMonth,
       formattedMilestoneDate,
       milestone.daysRemaining
     );
-    elements.milestoneProgress.value = milestone.progressPercent;
-    elements.milestoneProgress.setAttribute('aria-valuetext', `${milestone.progressPercent}%`);
-    elements.milestonePercent.textContent = `${milestone.progressPercent}%`;
+
+    if (animate && !prefersReducedMotion()) {
+      animateValue(humanYears, 520, v => {
+        if (elements.humanAgeValue) elements.humanAgeValue.textContent = words.humanAgeUnit(v);
+      });
+      animateValue(age.totalDays, 640, v => {
+        elements.totalDays.textContent = `${words.totalDaysLabel}: ${formatter.format(v)}`;
+      });
+      animateValue(milestone.progressPercent, 580, v => {
+        elements.milestoneProgress.value = v;
+        elements.milestoneProgress.setAttribute('aria-valuetext', `${v}%`);
+        elements.milestonePercent.textContent = `${v}%`;
+      });
+    } else {
+      if (elements.humanAgeValue) elements.humanAgeValue.textContent = words.humanAgeUnit(humanYears);
+      elements.totalDays.textContent = `${words.totalDaysLabel}: ${formatter.format(age.totalDays)}`;
+      elements.milestoneProgress.value = milestone.progressPercent;
+      elements.milestoneProgress.setAttribute('aria-valuetext', `${milestone.progressPercent}%`);
+      elements.milestonePercent.textContent = `${milestone.progressPercent}%`;
+    }
+
+    renderBehaviorPanel(words, momentData, animate);
 
     if (elements.careSpineCopy) elements.careSpineCopy.textContent = momentData.spine;
     if (elements.careNutritionCopy) elements.careNutritionCopy.textContent = momentData.nutrition;
@@ -682,6 +888,35 @@
       if (active) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
     });
+
+    if (animate) triggerRevealAnimation();
+    return true;
+  }
+
+  function renderResult(name, birthDate, animate = true) {
+    if (!calculator.calculateAge(birthDate, new Date())) return false;
+    clearTimeout(scanTimeoutId);
+
+    if (!animate || prefersReducedMotion() || !elements.scanOverlay) {
+      elements.screenBezel?.classList.remove('is-scanning');
+      if (elements.scanOverlay) elements.scanOverlay.hidden = true;
+      return commitRender(name, birthDate, animate);
+    }
+
+    const words = copy[locale];
+    elements.screenBezel?.classList.add('is-scanning');
+    elements.scanOverlay.hidden = false;
+    if (elements.scanLabel) elements.scanLabel.textContent = words.scanLabel;
+    if (elements.screenState) {
+      elements.screenState.textContent = words.screenScanning;
+      elements.screenState.classList.add('is-scanning');
+    }
+
+    scanTimeoutId = setTimeout(() => {
+      elements.screenBezel?.classList.remove('is-scanning');
+      elements.scanOverlay.hidden = true;
+      commitRender(name, birthDate, true);
+    }, 390);
     return true;
   }
 
@@ -707,18 +942,22 @@
   elements.quickButtons.forEach(button => {
     button.addEventListener('click', () => {
       const preset = button.dataset.agePreset;
+      elements.quickButtons.forEach(b => b.classList.toggle('is-active', b === button));
       const sampleNames = {
-        pt: { puppy: 'Bento', adult: 'Amora', senior: 'Otto' },
-        en: { puppy: 'Milo', adult: 'Poppy', senior: 'Oscar' },
-        es: { puppy: 'Luka', adult: 'Mora', senior: 'Bruno' }
+        pt: { puppy: 'Bento', young: 'Luna', adult: 'Amora', senior: 'Otto' },
+        en: { puppy: 'Milo', young: 'Hazel', adult: 'Poppy', senior: 'Oscar' },
+        es: { puppy: 'Luka', young: 'Kira', adult: 'Mora', senior: 'Bruno' }
       };
-      const monthsMap = { puppy: 4, adult: 38, senior: 112 };
+      const monthsMap = { puppy: 4, young: 18, adult: 38, senior: 112 };
       const sampleName = sampleNames[locale]?.[preset] || 'Amora';
-      const sampleDob = dateMonthsAgo(monthsMap[preset] || 36);
+      const sampleDob = dateMonthsAgo(monthsMap[preset] || 38);
       elements.name.value = sampleName;
       elements.birth.value = sampleDob;
       setStatus('');
-      renderResult(sampleName, sampleDob);
+      renderResult(sampleName, sampleDob, true);
+      if (window.innerWidth <= 920) {
+        elements.screenBezel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     });
   });
 
@@ -748,8 +987,9 @@
       elements.birth.focus();
       return;
     }
+    elements.quickButtons.forEach(b => b.classList.remove('is-active'));
     saveProfile(name, birthDate);
-    renderResult(name, birthDate);
+    renderResult(name, birthDate, true);
   });
 
   elements.rememberCheckbox.addEventListener('change', () => {
@@ -809,7 +1049,7 @@
     elements.name.value = linkedName.slice(0, 40);
     elements.birth.value = linkedBirth;
     if (elements.name.value && elements.birth.value) {
-      form.requestSubmit();
+      commitRender(elements.name.value.trim(), elements.birth.value, false);
       if (!elements.output.hidden) {
         document.querySelector('#idade')?.scrollIntoView({ behavior: 'instant', block: 'start' });
       }
@@ -821,10 +1061,8 @@
         elements.name.value = saved.name.slice(0, 40);
         elements.birth.value = saved.birthDate;
         elements.rememberCheckbox.checked = true;
-        renderResult(elements.name.value, elements.birth.value);
+        commitRender(saved.name.slice(0, 40), saved.birthDate, false);
       }
-    } catch (error) {
-      // Ignore unavailable storage.
-    }
+    } catch (error) { /* Ignore storage errors */ }
   }
 })();

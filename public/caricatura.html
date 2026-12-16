@@ -51,24 +51,28 @@
           <ul class="hero-tech-specs" aria-label="Recursos do ateliê">
             <li><strong>4</strong><span data-i18n="specStyles">estilos artísticos</span></li>
             <li><strong>2K</strong><span data-i18n="specRealtime">geração em tempo real</span></li>
-            <li><strong id="hero-public-count">3</strong><span data-i18n="specPublic">artes no ecrã público</span></li>
+            <li><strong id="hero-public-count">4</strong><span data-i18n="specPublic">artes no ecrã público</span></li>
           </ul>
           <p class="portrait-style-note" data-i18n="styleNote">Ilustração original inspirada em capas cinematográficas de jogos urbanos — sem logotipos, armas ou franquias registradas.</p>
         </div>
 
-        <div class="portrait-hero-triptych" aria-hidden="true">
-          <figure class="triptych-card triptych-card-left">
-            <img src="/images/studio/style-comic.webp" alt="" onerror="this.src='/images/gallery/06.webp'" />
-            <figcaption data-i18n="styleComic">Quadrinhos Pop</figcaption>
-          </figure>
-          <figure class="triptych-card triptych-card-center">
+        <div class="portrait-hero-triptych portrait-hero-quartet" aria-label="Modelos refinados de exemplo">
+          <button type="button" class="triptych-card triptych-card-1" data-hero-style="urban">
             <img src="/images/studio/style-urban.webp" alt="" onerror="this.src='/images/hero.jpg'" />
-            <figcaption data-i18n="styleUrban">Capa Urbana</figcaption>
-          </figure>
-          <figure class="triptych-card triptych-card-right">
+            <span class="triptych-tag">01 · <b data-i18n="styleUrban">Capa Urbana</b></span>
+          </button>
+          <button type="button" class="triptych-card triptych-card-2" data-hero-style="comic">
+            <img src="/images/studio/style-comic.webp" alt="" onerror="this.src='/images/gallery/06.webp'" />
+            <span class="triptych-tag">02 · <b data-i18n="styleComic">Quadrinhos Pop</b></span>
+          </button>
+          <button type="button" class="triptych-card triptych-card-3" data-hero-style="storybook">
             <img src="/images/studio/style-storybook.webp" alt="" onerror="this.src='/images/gallery/04.webp'" />
-            <figcaption data-i18n="styleStorybook">Conto Ilustrado</figcaption>
-          </figure>
+            <span class="triptych-tag">03 · <b data-i18n="styleStorybook">Conto Ilustrado</b></span>
+          </button>
+          <button type="button" class="triptych-card triptych-card-4" data-hero-style="neon">
+            <img src="/images/studio/style-neon.webp" alt="" onerror="this.src='/images/hero-white-blue-eyes.webp'" />
+            <span class="triptych-tag">04 · <b data-i18n="styleNeon">Noite Neon</b></span>
+          </button>
         </div>
       </div>
     </section>
@@ -114,24 +118,36 @@
             <legend class="studio-field-label" data-i18n="styleLabel">Escolha o acabamento artístico</legend>
             <div class="style-cards" id="style-cards" role="radiogroup" aria-label="Acabamento artístico">
               <button type="button" class="style-card is-selected" data-style="urban" role="radio" aria-checked="true">
-                <span class="style-swatch swatch-urban" aria-hidden="true"></span>
-                <strong data-i18n="styleUrban">Capa Urbana</strong>
-                <small data-i18n="styleUrbanDesc">Clima cinematográfico de jogo</small>
+                <span class="style-card-thumb" aria-hidden="true"><img src="/images/studio/style-urban.webp" alt="" onerror="this.src='/images/hero.jpg'" /></span>
+                <span class="style-card-copy">
+                  <span class="style-swatch swatch-urban" aria-hidden="true"></span>
+                  <strong data-i18n="styleUrban">Capa Urbana</strong>
+                  <small data-i18n="styleUrbanDesc">Clima cinematográfico de jogo</small>
+                </span>
               </button>
               <button type="button" class="style-card" data-style="comic" role="radio" aria-checked="false">
-                <span class="style-swatch swatch-comic" aria-hidden="true"></span>
-                <strong data-i18n="styleComic">Quadrinhos Pop</strong>
-                <small data-i18n="styleComicDesc">Traço vibrante e meio-tom</small>
+                <span class="style-card-thumb" aria-hidden="true"><img src="/images/studio/style-comic.webp" alt="" onerror="this.src='/images/gallery/06.webp'" /></span>
+                <span class="style-card-copy">
+                  <span class="style-swatch swatch-comic" aria-hidden="true"></span>
+                  <strong data-i18n="styleComic">Quadrinhos Pop</strong>
+                  <small data-i18n="styleComicDesc">Traço vibrante e meio-tom</small>
+                </span>
               </button>
               <button type="button" class="style-card" data-style="storybook" role="radio" aria-checked="false">
-                <span class="style-swatch swatch-storybook" aria-hidden="true"></span>
-                <strong data-i18n="styleStorybook">Conto Ilustrado</strong>
-                <small data-i18n="styleStorybookDesc">Luz dourada e pintura fina</small>
+                <span class="style-card-thumb" aria-hidden="true"><img src="/images/studio/style-storybook.webp" alt="" onerror="this.src='/images/gallery/04.webp'" /></span>
+                <span class="style-card-copy">
+                  <span class="style-swatch swatch-storybook" aria-hidden="true"></span>
+                  <strong data-i18n="styleStorybook">Conto Ilustrado</strong>
+                  <small data-i18n="styleStorybookDesc">Luz dourada e pintura fina</small>
+                </span>
               </button>
               <button type="button" class="style-card" data-style="neon" role="radio" aria-checked="false">
-                <span class="style-swatch swatch-neon" aria-hidden="true"></span>
-                <strong data-i18n="styleNeon">Noite Neon</strong>
-                <small data-i18n="styleNeonDesc">Editorial futurista noturno</small>
+                <span class="style-card-thumb" aria-hidden="true"><img src="/images/studio/style-neon.webp" alt="" onerror="this.src='/images/hero-white-blue-eyes.webp'" /></span>
+                <span class="style-card-copy">
+                  <span class="style-swatch swatch-neon" aria-hidden="true"></span>
+                  <strong data-i18n="styleNeon">Noite Neon</strong>
+                  <small data-i18n="styleNeonDesc">Editorial futurista noturno</small>
+                </span>
               </button>
             </div>
             <input type="hidden" id="portrait-style" name="style" value="urban" />
@@ -140,7 +156,7 @@
           <div class="studio-inputs-row">
             <div>
               <label class="studio-field-label" for="pet-name" data-i18n="petNameLabel">Nome do dachshund (opcional)</label>
-              <input class="studio-text-input" id="pet-name" name="petName" type="text" maxlength="36" autocomplete="off" placeholder="Ex.: Amora & Luana" data-i18n-placeholder="petNamePlaceholder" />
+              <input class="studio-text-input" id="pet-name" name="petName" type="text" maxlength="36" autocomplete="off" placeholder="Ex.: Amora" data-i18n-placeholder="petNamePlaceholder" />
             </div>
             <div>
               <div class="field-label-row">
@@ -207,12 +223,13 @@
                     <button type="button" class="screen-chip-btn" id="screen-open-lightbox" data-i18n="expandBtn">Ampliar ↗</button>
                   </div>
                 </div>
+                <div class="screen-auto-bar" aria-hidden="true"><span id="screen-auto-fill"></span></div>
               </div>
 
               <div class="screen-filmstrip-bar">
                 <div class="filmstrip-header">
                   <span data-i18n="filmstripLabel">NAVEGUE PELO ECRÃ PÚBLICO</span>
-                  <span class="filmstrip-counter" id="screen-counter">1 / 3</span>
+                  <span class="filmstrip-counter" id="screen-counter">1 / 4</span>
                 </div>
                 <div class="screen-filmstrip" id="screen-filmstrip" aria-label="Miniaturas do ecrã público"></div>
               </div>
@@ -231,10 +248,19 @@
               <div class="live-generating" id="live-generating" hidden>
                 <div class="scan-frame">
                   <img id="scan-source-image" alt="" />
+                  <div class="scan-grid" aria-hidden="true"></div>
+                  <div class="scan-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                   <div class="scan-beam" aria-hidden="true"></div>
                   <div class="scan-hud">
                     <span class="scan-badge"><span class="live-dot" aria-hidden="true"></span><span data-i18n="processingLabel">IA GERANDO EM TEMPO REAL</span></span>
                     <span class="scan-timer" id="scan-timer">00:00s</span>
+                  </div>
+                  <div class="scan-progress-dock">
+                    <div class="scan-progress-meta">
+                      <span id="scan-stage-note" data-i18n="pipeStep1">Otimizando retrato</span>
+                      <strong id="scan-progress-pct">12%</strong>
+                    </div>
+                    <div class="scan-progress-track"><span class="scan-progress-fill" id="scan-progress-fill"></span></div>
                   </div>
                 </div>
                 <ol class="pipeline-steps" id="pipeline-steps">
@@ -248,6 +274,7 @@
               <!-- Completed Result + Before/After Interactive Slider -->
               <div class="live-result" id="result-figure" hidden>
                 <div class="compare-stage" id="compare-stage">
+                  <div class="compare-reveal-flash" id="compare-reveal-flash" aria-hidden="true"></div>
                   <img class="compare-after" id="result-image" alt="Caricatura gerada" data-i18n-alt="resultAlt" />
                   <div class="compare-before-wrap" id="compare-before-wrap">
                     <img class="compare-before" id="compare-before-image" alt="" />

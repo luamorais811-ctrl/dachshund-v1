@@ -2,63 +2,39 @@
 
 ## Objetivo
 
-Manter um site editorial premium e responsivo sobre dachshunds e acrescentar um ateliê que transforme, com consentimento, uma foto da pessoa com o pet em uma caricatura original. Disponibilizar português brasileiro, inglês e espanhol em todas as páginas e controles.
+Entregar um aplicativo web editorial e comercial nível ouro sobre a raça Dachshund, combinando autoridade educativa, vitrine interativa de pelagens raras, perfil biológico animado de idade e comportamento, ateliê de caricaturas com IA em tempo real e um Concierge Comercial de reserva de filhotes pronto para demonstração e venda a canis (white-label). Disponibilizar português brasileiro (padrão), inglês e espanhol em todas as páginas e controles.
 
-## Página editorial
+## Página editorial e comercial (`public/index.html`)
 
-- Abrir a página inicial com um Ecrã Cinematográfico exibindo um dachshund raro (Isabella & Canela Dapple de pelo longo) emergindo progressivamente em foco enquanto as informações e CTAs se sobrepõem, respeitando `prefers-reduced-motion`.
-- Aplicar estética de Ecrã interativo ao longo de toda a página inicial: Hero Ecrã, Ecrã de Variedades (`#variedades`), Ecrã Preventivo de Saúde & Coluna (`#saude`), Ecrã Vitrine das 19 Pelagens (`#galeria`), Mini Ecrã Público do Ateliê IA (`#retratos`) e Ecrã Biológico de Idade & Momento (`#idade`).
-- Expandir a galeria de variedades/cores com 10 novas fotos de pelagens raras e lindas (`gallery/10.webp` a `gallery/19.webp`), totalizando 19 retratos navegáveis com filtros (`Raras (10)`, `Dapple`, `Diluídas`, `Creme`, `Pelo duro`, `Clássicas`), projeção no ecrã e reprodução automática com pausa.
-- Transformar “Descubra a idade do seu cão e o momento” em um Ecrã Biológico interativo atualizado com 6 janelas detalhadas de vida (Neonatal, Socialização, Crescimento, Adulto Jovem, Adulto Maduro e Cuidado Sênior), estimativa educativa em anos humanos, telemetria em 4 pilares (Coluna/IVDD, Nutrição/Peso ideal, Veterinário/Prevenção e Mente/Enriquecimento), presets rápidos, total de dias completos e próximo marco mensal.
-- Localizar texto, rótulos, mensagens, metadados e controles em PT-BR, EN e ES.
-- Manter a opção de lembrar o perfil somente mediante consentimento e gerar URL compartilhável somente após clique explícito. A URL inclui nome e data.
-- Manter o crédito centralizado “Desenvolvido por Luana Morais de Almeida” e o link do LinkedIn no rodapé.
+- Abrir a página inicial com um Ecrã Cinematográfico exibindo o Dachshund raro de **pelo curto branco com olhos azuis** (`hero-white-blue-eyes.webp`) emergindo progressivamente em foco enquanto as informações e CTAs se sobrepõem, respeitando `prefers-reduced-motion`.
+- Aplicar estética de Ecrã interativo ao longo de toda a página inicial: Hero Ecrã, Ecrã de Variedades (`#variedades`), Ecrã Preventivo de Saúde & Coluna (`#saude`), Ecrã Vitrine das **39 Pelagens** (`#galeria`), Mini Ecrã Público do Ateliê IA (`#retratos`), Ecrã Biológico de Idade & Comportamento do Momento (`#idade`) e Ecrã Concierge Comercial de Filhotes (`#contato-canil`).
+- Expandir a galeria de pelagens para **39 retratos fotorrealistas** (`gallery/01.webp` a `gallery/39.webp`), incluindo o Branco Olhos Azuis (`20.webp`), 10 modelos Piebald (`14`, `21`–`29`) e ampla variedade de cores no Pelo Curto (`30`–`39`), com filtros (`Todas (39)`, `Raras (28)`, `Piebald (10)`, `Pelo curto (29)`, `Dapple`, `Diluições`, `Creme`, `Pelo duro`), projeção no ecrã e **Lightbox em tela cheia** (`#coat-lightbox`) com botão de interesse conectado ao Concierge.
+- Enriquecer o Ecrã Biológico de Idade (`#idade`) com **scanner animado de leitura**, 4 presets rápidos (`Filhote · 4m`, `Jovem · 1a 6m`, `Adulto · 3a`, `Sênior · 9a`), contagem numérica progressiva e painel animado **Comportamento & Energia do Momento** (humor, resumo comportamental, 4 medidores luminosos animados — Energia, Curiosidade/Faro, Apego/Vínculo e Atenção à Coluna IVDD — e 3 sinais típicos da fase), além da telemetria de cuidados e próximo marco mensal.
+- Substituir a antiga seção de newsletter/e-mail pelo **Concierge Comercial `#contato-canil`** (“Entre em contato para ter seu amigo de 4 patas”), em formato white-label com nome fictício personalizável (`Canil Casa Teckel` em `KENNEL_BRAND` no topo de `public/site.js`), **sem exibir preços ou valores**, demonstrando a jornada real de um interessado em adquirir um Dachshund: 4 diferenciais do canil, 3 cards clicáveis de ninhadas/disponibilidade, formulário expansível com envio real para `POST /api/leads` (gerando protocolo `#CT-YYYY-XXXX`), botão direto para WhatsApp com resumo pronto, copiar resumo e botão flutuante discreto no canto inferior esquerdo.
+- Garantir **zero deslizamento horizontal no celular** (mobile `scrollWidth <= innerWidth`), preservando a correção da caixa de data no iPhone e a rolagem vertical fluida.
+- Localizar texto, rótulos, mensagens, metadados, Lightbox, comportamento e Concierge em PT-BR, EN e ES.
+- Manter a opção de lembrar o perfil de idade somente mediante consentimento e gerar URL compartilhável somente após clique explícito.
+- Manter o crédito centralizado “Desenvolvido por Luana Morais de Almeida” com ícone e link para o LinkedIn no rodapé de todas as páginas.
 
-## Ateliê de caricaturas
+## Ateliê de caricaturas (`public/caricatura.html`)
 
-- Oferecer página própria (`caricatura.html`) com estética escura de estúdio de alta tecnologia, upload de foto da pessoa com o dachshund ou somente do dachshund, consentimento explícito antes de enviar, 4 estilos selecionáveis (`urban`, `comic`, `storybook`, `neon`), geração IA em tempo real com telemetria de progresso e comparador interativo Antes & Depois.
-- Exibir um Ecrã interativo ao vivo ao lado do console de criação, com modo “Ecrã público” (vitrine geral rotativa + faixa de miniaturas com ampliação ao aproximar) e modo “Minha criação”, além de um Mural Público completo com filtro por estilo e visualização em tela cheia.
-- Permitir publicar a caricatura gerada no Ecrã Público geral mediante consentimento explícito, com legenda opcional (até 160 caracteres) e opção de remover a própria publicação pelo mesmo navegador.
-- Enriquecer a página inicial com maior contraste visual (menos áreas brancas contínuas), novas fotografias editoriais em `public/images/studio/` e um Mini Ecrã Público ao vivo na seção do Ateliê.
-- Gerar uma caricatura original, preservando as características reconhecíveis da pessoa e do pet. O estilo urbano pode evocar em termos gerais capas cinematográficas de jogos, sem copiar franquias, logos, personagens ou arte protegida.
-- Redimensionar a imagem no navegador e validar tipo e tamanho no backend antes de chamar a Gemini API.
-- Guardar automaticamente a imagem gerada em IndexedDB no aparelho e navegador atuais. Não guardar a foto original em disco no servidor.
-- Exibir o mural em painel sobreposto; permitir selecionar miniaturas, abrir a imagem ampliada, navegar lateralmente e usar setas do teclado.
-- Disponibilizar salvar e compartilhamento nativo quando compatível e ação explícita para apagar o mural.
-- Mostrar estado de carregamento, erro, sucesso e quantidade do mural em regiões acessíveis.
+- Exibir **4 modelos refinados de exemplo contendo somente Dachshunds (zero pessoas/humanos)** no quarteto interativo do Hero, nas miniaturas dos 4 cards de estilo (`Capa Urbana`, `Quadrinhos Pop`, `Conto Ilustrado`, `Noite Neon`), no Ecrã Público e no Mini Ecrã da página inicial.
+- Oferecer upload de foto da pessoa com o dachshund ou somente do dachshund, consentimento explícito antes de enviar, geração IA em tempo real com **scanner holográfico animado** (grade técnica, cantos de visor, barra de progresso percentual e mensagens dinâmicas por etapa) e **flash de revelação + varredura demonstrativa** no comparador interativo Antes & Depois.
+- Manter Ecrã Público ao vivo com barra de progresso de rotação automática, faixa de miniaturas com ampliação ao aproximar, publicação opcional com legenda (até 160 caracteres), mural privado em IndexedDB, download, compartilhamento nativo e remoção segura da própria publicação.
 
 ## Idiomas e sazonalidade
 
-- Toda a interface da home e do ateliê deve oferecer PT-BR, inglês e espanhol.
-- O idioma deve considerar `?lang=` e a preferência existente no navegador, com PT-BR como padrão.
-- A edição natalina começa desligada. De 3 a 26 de dezembro, inclusive, todos os anos, também em 2026, mostrar botão opt-in junto aos idiomas; fora dessa janela, ocultá-lo.
-- Calcular a janela no fuso `America/Sao_Paulo`. Não guardar a escolha entre visitas.
-- A mesma janela vale para acrescentar detalhes natalinos ao prompt Gemini. Não gerar conteúdo sazonal fora da janela.
+- Toda a interface da home e do ateliê oferece PT-BR (padrão), inglês e espanhol sincronizados entre páginas.
+- A edição natalina começa desligada; entre 3 e 26 de dezembro (inclusive, em 2026 e todos os anos, fuso `America/Sao_Paulo`), exibe o botão opt-in junto aos idiomas e se oculta fora dessa janela, sem persistir entre visitas.
+- A mesma janela vale para acrescentar detalhes natalinos ao prompt Gemini.
 
 ## Privacidade e segurança
 
 - Nunca incluir `GEMINI_API_KEY` no frontend ou em arquivos versionados.
-- O usuário deve consentir antes da transmissão da imagem ao serviço Gemini.
-- Informar que a foto é enviada ao Google Gemini após o consentimento; a aplicação não persiste o original no servidor.
-- Guardar caricaturas apenas no IndexedDB local, sem sincronização; permitir apagar. A limpeza de dados do navegador pode remover o mural.
-- Limitar tipos e tamanhos aceitos, aplicar limite de solicitações e evitar registrar corpos, prompt ou chaves.
-- O link compartilhável do perfil expõe nome e data na URL; indicar isso antes de compartilhar.
+- Consentimento explícito antes de transmitir fotos à IA; fotos originais nunca são salvas em disco.
+- Validar tipos, tamanhos, sanitizar campos e aplicar rate limiting em `/api/generate`, `/api/gallery` e `/api/leads`.
 
 ## Setup e entrega
 
-- Usar HTML, CSS e JavaScript sem framework; backend Python executável localmente.
-- Documentar árvore de arquivos, criação de pastas no VS Code, Python virtualenv, `requirements.txt`, `.env`, testes e extensões recomendadas.
-- Hospedagem estática isolada não é suficiente para executar `/api/generate`; explicar necessidade de backend Python com segredo protegido.
-- Entregar arquivos e imagens individualmente, sem arquivo ZIP.
-
-## Tema e direção visual
-
-- Clássico premium como padrão; clareza e acabamento refinados sem reproduzir marcas ou ativos Apple.
-- Tema natalino mais alegre, opt-in, com contraste legível e movimento reduzido quando solicitado pelo sistema.
-- Corrigir o controle de data do perfil para caber no cartão em iPhone, preservar o seletor nativo e evitar overflow horizontal.
-
-## Restrições editoriais
-
-- Conteúdo de saúde é educativo e não substitui veterinário.
-- Não apresentar cor, marca de ração ou idade fixa de castração como recomendação universal.
-- Distinguir correlação de causalidade e não alegar credenciais ou autoria não informadas.
+- HTML, CSS e JavaScript nativos + backend Python (`server.py`) executável no VS Code sem frameworks pesados.
+- Entregar prévia temporária e todos os códigos e imagens como arquivos individuais (sem ZIP), com guia atualizado para VS Code, Python e personalização rápida da marca do canil.

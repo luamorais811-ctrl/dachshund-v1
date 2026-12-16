@@ -5,44 +5,58 @@
     {
       id: 'sample-urban',
       sample: true,
-      petName: { pt: 'Amora & Luana', en: 'Amora & Luana', es: 'Amora y Luana' },
+      petName: { pt: 'Amora · Capa Urbana', en: 'Amora · Urban Cover', es: 'Amora · Portada Urbana' },
       caption: {
-        pt: 'Pôr do sol dourado depois do passeio — exemplo do estilo Capa Urbana.',
-        en: 'Golden sunset after our walk — Urban Cover style showcase.',
-        es: 'Atardecer dorado tras el paseo — ejemplo del estilo Portada Urbana.'
+        pt: 'Dachshund preto e canela na orla ao pôr do sol — acabamento Capa Urbana.',
+        en: 'Black & tan dachshund on the sunset boardwalk — Urban Cover finish.',
+        es: 'Dachshund negro y fuego en el paseo al atardecer — acabado Portada Urbana.'
       },
       style: 'urban',
       imageUrl: '/images/studio/style-urban.webp',
-      fallbackUrl: '/images/hero.jpg',
+      fallbackUrl: '/images/hero-white-blue-eyes.webp',
       createdAt: '2026-12-16T09:00:00-03:00'
     },
     {
       id: 'sample-comic',
       sample: true,
-      petName: { pt: 'Theo · Super Teckel', en: 'Theo · Super Dachshund', es: 'Theo · Súper Teckel' },
+      petName: { pt: 'Theo · Piebald Pop', en: 'Theo · Pop Piebald', es: 'Theo · Piebald Pop' },
       caption: {
-        pt: 'Correndo pelo parque em edição de colecionador Quadrinhos Pop.',
-        en: 'Zooming through the park in Pop Comic collector style.',
-        es: 'Corriendo por el parque en estilo Cómic Pop de colección.'
+        pt: 'Piebald pelo curto trotando feliz no jardim em edição Quadrinhos Pop.',
+        en: 'Smooth piebald trotting joyfully through the garden in Pop Comic edition.',
+        es: 'Piebald de pelo corto trotando feliz en el jardín en edición Cómic Pop.'
       },
       style: 'comic',
       imageUrl: '/images/studio/style-comic.webp',
-      fallbackUrl: '/images/gallery/06.webp',
+      fallbackUrl: '/images/gallery/21.webp',
       createdAt: '2026-12-16T08:45:00-03:00'
     },
     {
       id: 'sample-storybook',
       sample: true,
-      petName: { pt: 'Mel · Conto de Inverno', en: 'Mel · Winter Tale', es: 'Mel · Cuento de Invierno' },
+      petName: { pt: 'Mel · Creme Inglês', en: 'Mel · English Cream', es: 'Mel · Crema Inglés' },
       caption: {
-        pt: 'Luz quente de estúdio e pinceladas suaves no estilo Conto Ilustrado.',
-        en: 'Warm studio light and painterly detail in Illustrated Storybook style.',
-        es: 'Luz cálida de estudio y pinceladas suaves en estilo Cuento Ilustrado.'
+        pt: 'Pelo longo creme inglês na biblioteca dourada em pintura Conto Ilustrado.',
+        en: 'Long-haired English cream in a golden library in Illustrated Tale style.',
+        es: 'Pelo largo crema inglés en biblioteca dorada estilo Cuento Ilustrado.'
       },
       style: 'storybook',
       imageUrl: '/images/studio/style-storybook.webp',
-      fallbackUrl: '/images/gallery/04.webp',
+      fallbackUrl: '/images/gallery/15.webp',
       createdAt: '2026-12-16T08:30:00-03:00'
+    },
+    {
+      id: 'sample-neon',
+      sample: true,
+      petName: { pt: 'Luna · Olhos Azuis', en: 'Luna · Blue Eyes', es: 'Luna · Ojos Azules' },
+      caption: {
+        pt: 'Dachshund branco pelo curto de olhos azuis no terraço noturno — Noite Neon.',
+        en: 'Rare white smooth dachshund with blue eyes on a city terrace — Neon Night.',
+        es: 'Dachshund blanco de pelo corto y ojos azules en terraza nocturna — Noche Neón.'
+      },
+      style: 'neon',
+      imageUrl: '/images/studio/style-neon.webp',
+      fallbackUrl: '/images/gallery/20.webp',
+      createdAt: '2026-12-16T08:15:00-03:00'
     }
   ];
 
@@ -82,7 +96,7 @@
       styleNeon: 'Noite Neon',
       styleNeonDesc: 'Editorial futurista noturno',
       petNameLabel: 'Nome do dachshund (opcional)',
-      petNamePlaceholder: 'Ex.: Amora & Luana',
+      petNamePlaceholder: 'Ex.: Amora',
       captionLabel: 'Legenda para o ecrã (opcional)',
       captionPlaceholder: 'Ex.: Nosso pôr do sol favorito depois do passeio!',
       consent: 'Autorizo o envio temporário desta foto à IA Gemini para criar a caricatura. A foto original nunca é salva nem publicada.',
@@ -101,6 +115,12 @@
       pipeStep2: 'Mapeando traços & pelagem',
       pipeStep3: 'Ilustrando no Gemini',
       pipeStep4: 'Acabamento de alta definição',
+      stageNotes: [
+        'Preparando iluminação e nitidez do retrato…',
+        'Mapeando expressão, orelhas e brilho da pelagem…',
+        'Sintetizando pinceladas artísticas em tempo real…',
+        'Refinando textura final para o Ecrã ao Vivo…'
+      ],
       beforeLabel: 'Original',
       afterLabel: 'Caricatura IA',
       resultAlt: 'Caricatura gerada',
@@ -209,7 +229,7 @@
       styleNeon: 'Neon Night',
       styleNeonDesc: 'Futuristic nocturnal editorial',
       petNameLabel: 'Dachshund’s name (optional)',
-      petNamePlaceholder: 'e.g., Amora & Luana',
+      petNamePlaceholder: 'e.g., Poppy',
       captionLabel: 'Public screen caption (optional)',
       captionPlaceholder: 'e.g., Our favorite sunset after the park walk!',
       consent: 'I authorize sending this photo temporarily to Gemini AI to create the caricature. The original photo is never saved or published.',
@@ -228,6 +248,12 @@
       pipeStep2: 'Mapping features & coat',
       pipeStep3: 'Illustrating with Gemini',
       pipeStep4: 'High-definition polish',
+      stageNotes: [
+        'Balancing portrait light and framing…',
+        'Mapping expression, ears, and coat shine…',
+        'Rendering artistic strokes in real time…',
+        'Polishing high-definition studio finish…'
+      ],
       beforeLabel: 'Original',
       afterLabel: 'AI Caricature',
       resultAlt: 'Generated caricature',
@@ -336,7 +362,7 @@
       styleNeon: 'Noche Neón',
       styleNeonDesc: 'Editorial futurista nocturno',
       petNameLabel: 'Nombre del dachshund (opcional)',
-      petNamePlaceholder: 'Ej.: Amora y Luana',
+      petNamePlaceholder: 'Ej.: Mora',
       captionLabel: 'Leyenda para la pantalla (opcional)',
       captionPlaceholder: 'Ej.: ¡Nuestro atardecer favorito después del paseo!',
       consent: 'Autorizo el envío temporal de esta foto a la IA Gemini para crear la caricatura. La foto original nunca se guarda ni se publica.',
@@ -355,6 +381,12 @@
       pipeStep2: 'Mapeando rasgos y pelaje',
       pipeStep3: 'Ilustrando con Gemini',
       pipeStep4: 'Acabado de alta definición',
+      stageNotes: [
+        'Ajustando luz y nitidez del retrato…',
+        'Mapeando expresión, orejas y brillo del pelaje…',
+        'Ilustrando trazos artísticos en tiempo real…',
+        'Puliendo el acabado final en alta definición…'
+      ],
       beforeLabel: 'Original',
       afterLabel: 'Caricatura IA',
       resultAlt: 'Caricatura generada',
@@ -452,6 +484,7 @@
   const captionCounter = document.querySelector('#caption-counter');
   const styleInput = document.querySelector('#portrait-style');
   const styleCards = [...document.querySelectorAll('.style-card')];
+  const heroStyleButtons = [...document.querySelectorAll('[data-hero-style]')];
   const seasonToggle = document.querySelector('.seasonal-toggle');
 
   // Display / Screen tabs & stages
@@ -469,12 +502,17 @@
   const screenFilmstrip = document.querySelector('#screen-filmstrip');
   const screenPlayBtn = document.querySelector('#screen-toggle-play');
   const publicStage = document.querySelector('#public-screen-stage');
+  const screenAutoFill = document.querySelector('#screen-auto-fill');
 
   // Live generation & Before/After elements
   const resultEmpty = document.querySelector('#result-empty');
   const liveGenerating = document.querySelector('#live-generating');
   const scanSourceImage = document.querySelector('#scan-source-image');
   const scanTimer = document.querySelector('#scan-timer');
+  const scanProgressFill = document.querySelector('#scan-progress-fill');
+  const scanProgressPct = document.querySelector('#scan-progress-pct');
+  const scanStageNote = document.querySelector('#scan-stage-note');
+  const compareRevealFlash = document.querySelector('#compare-reveal-flash');
   const pipelineItems = [...document.querySelectorAll('#pipeline-steps li')];
   const resultFigure = document.querySelector('#result-figure');
   const resultImage = document.querySelector('#result-image');
@@ -622,14 +660,35 @@
   languageButtons.forEach(btn => btn.addEventListener('click', () => applyLocale(btn.dataset.locale)));
 
   // Style card selection
+  function selectStyle(styleKey, syncScreen = true) {
+    const targetCard = styleCards.find(c => c.dataset.style === styleKey) || styleCards[0];
+    if (!targetCard) return;
+    styleCards.forEach(c => {
+      const selected = c === targetCard;
+      c.classList.toggle('is-selected', selected);
+      c.setAttribute('aria-checked', String(selected));
+    });
+    styleInput.value = targetCard.dataset.style;
+    if (syncScreen && !panelPublic.hidden) {
+      const list = getDisplayItems();
+      const matchIdx = list.findIndex(it => it.style === targetCard.dataset.style);
+      if (matchIdx >= 0 && matchIdx !== activeScreenIndex) {
+        activeScreenIndex = matchIdx;
+        renderPublicScreen(true);
+      }
+    }
+  }
+
   styleCards.forEach(card => {
-    card.addEventListener('click', () => {
-      styleCards.forEach(c => {
-        const selected = c === card;
-        c.classList.toggle('is-selected', selected);
-        c.setAttribute('aria-checked', String(selected));
-      });
-      styleInput.value = card.dataset.style;
+    card.addEventListener('click', () => selectStyle(card.dataset.style, true));
+  });
+
+  heroStyleButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.dataset.heroStyle;
+      switchDisplayMode('public');
+      selectStyle(chosen, true);
+      document.querySelector('#studio-workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
@@ -764,22 +823,54 @@
       li.classList.remove('is-done');
     });
     scanTimer.textContent = '00:00s';
+    if (scanProgressFill) scanProgressFill.style.width = '6%';
+    if (scanProgressPct) scanProgressPct.textContent = '6%';
+    if (scanStageNote && copy().stageNotes) scanStageNote.textContent = copy().stageNotes[0];
     clearInterval(pipelineIntervalId);
     pipelineIntervalId = setInterval(() => {
-      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+      const elapsedMs = Date.now() - startedAt;
+      const elapsed = Math.floor(elapsedMs / 1000);
       scanTimer.textContent = `00:${String(elapsed).padStart(2, '0')}s`;
       const activeIdx = elapsed < 2 ? 0 : elapsed < 5 ? 1 : elapsed < 11 ? 2 : 3;
+      const progress = Math.min(96, Math.round(6 + 90 * (1 - Math.exp(-elapsedMs / 7200))));
+      if (scanProgressFill) scanProgressFill.style.width = `${progress}%`;
+      if (scanProgressPct) scanProgressPct.textContent = `${progress}%`;
+      if (scanStageNote && copy().stageNotes?.[activeIdx]) {
+        scanStageNote.textContent = copy().stageNotes[activeIdx];
+      }
       pipelineItems.forEach((li, idx) => {
         li.classList.toggle('is-done', idx < activeIdx);
         li.classList.toggle('is-active', idx === activeIdx);
       });
-    }, 350);
+    }, 240);
   }
 
   function stopPipelineAnimation() {
     clearInterval(pipelineIntervalId);
     pipelineIntervalId = null;
+    if (scanProgressFill) scanProgressFill.style.width = '100%';
+    if (scanProgressPct) scanProgressPct.textContent = '100%';
     liveGenerating.hidden = true;
+  }
+
+  function playRevealShowcase() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (compareRevealFlash) {
+      compareRevealFlash.classList.remove('is-flashing');
+      void compareRevealFlash.offsetWidth;
+      compareRevealFlash.classList.add('is-flashing');
+    }
+    let frame = 0;
+    const keyframes = [0, 8, 22, 38, 46, 36, 22, 12];
+    const sweep = setInterval(() => {
+      if (frame >= keyframes.length) {
+        clearInterval(sweep);
+        return;
+      }
+      compareRange.value = String(keyframes[frame]);
+      updateCompareSlider(keyframes[frame]);
+      frame++;
+    }, 75);
   }
 
   // Public Gallery Feed (Server SQLite + Curated Studio Samples)
@@ -803,13 +894,27 @@
     }
   }
 
-  function renderPublicScreen() {
+  function restartAutoProgressBar() {
+    if (!screenAutoFill) return;
+    screenAutoFill.classList.remove('is-running');
+    void screenAutoFill.offsetWidth;
+    if (screenAutoPlay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      screenAutoFill.classList.add('is-running');
+    }
+  }
+
+  function renderPublicScreen(animate = false) {
     const list = getDisplayItems();
     if (!list.length) return;
     if (heroPublicCount) heroPublicCount.textContent = String(list.length);
     if (activeScreenIndex >= list.length || activeScreenIndex < 0) activeScreenIndex = 0;
     const item = list[activeScreenIndex];
 
+    if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      screenImage.classList.remove('is-switching');
+      void screenImage.offsetWidth;
+      screenImage.classList.add('is-switching');
+    }
     screenImage.onerror = () => {
       if (item.fallbackUrl && screenImage.src !== item.fallbackUrl) screenImage.src = item.fallbackUrl;
     };
@@ -822,6 +927,7 @@
     screenOriginBadge.classList.toggle('screen-badge-community', !item.sample);
     screenStyleBadge.textContent = styleLabel(item.style);
     screenCounter.textContent = `${activeScreenIndex + 1} / ${list.length}`;
+    restartAutoProgressBar();
 
     screenPlayBtn.textContent = screenAutoPlay ? '❚❚' : '▶';
     screenPlayBtn.setAttribute('aria-label', screenAutoPlay ? copy().pauseLabel : copy().playLabel);
@@ -842,7 +948,7 @@
       btn.append(img);
       btn.addEventListener('click', () => {
         activeScreenIndex = idx;
-        renderPublicScreen();
+        renderPublicScreen(true);
       });
       screenFilmstrip.append(btn);
     });
@@ -929,7 +1035,7 @@
     const list = getDisplayItems();
     if (!list.length) return;
     activeScreenIndex = (activeScreenIndex + delta + list.length) % list.length;
-    renderPublicScreen();
+    renderPublicScreen(true);
   }
 
   document.querySelector('#screen-prev').addEventListener('click', () => stepScreen(-1));
@@ -1084,6 +1190,7 @@
       publishDoneRow.hidden = true;
       resultFigure.hidden = false;
       resultEmpty.hidden = true;
+      playRevealShowcase();
 
       // Save to private local IndexedDB mural
       let savedPrivate = false;

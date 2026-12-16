@@ -2,46 +2,34 @@
 
 ## Produto e limites
 
-Site editorial responsivo sobre dachshunds, com páginas para o guia da raça e para um ateliê de caricaturas. As duas páginas oferecem português brasileiro, inglês e espanhol, tema natalino opcional durante a janela anual e crédito centralizado para Luana Morais de Almeida com link do LinkedIn.
+Aplicativo web editorial e comercial sobre a raça Dachshund com duas páginas coordenadas: o guia completo + vitrine de 39 pelagens + ecrã biológico + concierge comercial de filhotes (`public/index.html`) e o Ateliê IA com Ecrã Público em tempo real (`public/caricatura.html`). Ambas as páginas suportam PT-BR, EN e ES, edição natalina opt-in (3 a 26 de dezembro, `America/Sao_Paulo`) e crédito centralizado para Luana Morais de Almeida com link do LinkedIn.
 
 ## Direção visual
 
-**Movimento:** minimalismo editorial premium com identidade própria para o dachshund. Usa princípios gerais de clareza, legibilidade, consistência e acabamento associados a produtos digitais Apple, sem copiar seus layouts, ativos ou identidade visual.
-
-**Princípios:** hierarquia clara; imagens com presença e recortes deliberados; superfícies limpas e respiro; contraste acessível; interação previsível e movimento discreto.
-
-**Paleta:** alto contraste editorial — na página inicial, superfícies quentes em pedra/marfim alternadas com blocos escuros em verde-pinho profundo (`#172b23`), obsidiana (`#0d1713`), dourado champanhe (`#e7c082`) e terracota (`#d47a55`); no Ateliê IA (`caricatura.html`), estética de estúdio noturno em obsidiana, vidro fosco, LED esmeralda ao vivo (`#41e29d`) e moldura metálica de ecrã; o Natal opt-in acrescenta aura carmim festiva, brilho dourado e neve sutil.
-
-**Layout:** cabeçalho compacto com idioma e controle sazonal; abertura em Ecrã Cinematográfico com dachshund raro emergindo em foco e informações sobrepostas; arquitetura de múltiplos ecrãs ao longo de toda a página inicial (Hero Ecrã, Ecrã de Variedades interativo, Ecrã Preventivo de Saúde/IVDD, Ecrã Vitrine das 19 pelagens com 10 cores raras, Mini Ecrã Público do Ateliê IA e Ecrã Biológico de Idade & Momento em duas colunas com console esquerdo e monitor com base à direita). O ateliê (`/caricatura.html`) mantém área de trabalho escura em duas colunas com Ecrã Público ao vivo e comparador Antes/Depois.
-
-**Elementos assinatura:** wordmark “Dachshund.”, botões em cápsula, fotografia editorial, contorno arredondado e pequenos detalhes de pata/aventura.
-
-**Interação:** localização sincronizada via `localStorage` e parâmetro `lang`; idade calculada no navegador; upload consentido; geração por endpoint Python; mural em IndexedDB; visualizador acessível com miniaturas, setas e gesto lateral; download e compartilhamento; botão sazonal sem persistência.
-
-**Animação:** abertura cinematográfica `heroRareEmerge` (foco e escala suaves do dachshund raro com brilho diagonal sutil e entrada escalonada dos textos sobrepostos), transições fluidas nos ecrãs de variedades e pelagens, totalmente desativadas sob `prefers-reduced-motion`. O tema sazonal usa acentos alegres sem esconder conteúdo ou interferir na leitura.
-
-**Essência:** guia editorial acolhedor e ateliê para celebrar a convivência com dachshunds. Personalidade curiosa, afetuosa e confiável.
+- **Movimento:** minimalismo editorial dark-luxury aliado à clareza e refinamento tipográfico de produtos digitais premium.
+- **Paleta:** contraste equilibrado entre fundos quentes em pedra/marfim (`#ece8de`) e ecrãs em verde-floresta profundo (`#10201a`, `#172b23`), obsidiana (`#0b1310`), dourado champanhe (`#e7c082`), terracota (`#d47a55`) e indicador ao vivo esmeralda (`#41e29d`).
+- **Layout:** sistema de 6 Ecrãs interativos na página inicial (Hero Branco Olhos Azuis, Ecrã de Variedades, Telemetria Preventiva de Saúde/IVDD, Ecrã Vitrine + Lightbox de 39 Pelagens, Mini Ecrã do Ateliê IA com 4 caricaturas somente de cães, Ecrã Biológico com Comportamento do Momento e Ecrã Concierge Comercial `#contato-canil`) com blindagem `overflow-x: clip` e grids `minmax(0, 1fr)` garantindo zero deslizamento horizontal no celular.
+- **Animação:** surgimento em foco `heroRareEmerge`, varredura de scanner biológico e barras de comportamento animadas em `#idade`, crossfade nos ecrãs, quarteto 2×2 interativo, scanner holográfico com progresso contínuo e flash de revelação no comparador Antes/Depois do Ateliê — tudo compatível com `prefers-reduced-motion`.
 
 ## Arquitetura técnica
 
-Frontend sem framework, em HTML, CSS e JavaScript nativos dentro de `public/`. `index.html` é a página editorial e `caricatura.html` é o ateliê. `site.js` traduz a home; `seasonal-theme.js` controla a personalização sazonal; `age-calculator.js` calcula idade e marcos; `age-profile.js` administra o perfil; `portrait-studio.js` gerencia envio, mural, carrossel, compartilhamento e localização do ateliê.
+### Frontend (`public/`)
+- `index.html` + `styles.css`: estrutura editorial/comercial, 6 ecrãs, Lightbox `#coat-lightbox` e botão flutuante `#floating-concierge-btn`.
+- `site.js`: constante `KENNEL_BRAND` white-label no topo do arquivo (marca fictícia `Canil Casa Teckel`), catálogo trilíngue de 39 pelagens com filtros, Lightbox conectado ao Concierge, Mini Ecrã da Home e controlador completo do Concierge (`POST /api/leads`, protocolo, link WhatsApp dinâmico e copiar resumo).
+- `age-calculator.js` + `age-profile.js`: cálculo preciso de idade sem limite máximo, 6 janelas detalhadas, estimativa educativa em anos humanos, scanner animado, contagem progressiva e painel **Comportamento & Energia do Momento** em PT-BR/EN/ES.
+- `caricatura.html` + `portrait-studio.css` + `portrait-studio.js`: quarteto 2×2 de modelos somente com cães, cards de estilo com miniaturas reais, scanner holográfico com progresso, revelação Antes/Depois, Ecrã Público + Mural Público e mural privado em IndexedDB.
+- `seasonal-theme.js`: lógica determinística da janela natalina (3–26/12, `America/Sao_Paulo`, opt-in sem persistência).
 
-`server.py` usa a biblioteca padrão do Python + `sqlite3` para servir os arquivos de `public/` e fornecer `/api/health`, `/api/generate`, `GET/POST /api/gallery`, `GET /api/gallery/image/<arquivo>` e `DELETE /api/gallery/<id>`. O backend gera caricaturas em tempo real com Gemini Nano Banana 3 (via ImageService no ambiente Manus e fallback automático via SDK `google-genai` com `GEMINI_API_KEY` localmente no VS Code), sem nunca expor credenciais ao navegador.
-
-As fotos originais são reduzidas no navegador antes do envio e nunca são gravadas em disco. A caricatura gerada vai automaticamente para o mural privado (IndexedDB) e, mediante consentimento explícito do usuário, pode ser publicada no Ecrã Público geral (com nome e legenda opcional sanitizada em `data/public_gallery.db` e `data/gallery_uploads/`), recebendo um token SHA-256 para exclusão posterior pelo mesmo navegador.
-
-## Regras do produto
-
-O perfil de idade é calculado localmente. Dados só são guardados por escolha explícita; uma URL compartilhável contém nome e data apenas após solicitação da pessoa. O cálculo não impõe limite máximo de idade e rejeita datas futuras.
-
-O Natal é opt-in e disponível entre 3 e 26 de dezembro, inclusive, no fuso `America/Sao_Paulo`. A escolha não persiste entre visitas. O servidor aplica a mesma janela antes de inserir instruções natalinas à geração.
-
-A solicitação urbana usa apenas princípios visuais gerais de capas de jogos de ação em mundo aberto. Não pede logotipos, personagens reconhecíveis, textos, armas, violência ou reprodução exata de uma franquia.
-
-## Desenvolvimento e publicação
-
-Execute `python server.py --host 127.0.0.1 --port 3000` após instalar `requirements.txt` e configurar `.env`. O `public/manus-routes.json` registra as páginas para a prévia do projeto. Hospedagem estática isolada não executa o backend; a geração exige um ambiente Python com o segredo `GEMINI_API_KEY` configurado como variável de ambiente. Não commitar `.env`.
+### Backend (`server.py`)
+Servidor HTTP Python usando biblioteca padrão + `sqlite3` (`data/public_gallery.db`):
+- Arquivos estáticos de `public/` e manifesto `public/manus-routes.json`.
+- `GET /api/health`: status do motor IA, contagem da galeria pública e status/contagem do Concierge (`conciergeEnabled`, `inquiryCount`).
+- `POST /api/generate`: validação, rate limit e geração em tempo real via Gemini Nano Banana 3 (ImageService no Manus ou `google-genai` com `GEMINI_API_KEY` localmente).
+- `GET /api/gallery`, `POST /api/gallery`, `GET /api/gallery/image/<arquivo>`, `DELETE /api/gallery/<id>`: persistência e moderação via token SHA-256 do Ecrã Público.
+- `POST /api/leads`: validação de nome e WhatsApp, sanitização de campos (pelagem, cor, porte, sexo, cidade, mensagem), rate limit por IP, gravação na tabela SQLite `puppy_inquiries` e retorno HTTP `201` com protocolo único `CT-YYYY-XXXX`.
 
 ## Verificação
 
-Os testes Python cobrem validação de imagem, janela natalina, construção de prompt e limite de requisições. Os testes Node cobrem cálculo de idade e disponibilidade do tema sazonal. A verificação manual inclui ambas as páginas nos três idiomas, o campo de data em viewport móvel e as rotas do servidor.
+- **Python (`tests/test_studio_server.py`):** 9 testes cobrindo validação de imagem, janela natalina, prompt, galeria pública, rate limit e gravação/validação de leads no Concierge (`POST /api/leads`).
+- **Node.js (`tests/age-calculator.test.cjs`, `tests/seasonal-theme.test.cjs`):** 21 testes cobrindo cálculo de idade, marcos, janelas de momento e janela sazonal.
+- **Navegador real:** inspeção desktop (`1280×720`) e mobile (`375×812` e `393×852`) validando `scrollWidth <= innerWidth`, troca de idiomas, comportamento animado, 39 pelagens + Lightbox, 4 caricaturas somente de cães e envio real do Concierge.
