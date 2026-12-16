@@ -2920,10 +2920,204 @@ html.holiday-season .kennel-submit-btn {
   .age-output.age-output-enter > *,
   .behavior-signal-pill,
   .rare-screen-visual img.is-switching,
-  .age-behavior-pulse {
+  .age-behavior-pulse,
+  .hero-age-cta::after,
+  .hero-age-spark {
     animation: none !important;
   }
   .behavior-meter-fill {
     transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   ATUALIZAÇÃO CONVERSÃO DIRETA: HERO LIMPO + CTA IDADE SUPER CHAMATIVO + ORDEM 1->2->3->4
+   ========================================================================== */
+
+/* Garantia extra: etiquetas do Dachshund branco invisíveis na abertura */
+.hero-screen-hud,
+.hero-specimen-card {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Novo design ultra-chamativo do botão de verificação de idade no Hero */
+.hero-age-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 58px;
+  padding: 9px 11px 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 236, 194, 0.85);
+  background: linear-gradient(135deg, #f9df9f 0%, #e8ad62 52%, #d46d47 100%);
+  color: #0e1a15 !important;
+  box-shadow:
+    0 14px 36px rgba(218, 126, 74, 0.44),
+    0 0 0 4px rgba(246, 212, 146, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease;
+}
+.hero-age-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.45) 48%, transparent 72%);
+  transform: translateX(-125%);
+  animation: heroCtaGlint 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes heroCtaGlint {
+  0%, 58% { transform: translateX(-125%); }
+  82%, 100% { transform: translateX(135%); }
+}
+.hero-age-cta:hover {
+  transform: translateY(-3px) scale(1.015);
+  filter: brightness(1.05);
+  box-shadow:
+    0 20px 44px rgba(218, 126, 74, 0.56),
+    0 0 0 6px rgba(246, 212, 146, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.hero-age-spark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(14, 26, 21, 0.14);
+  color: #0e1a15;
+  font-size: 15px;
+  flex: none;
+  animation: seasonalTwinkle 2.8s ease-in-out infinite;
+}
+.hero-age-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.15;
+}
+.hero-age-copy strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #0d1814;
+}
+.hero-age-copy small {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(13, 24, 20, 0.78);
+}
+.hero-age-cta .hero-cta-arrow {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #0e1a15;
+  color: #f8dd9d !important;
+  font-size: 16px;
+  font-weight: 800;
+  flex: none;
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+.hero-age-cta:hover .hero-cta-arrow {
+  background: #1b3429;
+  transform: translateX(3px);
+}
+
+html.holiday-season .hero-age-cta {
+  background: linear-gradient(135deg, #f8da95 0%, #d45249 62%, #b52d2b 100%);
+  border-color: rgba(255, 232, 179, 0.9);
+  color: #fff !important;
+}
+html.holiday-season .hero-age-copy strong,
+html.holiday-season .hero-age-copy small,
+html.holiday-season .hero-age-spark {
+  color: #fff;
+}
+html.holiday-season .hero-age-spark {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Espaçamento fluido da nova jornada: 01 Hero -> 02 Concierge -> 03 Idade -> 04 Caricatura -> 05 Guia */
+.hero-screen-outer + .kennel-concierge {
+  margin-top: 28px;
+  margin-bottom: 34px;
+}
+.kennel-concierge + .age-explorer.age-screen-section {
+  margin-top: 0;
+  border-radius: 30px;
+  max-width: calc(var(--max) - 48px);
+  margin-inline: auto;
+}
+.age-explorer.age-screen-section + .portrait-promo {
+  margin-top: 34px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 960px) {
+  .kennel-concierge + .age-explorer.age-screen-section {
+    max-width: calc(100% - 28px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero.hero-screen .hero-overlay-stack {
+    animation: none !important;
+    top: auto !important;
+    bottom: 52px !important;
+    transform: none !important;
+  }
+  .hero-rare-emerge {
+    object-position: 52% 8%;
+  }
+  .hero-age-cta {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 54px;
+    padding: 8px 10px 8px 12px;
+    gap: 10px;
+  }
+  .hero-age-spark {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+  .hero-age-copy strong {
+    font-size: 11px;
+  }
+  .hero-age-copy small {
+    font-size: 8px;
+  }
+  .hero-age-cta .hero-cta-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+  .hero-studio-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-screen-outer + .kennel-concierge {
+    margin-top: 16px;
+    margin-bottom: 18px;
+  }
+  .kennel-concierge + .age-explorer.age-screen-section {
+    max-width: calc(100% - 20px);
+    border-radius: 23px;
+    padding-inline: 16px;
+  }
+  .age-explorer.age-screen-section + .portrait-promo {
+    margin-top: 18px;
+    margin-bottom: 14px;
   }
 }

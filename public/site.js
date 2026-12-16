@@ -20,16 +20,23 @@ const phraseRows = [
   ['Criado por','Created by','Creado por'],
   ['Abrir menu','Open menu','Abrir menú'],['Fechar menu','Close menu','Cerrar menú'],
   ['Navegação principal','Main navigation','Navegación principal'],['Idioma','Language','Idioma'],['Voltar ao topo','Back to top','Volver arriba'],
-  ['A raça','The breed','La raza'],['Cores','Colors','Colores'],['Cores raras','Rare colors','Colores raros'],['Cuidados','Care','Cuidados'],['Saúde','Health','Salud'],['Idade e fases','Life stages','Etapas de vida'],['Artigos','Articles','Artículos'],['Saiba mais','Learn more','Más información'],
+  ['A raça','The breed','La raza'],['Cores','Colors','Colores'],['Cores raras','Rare colors','Colores raros'],['Cuidados','Care','Cuidados'],['Saúde','Health','Salud'],['Idade e fases','Life stages','Etapas de vida'],['Idade do cão','Dog’s age','Edad del perro'],['Caricatura','Caricature','Caricatura'],['Artigos','Articles','Artículos'],['Saiba mais','Learn more','Más información'],
   ['Ateliê IA','AI Studio','Estudio IA'],['Ter meu Dachshund','Get my Dachshund','Tener mi Dachshund'],
   ['Seu primeiro dachshund','Your first dachshund','Tu primer dachshund'],['Dachshund — início','Dachshund — home','Dachshund — inicio'],
   ['UM GUIA FEITO COM CARINHO','A GUIDE MADE WITH CARE','UNA GUÍA HECHA CON CARIÑO'],
   ['Pequeno no tamanho.','Small in size.','Pequeño de tamaño.'],['Gigante em personalidade.','Big on personality.','Gigante en personalidad.'],
   ['Tudo sobre o dachshund — pelagens raras em ecrã ao vivo, saúde da coluna, perfil biológico da idade e ateliê de caricaturas com IA em tempo real.','Everything about dachshunds—rare coats on live screens, spinal health, biological age profile, and a real-time AI caricature studio.','Todo sobre el dachshund: pelajes raros en pantallas en vivo, salud de la columna, perfil biológico de edad y estudio de caricaturas IA en tiempo real.'],
+  ['Encontre seu futuro filhote, calcule a idade e o comportamento do seu cão, crie uma caricatura exclusiva do seu pet e conheça tudo sobre saúde e cores raras.','Meet your future puppy, check your dog’s age and behavior, create a custom pet caricature, and explore spinal health and 39 rare coats.','Encuentra a tu futuro cachorro, calcula la edad y conducta de tu perro, crea una caricatura exclusiva de tu mascota y descubre todo sobre salud y 39 colores raros.'],
   ['ECRÃ EDITORIAL · PELAGEM RARA EM FOCO','EDITORIAL SCREEN · RARE COAT IN FOCUS','PANTALLA EDITORIAL · PELAJE RARO EN FOCO'],
   ['BRANCO · PELO CURTO · OLHOS AZUIS','WHITE · SMOOTH-HAIRED · BLUE EYES','BLANCO · PELO CORTO · OJOS AZULES'],
   ['Dachshund raro de pelo curto branco puro com olhos azuis cristalinos sob iluminação cinematográfica','Rare pure-white smooth-haired dachshund with crystal-blue eyes under cinematic lighting','Dachshund raro de pelo corto blanco puro con ojos azules cristalinos bajo iluminación cinematográfica'],
+  ['Dachshund branco de olhos azuis sob iluminação cinematográfica de estúdio','White blue-eyed dachshund under cinematic studio lighting','Dachshund blanco de ojos azules bajo iluminación cinematográfica de estudio'],
   ['Descubra a idade e o momento','Discover age and life moment','Descubre la edad y el momento'],
+  ['Calcular idade & fase do meu cão','Check my dog’s age & stage','Calcular edad y etapa de mi perro'],
+  ['Teste interativo gratuito','Free interactive check','Prueba interactiva gratis'],
+  ['Calcular idade do cão','Check dog’s age','Calcular edad del perro'],
+  ['Criar caricatura do meu pet','Create my pet caricature','Crear caricatura de mi mascota'],
+  ['Ver 39 cores raras','See 39 rare coats','Ver 39 colores raros'],
   ['Explorar 39 pelagens','Explore 39 coats','Explorar 39 pelajes'],
   ['Ficha da pelagem rara em destaque','Featured rare coat card','Ficha del pelaje raro destacado'],
   ['EDIÇÃO RARÍSSIMA','ULTRA-RARE EDITION','EDICIÓN MUY RARA'],
@@ -38,12 +45,14 @@ const phraseRows = [
   ['Ver 39 pelagens no ecrã','See 39 coats on screen','Ver 39 pelajes en pantalla'],
   ['TECKEL · DACHSHUND · SALSICHA','TECKEL · DACHSHUND · SAUSAGE DOG','TECKEL · DACHSHUND · PERRO SALCHICHA'],
   ['DESDE 1888 · EDIÇÃO ECRÃ INTERATIVO','SINCE 1888 · INTERACTIVE SCREEN EDITION','DESDE 1888 · EDICIÓN PANTALLA INTERACTIVA'],
+  ['DESDE 1888','SINCE 1888','DESDE 1888'],
   ['ANTES DE TUDO,','FIRST AND FOREMOST,','ANTES QUE NADA,'],['UM GRANDE COMPANHEIRO','A GREAT COMPANION','UN GRAN COMPAÑERO'],
   ['UMA RAÇA, MUITAS HISTÓRIAS','ONE BREED, MANY STORIES','UNA RAZA, MUCHAS HISTORIAS'],['Corajoso por natureza.','Brave by nature.','Valiente por naturaleza.'],['Companheiro por escolha.','A companion by choice.','Compañero por elección.'],
   ['Com corpo comprido, patas curtinhas e curiosidade sem fim, o dachshund nasceu para explorar. Hoje, conquista corações com sua inteligência, lealdade e uma personalidade que nunca cabe no tamanho.','With a long body, short legs, and endless curiosity, the dachshund was born to explore. Today, this clever, loyal dog wins hearts with a personality that is anything but small.','Con cuerpo alargado, patas cortas y curiosidad sin fin, el dachshund nació para explorar. Hoy conquista corazones con su inteligencia, lealtad y una personalidad enorme.'],
-  ['Uma história que vem de longe','A story with deep roots','Una historia de larga data'],['tamanhos reconhecidos','recognized sizes','tamaños reconocidos'],['tipos de pelagem','coat types','tipos de pelaje'],['retratos e cores raras','portraits & rare colors','retratos y colores raros'],
+  ['Uma história que vem de longe','A story with deep roots','Una historia de larga data'],['tamanhos reconhecidos','recognized sizes','tamaños reconocidos'],['tipos de pelagem','coat types','tipos de pelaje'],['retratos e cores raras','portraits & rare colors','retratos y colores raros'],['retratos, piebalds e cores','portraits, piebalds & colors','retratos, piebalds y colores'],
   ['UM MUNDO DE VARIEDADES','A WORLD OF VARIETY','UN MUNDO DE VARIEDADES'],['Qual é o seu','Which one is your','¿Cuál es tu'],['teckel?','dachshund?','teckel?'],
   ['ECRÃ DE VARIEDADES · PELAGENS & PORTES','VARIETIES SCREEN · COATS & SIZES','PANTALLA DE VARIEDADES · PELAJES Y TAMAÑOS'],
+  ['VITRINE DE VARIEDADES · PELAGENS & PORTES','VARIETIES SHOWCASE · COATS & SIZES','VITRINA DE VARIEDADES · PELAJES Y TAMAÑOS'],
   ['TÃO DIFERENTES. TÃO DACHSHUND.','SO DIFFERENT. SO DACHSHUND.','TAN DIFERENTES. TAN DACHSHUND.'],['O GUIA','THE','LA GUÍA'],['DA RAÇA','BREED GUIDE','DE LA RAZA'],['3 PELAGENS · 3 TAMANHOS','3 COATS · 3 SIZES','3 PELAJES · 3 TAMAÑOS'],
   ['Uma família','One family','Una familia'],['de grandes','of big','de grandes'],['personalidades.','personalities.','personalidades.'],
   ['Do pelo sedoso ao ar desalinhado do wirehair, cada variedade tem seu charme — e seus próprios cuidados. Toque em uma pelagem abaixo para projetar no ecrã.','From silky long coats to the wiry, bearded look, each variety has its charm—and its own care needs. Tap a coat below to project it onto the screen.','Del pelo sedoso al aspecto áspero y barbudo, cada variedad tiene su encanto y cuidados propios. Toca un pelaje abajo para proyectarlo en pantalla.'],
@@ -53,7 +62,9 @@ const phraseRows = [
   ['ROTINA DE BEM-ESTAR','A WELLNESS ROUTINE','RUTINA DE BIENESTAR'],['CARINHO TAMBÉM É CUIDADO','CARE IS LOVE TOO','EL CUIDADO TAMBIÉN ES AMOR'],['Cuidar bem começa','Good care begins','Cuidar bien empieza'],['por','with','por'],['conhecer.','understanding.','conocer.'],['Uma vida feliz para o dachshund passa por pequenos hábitos: movimento na medida, atenção ao peso, escovação adequada e um lar preparado para seu corpinho tão especial.','A happy life for a dachshund is built on everyday habits: appropriate activity, weight management, suitable grooming, and a home adapted to its body.','La vida feliz de un dachshund se construye con hábitos diarios: actividad adecuada, control del peso, cepillado y un hogar adaptado a su cuerpo.'],['Higiene e pelagem','Grooming and coat care','Higiene y pelaje'],['Alimentação equilibrada','Balanced nutrition','Alimentación equilibrada'],['Movimento com segurança','Safe activity','Movimiento seguro'],['Ver todos os cuidados','See all care guides','Ver todos los cuidados'],
   ['INFORMAÇÃO QUE FAZ BEM','INFORMATION THAT HELPS','INFORMACIÓN QUE AYUDA'],['Saúde em primeiro','Health comes','La salud va primero'],['lugar.','first.','.'],['Conhecer as particularidades da raça ajuda a conversar melhor com seu veterinário e a cuidar com mais tranquilidade.','Knowing breed-related health considerations can help you have informed conversations with your veterinarian.','Conocer las particularidades de la raza ayuda a conversar con el veterinario y cuidar con más tranquilidad.'],
   ['Ecrã de prevenção da coluna e longevidade','Spine prevention and longevity screen','Pantalla de prevención espinal y longevidad'],
+  ['Painel de prevenção da coluna e longevidade','Spine prevention and longevity panel','Panel de prevención espinal y longevidad'],
   ['ECRÃ PREVENTIVO · MONITOR DA RAÇA','PREVENTIVE SCREEN · BREED MONITOR','PANTALLA PREVENTIVA · MONITOR DE LA RAZA'],
+  ['PAINEL PREVENTIVO · MONITOR DA RAÇA','PREVENTIVE PANEL · BREED MONITOR','PANEL PREVENTIVO · MONITOR DE LA RAZA'],
   ['ESCORE CORPORAL IDEAL','IDEAL BODY CONDITION','CONDICIÓN CORPORAL IDEAL'],
   ['Costelas palpáveis sem sobrecarga dorsal','Palpable ribs without spinal overload','Costillas palpables sin sobrecarga dorsal'],
   ['JANELA DE MAIOR ATENÇÃO IVDD','PEAK IVDD WATCH WINDOW','VENTANA CLAVE DE ATENCIÓN IVDD'],
@@ -82,14 +93,23 @@ const phraseRows = [
   ['Pelo curto, pelo longo e pelo duro reunidos em um retrato de estúdio.', 'Smooth, long, and wire coats gathered in a studio portrait.', 'Pelo corto, largo y duro reunidos en un retrato de estudio.'],
   ['Três dachshunds em um sofá verde-floresta sob luz dourada', 'Three dachshunds on a forest-green sofa under golden light', 'Tres dachshunds en un sofá verde bosque bajo luz dorada'],
   ['IA EM TEMPO REAL · ECRÃ PÚBLICO AO VIVO', 'REAL-TIME AI · LIVE PUBLIC SCREEN', 'IA EN TIEMPO REAL · PANTALLA PÚBLICA EN VIVO'],
+  ['CARICATURA DO PET · GALERIA AO VIVO', 'PET CARICATURE · LIVE GALLERY', 'CARICATURA DE MASCOTA · GALERÍA EN VIVO'],
   ['Sua foto vira caricatura.', 'Your photo becomes a caricature.', 'Tu foto se vuelve caricatura.'],
   ['Ao vivo no ecrã.', 'Live on the screen.', 'En vivo en la pantalla.'],
+  ['Transforme a foto do seu pet.', 'Turn your pet’s photo.', 'Transforma la foto de tu mascota.'],
+  ['Em uma caricatura única.', 'Into a custom caricature.', 'En una caricatura única.'],
   ['Envie uma foto do seu dachshund (ou sua com ele), escolha um dos 4 acabamentos refinados com Gemini Nano Banana 3 e exiba no Ecrã Público com legenda opcional.', 'Upload a photo of your dachshund (or together with you), pick one of 4 refined Gemini Nano Banana 3 finishes, and display it on the Public Screen with an optional caption.', 'Sube una foto de tu dachshund (o contigo), elige uno de los 4 acabados refinados con Gemini Nano Banana 3 y exhíbela en la Pantalla Pública con leyenda opcional.'],
+  ['Envie uma foto do seu dachshund (ou sua com ele), escolha um dos 4 estilos ilustrados na hora e exiba sua arte na Galeria de Clientes com legenda opcional.', 'Upload a photo of your dachshund (or together with you), pick one of 4 illustrated styles in real time, and display your art in the Customer Gallery with an optional caption.', 'Sube una foto de tu dachshund (o contigo), elige uno de los 4 estilos ilustrados al instante y muestra tu arte en la Galería de Clientes con leyenda opcional.'],
   ['Abrir Ateliê IA agora', 'Open AI Studio now', 'Abrir Estudio IA ahora'],
+  ['Criar minha caricatura agora', 'Create my caricature now', 'Crear mi caricatura ahora'],
   ['Ver ecrã público', 'View public screen', 'Ver pantalla pública'],
+  ['Ver galeria de clientes', 'View customer gallery', 'Ver galería de clientes'],
   ['Prévia do Ecrã Público ao Vivo', 'Live Public Screen preview', 'Vista previa de la Pantalla Pública en Vivo'],
+  ['Prévia da Galeria de Caricaturas ao Vivo', 'Live Caricature Gallery preview', 'Vista previa de la Galería de Caricaturas en Vivo'],
   ['ECRÃ PÚBLICO · AO VIVO', 'PUBLIC SCREEN · LIVE', 'PANTALLA PÚBLICA · EN VIVO'],
+  ['GALERIA DE CARICATURAS · AO VIVO', 'CARICATURE GALLERY · LIVE', 'GALERÍA DE CARICATURAS · EN VIVO'],
   ['Caricatura em destaque no ecrã público', 'Featured caricature on the public screen', 'Caricatura destacada en la pantalla pública'],
+  ['Caricatura em destaque na galeria ao vivo', 'Featured caricature in the live gallery', 'Caricatura destacada en la galería en vivo'],
   ['Capa Urbana · Criada no Ateliê IA', 'Urban Cover · Created in the AI Studio', 'Portada Urbana · Creada en el Estudio IA']
 ];
 
@@ -1224,8 +1244,8 @@ function updateFloatingConciergeVisibility() {
   const heroBottom = heroSection ? heroSection.getBoundingClientRect().bottom : 0;
   const contactRect = contactSection ? contactSection.getBoundingClientRect() : null;
   const inHero = heroBottom > 120;
-  const inContactOrBelow = contactRect ? contactRect.top < window.innerHeight - 90 : false;
-  floatingConciergeBtn.classList.toggle('is-hidden', inHero || inContactOrBelow);
+  const inContactView = contactRect ? (contactRect.top < window.innerHeight - 80 && contactRect.bottom > 90) : false;
+  floatingConciergeBtn.classList.toggle('is-hidden', inHero || inContactView);
 }
 window.addEventListener('scroll', updateFloatingConciergeVisibility, { passive: true });
 window.addEventListener('resize', updateFloatingConciergeVisibility, { passive: true });
@@ -1448,11 +1468,6 @@ function updateScrollUI() {
   const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
   if (readingProgress) readingProgress.style.transform = `scaleX(${progress})`;
   if (backToTopButton) backToTopButton.hidden = window.scrollY < 700;
-  if (floatingConciergeBtn) {
-    const conciergeEl = document.querySelector('#contato-canil');
-    const nearConcierge = conciergeEl ? conciergeEl.getBoundingClientRect().top < window.innerHeight * 0.72 : false;
-    floatingConciergeBtn.classList.toggle('is-visible', window.scrollY > 420 && !nearConcierge);
-  }
 }
 window.addEventListener('scroll', updateScrollUI, { passive: true });
 window.addEventListener('resize', updateScrollUI);
@@ -1475,25 +1490,25 @@ const initialLocale = new URLSearchParams(location.search).get('lang') || savedL
   const fallbackSamples = [
     {
       petName: 'Amora · Capa Urbana',
-      caption: { pt: 'Capa Urbana · Criada no Ateliê IA', en: 'Urban Cover · Created in the AI Studio', es: 'Portada Urbana · Creada en el Estudio IA' },
+      caption: { pt: 'Capa Urbana · Galeria de Caricaturas', en: 'Urban Cover · Caricature Gallery', es: 'Portada Urbana · Galería de Caricaturas' },
       imageUrl: '/images/studio/style-urban.webp',
       fallbackUrl: '/images/hero-white-blue-eyes.webp'
     },
     {
       petName: 'Theo · Piebald Pop',
-      caption: { pt: 'Quadrinhos Pop · Criada no Ateliê IA', en: 'Pop Comic · Created in the AI Studio', es: 'Cómic Pop · Creada en el Estudio IA' },
+      caption: { pt: 'Quadrinhos Pop · Galeria de Caricaturas', en: 'Pop Comic · Caricature Gallery', es: 'Cómic Pop · Galería de Caricaturas' },
       imageUrl: '/images/studio/style-comic.webp',
       fallbackUrl: '/images/gallery/21.webp'
     },
     {
       petName: 'Mel · Creme Inglês',
-      caption: { pt: 'Conto Ilustrado · Criada no Ateliê IA', en: 'Illustrated Tale · Created in the AI Studio', es: 'Cuento Ilustrado · Creada en el Estudio IA' },
+      caption: { pt: 'Conto Ilustrado · Galeria de Caricaturas', en: 'Illustrated Tale · Caricature Gallery', es: 'Cuento Ilustrado · Galería de Caricaturas' },
       imageUrl: '/images/studio/style-storybook.webp',
       fallbackUrl: '/images/gallery/15.webp'
     },
     {
       petName: 'Luna · Olhos Azuis',
-      caption: { pt: 'Noite Neon · Criada no Ateliê IA', en: 'Neon Night · Created in the AI Studio', es: 'Noche Neón · Creada en el Estudio IA' },
+      caption: { pt: 'Noite Neon · Galeria de Caricaturas', en: 'Neon Night · Caricature Gallery', es: 'Noche Neón · Galería de Caricaturas' },
       imageUrl: '/images/studio/style-neon.webp',
       fallbackUrl: '/images/gallery/20.webp'
     }
@@ -1515,7 +1530,7 @@ const initialLocale = new URLSearchParams(location.search).get('lang') || savedL
     imgEl.src = item.imageUrl;
     titleEl.textContent = item.petName || 'Dachshund Studio';
     const rawCap = typeof item.caption === 'object' ? (item.caption[lang] || item.caption.pt) : (item.caption || '');
-    captionEl.textContent = rawCap || (lang === 'en' ? 'Shared live on the Public Screen' : lang === 'es' ? 'Compartida en la Pantalla Pública' : 'Publicada ao vivo no Ecrã Público');
+    captionEl.textContent = rawCap || (lang === 'en' ? 'Shared live in the Customer Gallery' : lang === 'es' ? 'Compartida en la Galería de Clientes' : 'Publicada ao vivo na Galeria de Clientes');
     if (countEl) {
       const label = lang === 'en' ? `${items.length} live` : lang === 'es' ? `${items.length} en vivo` : `${items.length} ao vivo`;
       countEl.textContent = label;
