@@ -776,8 +776,8 @@ class DachshundHandler(SimpleHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description="Dachshund site, Gemini portrait server, and public showcase gallery")
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=3000)
+    parser.add_argument("--host", default=os.getenv("HOST", "0.0.0.0"))
+    parser.add_argument("--port", type=int, default=int(os.getenv("PORT", "3000")))
     args = parser.parse_args()
     _ensure_gallery_storage()
     server = ThreadingHTTPServer((args.host, args.port), DachshundHandler)
