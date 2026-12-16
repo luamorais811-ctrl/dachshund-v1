@@ -5,55 +5,126 @@
 
   const copy = {
     pt: {
-      eyebrow: 'PERFIL DO SEU DACHSHUND',
-      title: 'Cada fase tem seu próprio jeito de cuidar.',
-      intro: 'Informe o nome e a data de nascimento para ver a idade cronológica e um foco educativo da fase atual.',
-      formTitle: 'Quem é seu companheiro?',
+      eyebrow: 'ECRÃ BIOLÓGICO · IDADE & MOMENTO',
+      title: 'Descubra a idade e o momento do seu dachshund.',
+      intro: 'Informe o nome e a data de nascimento — ou teste um perfil rápido — para abrir no ecrã a idade exata, o equivalente educativo em anos humanos e o painel completo de cuidados do momento atual.',
+      formTitle: 'Console do companheiro',
+      formSubtitle: 'Preencha os dados para ativar o ecrã ao lado',
+      quickLabel: 'Testar um momento no ecrã:',
+      quickPresets: { puppy: 'Filhote · 4m', adult: 'Adulto · 3a', senior: 'Sênior · 9a' },
       nameLabel: 'Nome do dachshund',
       namePlaceholder: 'Ex.: Amora',
       birthLabel: 'Data de nascimento',
       remember: 'Lembrar neste dispositivo',
       rememberNote: 'Opcional. O nome e a data ficam apenas neste navegador; desmarque para não salvar.',
-      calculate: 'Ver idade e fase',
-      emptyTitle: 'O perfil aparece aqui',
-      emptyCopy: 'Preencha os dois campos para calcular a idade em anos, meses e dias completos.',
-      resultEyebrow: 'FASE DE VIDA',
+      calculate: 'Analisar no ecrã',
+      screenBrand: 'ECRÃ BIOLÓGICO · MONITOR DE FASE',
+      screenStandby: 'EM ESPERA',
+      screenLive: 'PERFIL ATIVO · AO VIVO',
+      emptyTitle: 'Ecrã pronto para leitura',
+      emptyCopy: 'Digite o nome e a data de nascimento no console ao lado (ou clique em um exemplo rápido) para exibir o diagnóstico educativo completo do momento do seu dachshund.',
+      resultEyebrow: 'MOMENTO ATUAL DO COMPANHEIRO',
       agePhrase: 'de idade',
+      humanAgeLabel: 'Equivalente educativo',
+      humanAgeUnit: (y) => `~${y} ${y === 1 ? 'ano humano' : 'anos humanos'}`,
       monthLabel: 'Mês de referência',
       totalDaysLabel: 'Dias completos de vida',
       milestoneTitle: 'Próximo marco mensal',
       milestoneProgressLabel: 'Progresso até o próximo mês completo',
       milestoneText: (month, date, days) => `Próximo marco: ${month} ${month === 1 ? 'mês completo' : 'meses completos'} em ${date}. Faltam ${days} ${days === 1 ? 'dia' : 'dias'}.`,
-      stageTipsTitle: 'Sugestões práticas para esta fase',
+      careGridTitle: 'Telemetria de cuidados para este momento',
+      careLabels: {
+        spine: 'Coluna & Movimento (IVDD)',
+        nutrition: 'Nutrição & Peso ideal',
+        vet: 'Veterinário & Prevenção',
+        mind: 'Mente & Enriquecimento'
+      },
+      moments: {
+        neonatal: {
+          badge: '0–1 MÊS · NEONATAL',
+          spine: 'Apenas manuseio gentil apoiando sempre peito e quadril; zero escadas ou superfícies elevadas.',
+          nutrition: 'Amamentação materna ou fórmula específica orientada pelo médico-veterinário; ganho de peso acompanhado diariamente.',
+          vet: 'Ambiente aquecido, higiênico e silencioso; alinhar vermifugação inicial e primeira consulta pediátrica.',
+          mind: 'Estímulo suave de toque e cheiros seguros junto à ninhada, preservando longos períodos de sono.'
+        },
+        socialization: {
+          badge: '2–3 MESES · JANELA DE SOCIALIZAÇÃO',
+          spine: 'Ossos e placas de crescimento muito sensíveis: use pisos antiderrapantes e carregue no colo com apoio completo das costas.',
+          nutrition: 'Ração completa para filhotes de porte pequeno (WSAVA) dividida em 3 a 4 refeições medidas ao dia.',
+          vet: 'Calendário vacinal em curso e controle parasitário; passeios no chão somente após liberação veterinária.',
+          mind: 'Janela ouro (3–14 semanas): apresente sons, texturas, pessoas e transporte no colo sempre com reforço positivo.'
+        },
+        puppyGrowth: {
+          badge: '4–8 MESES · CRESCIMENTO RÁPIDO',
+          spine: 'Instale rampas desde cedo para sofá e cama. Evite saltos repetidos e brincadeiras bruscas enquanto o dorso se alonga.',
+          nutrition: 'Acompanhe o escore corporal magro (4–5/9) durante a troca dentária; evite excesso de petiscos calóricos.',
+          vet: 'Revise reforços vacinais, dentição permanente e converse com o veterinário sobre o momento individual da castração (estudos citam cautela antes de 12 meses).',
+          mind: 'Treino de autocontrole, caminhadas curtas com peitoral em Y e brinquedos de farejar para gastar energia sem impacto.'
+        },
+        youngAdult: {
+          badge: '9–35 MESES · JOVEM ADULTO ATIVO',
+          spine: 'Musculatura dorsal forte protege a coluna: prefira caminhadas regulares em ritmo constante e mantenha rampas no dia a dia.',
+          nutrition: 'Transição para dieta de adulto completo (por volta de 10–12 meses, conforme porte) com porções pesadas em balança.',
+          vet: 'Check-up anual, atualização vacinal, escovação dentária frequente e controle contínuo de pulgas, carrapatos e verminoses.',
+          mind: 'Jogos de faro (tapete olfativo, busca de petiscos) e obediência positiva canalizam o instinto curioso do teckel.'
+        },
+        primeAdult: {
+          badge: '3–6 ANOS · FASE ADULTA DE PICO',
+          spine: 'Janela de maior incidência de hérnia de disco (IVDD) na raça: mantenha peso impecável, zero pulos de móveis e atenção imediata a rigidez ou dor.',
+          nutrition: 'Controle rigoroso de calorias diárias (petiscos ≤ 10% do total) e monitoramento semestral da cintura e costelas palpáveis.',
+          vet: 'Consultas preventivas anuais com avaliação ortopédica, neurológica básica, limpeza periodontal e exames de rotina.',
+          mind: 'Rotina previsível, passeios exploratórios de 20–40 min com pausas para cheirar e conforto térmico em dias frios.'
+        },
+        seniorCare: {
+          badge: '7+ ANOS · MATURIDADE & SÊNIOR',
+          spine: 'Priorize rampas de inclinação suave, tapetes aderentes em toda a casa, cama ortopédica e passeios mais curtos e frequentes.',
+          nutrition: 'Reavalie proteína de alta qualidade, ômega-3 e densidade calórica com o veterinário conforme massa muscular e exames.',
+          vet: 'Consultas semestrais recomendadas pela AAHA: check-up cardíaco, renal, hepático, ocular, pressão arterial e saúde oral.',
+          mind: 'Estimulação cognitiva leve com farejo calmo, previsibilidade na casa e carinho redobrado para preservar o bem-estar.'
+        }
+      },
+      stageTipsTitle: 'Checklist prático da fase',
       stageTips: {
-        puppy: ['Alinhe vacinação e consultas com o médico-veterinário.', 'Ofereça experiências curtas, positivas e graduais.', 'Observe apetite, sono e comportamento; compartilhe mudanças nas consultas.'],
-        youngAdult: ['Mantenha movimento e brincadeiras adequados ao indivíduo.', 'Use reforço positivo e atividades que estimulem a mente.', 'Observe peso e conforto ao se movimentar; tire dúvidas nas consultas.'],
-        matureAdult: ['Acompanhe condição corporal, saúde oral e mobilidade.', 'Relate mudanças de apetite, energia ou comportamento ao veterinário.', 'Revise alimentação e prevenção conforme o histórico individual.']
+        puppy: [
+          'Alinhe calendário de vacinas, vermifugação e prevenção de parasitas com o médico-veterinário.',
+          'Ensine desde filhote a usar rampa e a aceitar escovação de dentes, orelhas e patas com reforço positivo.',
+          'Ofereça experiências curtas, seguras e positivas; observe sono, apetite e evolução do peso.'
+        ],
+        youngAdult: [
+          'Mantenha o dachshund magro (costelas fáceis de sentir sem excesso de gordura) para poupar os discos intervertebrais.',
+          'Use peitoral em formato Y em vez de coleira que puxa o pescoço durante passeios.',
+          'Combine caminhadas regulares com jogos de olfato para equilibrar corpo e mente.'
+        ],
+        matureAdult: [
+          'Aumente a frequência dos check-ups preventivos (anuais ou semestrais na fase sênior) com foco em coluna, coração e boca.',
+          'Procure atendimento imediato se notar dor súbita, postura arqueada, fraqueza ou dificuldade para caminhar.',
+          'Adapte cama, piso e duração dos passeios para manter conforto articular e autonomia.'
+        ]
       },
       timelineLabel: 'Etapas amplas da vida',
-      stageNames: { puppy: 'Filhote', youngAdult: 'Jovem adulto', matureAdult: 'Adulto maduro' },
+      stageNames: { puppy: 'Filhote', youngAdult: 'Jovem adulto', matureAdult: 'Adulto maduro / Sênior' },
       stageDescriptions: {
-        puppy: 'A AAHA define esta fase do nascimento ao fim do crescimento rápido, que costuma ocorrer por volta de 6–9 meses e varia com porte e raça.',
-        youngAdult: 'A maturidade física e social chega em ritmos diferentes; em muitos cães, pode continuar até cerca de 3–4 anos.',
-        matureAdult: 'Esta fase vem após a maturidade. A etapa sênior é estimada no último quarto da expectativa de vida individual, sem um mês universal de início.'
+        puppy: 'A AAHA define esta fase do nascimento ao fim do crescimento rápido, por volta de 6–9 meses, variando conforme porte (Kaninchen, Miniatura ou Standard).',
+        youngAdult: 'A maturidade física e social evolui em ritmos individuais, estendendo-se até cerca de 3–4 anos em muitos cães.',
+        matureAdult: 'Fase após a maturidade plena. A etapa sênior corresponde ao último quarto da expectativa de vida individual — em dachshunds longevos, a prevenção contínua faz toda diferença.'
       },
-      focusTitle: 'Foco educativo desta fase',
+      focusTitle: 'Foco educativo do momento',
       focus: {
         earlyWeeks: 'Primeiras semanas',
         socialization: 'Socialização e experiências positivas',
-        puppyGrowth: 'Aprendizagem e crescimento',
-        youngAdultCare: 'Rotina de jovem adulto',
-        matureAdultCare: 'Prevenção no adulto maduro'
+        puppyGrowth: 'Aprendizagem e crescimento seguro',
+        youngAdultCare: 'Condicionamento e rotina de adulto',
+        matureAdultCare: 'Prevenção contínua e longevidade'
       },
       focusCopy: {
-        earlyWeeks: 'Nas primeiras semanas, priorize cuidados adequados à idade, ambiente seguro e acompanhamento do desenvolvimento com um adulto responsável e o médico-veterinário. O perfil não avalia saúde individual.',
-        socialization: 'A janela mais sensível para socialização é descrita aproximadamente entre 3 e 14 semanas. Ofereça experiências curtas, positivas e graduais; combine exposição e vacinação com o veterinário.',
-        puppyGrowth: 'Mantenha rotina previsível, treino com reforço positivo, adaptação tranquila à higiene e atividade adequada. O crescimento rápido costuma desacelerar entre 6 e 9 meses, com variação por porte e raça.',
-        youngAdultCare: 'Consolide hábitos de movimento, enriquecimento, higiene e prevenção. A maturidade física e social pode continuar até 3–4 anos; ajuste rotina e alimentação com orientação veterinária.',
-        matureAdultCare: 'Acompanhe condição corporal, saúde oral, mobilidade e mudanças de comportamento nas consultas preventivas. A idade sênior depende da expectativa de vida estimada, do porte e da saúde individual.'
+        earlyWeeks: 'Nas primeiras semanas, priorize aquecimento, higiene, nutrição adequada à idade e acompanhamento com o médico-veterinário. O ecrã é educativo e não substitui exame clínico.',
+        socialization: 'A janela mais sensível para socialização ocorre entre 3 e 14 semanas. Promova encontros calmos, positivos e graduais alinhados ao protocolo vacinal.',
+        puppyGrowth: 'Consolide rotina previsível, treino sem punições, uso de rampas e higiene tranquila. O crescimento rápido costuma desacelerar entre 6 e 9 meses.',
+        youngAdultCare: 'Mantenha condicionamento físico constante, peso controlado, enriquecimento mental e revisões anuais. A maturidade emocional pode continuar até 3–4 anos.',
+        matureAdultCare: 'Acompanhe condição corporal, saúde oral, mobilidade da coluna e alterações sutis de energia ou apetite nas consultas preventivas.'
       },
-      variation: 'As fases são referências amplas, não marcos biológicos exatos para cada mês. Porte, raça, saúde e indivíduo mudam o ritmo de desenvolvimento.',
-      seniorNote: 'Não há idade máxima ou corte universal para a fase sênior. Converse com o veterinário sobre o histórico e a expectativa de vida do seu cão.',
+      variation: 'Dados educativos baseados nas diretrizes AAHA, AVMA, Cornell e WSAVA. O ritmo de cada dachshund varia conforme porte, genética e histórico clínico.',
+      seniorNote: 'Não há idade máxima fixa: muitos dachshunds vivem 14 a 16+ anos com peso saudável e prevenção veterinária em dia.',
       shareOpenLabel: 'Abrir perfil compartilhável em nova aba',
       share: 'Criar link para compartilhar',
       sharePrivacy: 'O link inclui o nome e a data de nascimento no endereço. Compartilhe apenas com pessoas de confiança.',
@@ -61,7 +132,7 @@
       copied: 'Link copiado. Ele contém o nome e a data de nascimento.',
       copyFailed: 'Não foi possível copiar automaticamente. Selecione e copie o link abaixo.',
       sharingCancelled: 'Compartilhamento cancelado; o link continua disponível abaixo.',
-      sourcesTitle: 'Referências educativas',
+      sourcesTitle: 'Referências veterinárias',
       sources: {
         aaha: 'AAHA — fases da vida canina',
         avma: 'AVMA — socialização de cães e gatos',
@@ -73,59 +144,135 @@
         future: 'A data de nascimento não pode estar no futuro.',
         invalid: 'Confira a data de nascimento e tente novamente.'
       },
-      messages: { copied: 'Link copiado. Ele contém o nome e a data de nascimento.', copyFailed: 'Não foi possível copiar automaticamente. Selecione e copie o link abaixo.', sharingCancelled: 'Compartilhamento cancelado; o link continua disponível abaixo.', storageFail: 'O navegador não permitiu salvar este perfil; você ainda pode consultá-lo nesta visita.' },
+      messages: {
+        copied: 'Link copiado. Ele contém o nome e a data de nascimento.',
+        copyFailed: 'Não foi possível copiar automaticamente. Selecione e copie o link abaixo.',
+        sharingCancelled: 'Compartilhamento cancelado; o link continua disponível abaixo.',
+        storageFail: 'O navegador não permitiu salvar este perfil; você ainda pode consultá-lo nesta visita.'
+      },
       days: ['dia', 'dias'], months: ['mês', 'meses'], years: ['ano', 'anos']
     },
     en: {
-      eyebrow: 'YOUR DACHSHUND PROFILE',
-      title: 'Every life stage calls for its own care.',
-      intro: 'Enter a name and date of birth to see chronological age and an educational focus for the current stage.',
-      formTitle: 'Who is your companion?',
+      eyebrow: 'BIOLOGICAL SCREEN · AGE & MOMENT',
+      title: 'Discover your dachshund’s age and current moment.',
+      intro: 'Enter a name and date of birth—or tap a quick sample—to display exact chronological age, educational human-year equivalent, and updated stage-by-stage care telemetry on the screen.',
+      formTitle: 'Companion console',
+      formSubtitle: 'Enter details to activate the live screen beside',
+      quickLabel: 'Try a moment on screen:',
+      quickPresets: { puppy: 'Puppy · 4m', adult: 'Adult · 3y', senior: 'Senior · 9y' },
       nameLabel: 'Dachshund’s name',
       namePlaceholder: 'e.g., Poppy',
       birthLabel: 'Date of birth',
       remember: 'Remember on this device',
       rememberNote: 'Optional. Name and date stay in this browser only; leave unchecked to avoid saving.',
-      calculate: 'See age and life stage',
-      emptyTitle: 'Your profile will appear here',
-      emptyCopy: 'Enter both fields to calculate age in complete years, months, and days.',
-      resultEyebrow: 'LIFE STAGE',
+      calculate: 'Analyze on screen',
+      screenBrand: 'BIOLOGICAL SCREEN · STAGE MONITOR',
+      screenStandby: 'STANDBY',
+      screenLive: 'PROFILE ACTIVE · LIVE',
+      emptyTitle: 'Screen ready for readout',
+      emptyCopy: 'Enter name and birth date on the console beside (or pick a quick sample) to display your dachshund’s full educational stage telemetry.',
+      resultEyebrow: 'CURRENT COMPANION MOMENT',
       agePhrase: 'old',
+      humanAgeLabel: 'Educational equivalent',
+      humanAgeUnit: (y) => `~${y} human ${y === 1 ? 'year' : 'years'}`,
       monthLabel: 'Reference month',
       totalDaysLabel: 'Completed days of life',
       milestoneTitle: 'Next monthly milestone',
       milestoneProgressLabel: 'Progress to the next completed month',
       milestoneText: (month, date, days) => `Next milestone: ${month} completed ${month === 1 ? 'month' : 'months'} on ${date}. ${days} ${days === 1 ? 'day' : 'days'} to go.`,
-      stageTipsTitle: 'Practical ideas for this stage',
+      careGridTitle: 'Care telemetry for this moment',
+      careLabels: {
+        spine: 'Spine & Movement (IVDD)',
+        nutrition: 'Nutrition & Ideal Weight',
+        vet: 'Veterinary & Prevention',
+        mind: 'Mind & Enrichment'
+      },
+      moments: {
+        neonatal: {
+          badge: '0–1 MONTH · NEONATAL',
+          spine: 'Gentle handling supporting both chest and hindquarters; zero stairs or elevated furniture.',
+          nutrition: 'Maternal nursing or vet-guided puppy formula; track daily weight gain closely.',
+          vet: 'Warm, clean, quiet environment; plan initial deworming and pediatric wellness check.',
+          mind: 'Soft touch and safe scent exposure near the litter with generous uninterrupted sleep.'
+        },
+        socialization: {
+          badge: '2–3 MONTHS · SOCIALIZATION WINDOW',
+          spine: 'Growth plates are delicate: provide non-slip flooring and full-back support when lifting.',
+          nutrition: 'Complete small-breed puppy diet (WSAVA criteria) split into 3–4 measured daily meals.',
+          vet: 'Core vaccination schedule and parasite prevention underway; confirm safe outdoor ground access with your vet.',
+          mind: 'Prime window (3–14 weeks): introduce sounds, surfaces, people, and carried outings with positive rewards.'
+        },
+        puppyGrowth: {
+          badge: '4–8 MONTHS · RAPID GROWTH',
+          spine: 'Introduce sofa/bed ramps early. Avoid repeated jumping and rough tumbling as the back elongates.',
+          nutrition: 'Keep a lean body condition (4–5/9) through teething; keep treats counted within daily calories.',
+          vet: 'Review vaccine boosters, permanent teeth, and discuss individualized neuter timing with your vet.',
+          mind: 'Reward-based impulse control, short Y-harness walks, and scent games for low-impact mental exercise.'
+        },
+        youngAdult: {
+          badge: '9–35 MONTHS · ACTIVE YOUNG ADULT',
+          spine: 'Strong core and back muscles help protect discs: favor steady regular walks and keep ramps in daily use.',
+          nutrition: 'Transition to complete adult food around 10–12 months with accurately weighed portions.',
+          vet: 'Annual wellness exam, vaccine updates, regular toothbrushing, and year-round parasite control.',
+          mind: 'Snuffle mats, scent tracking, and reward-based training channel the teckel’s curious drive.'
+        },
+        primeAdult: {
+          badge: '3–6 YEARS · PRIME ADULT STAGE',
+          spine: 'Peak IVDD risk window for the breed: keep lean body condition, prevent furniture leaps, and act promptly on pain or stiffness.',
+          nutrition: 'Strict daily calorie awareness (treats ≤ 10%) and regular check of waist tuck and rib feel.',
+          vet: 'Annual check-ups covering orthopedic/neurological screening, dental health, and baseline lab work.',
+          mind: 'Predictable routine, 20–40 minute sniff-rich walks, and cozy warmth in cooler weather.'
+        },
+        seniorCare: {
+          badge: '7+ YEARS · MATURE & SENIOR',
+          spine: 'Gentle-angle ramps, traction rugs across smooth floors, orthopedic bedding, and shorter frequent walks.',
+          nutrition: 'Review high-quality protein, omega-3s, and calorie balance with your vet based on muscle mass and labs.',
+          vet: 'Twice-yearly AAHA senior visits: cardiac, renal, liver, eye, blood pressure, and oral screenings.',
+          mind: 'Calm nose-work enrichment, consistent home layout, and extra comfort to support daily joy.'
+        }
+      },
+      stageTipsTitle: 'Practical stage checklist',
       stageTips: {
-        puppy: ['Coordinate vaccines and check-ups with your veterinarian.', 'Offer brief, positive, gradual experiences.', 'Notice appetite, sleep, and behavior; discuss changes at check-ups.'],
-        youngAdult: ['Keep movement and play suited to the individual dog.', 'Use reward-based training and activities that engage the mind.', 'Watch body weight and comfort while moving; raise concerns at check-ups.'],
-        matureAdult: ['Monitor body condition, oral health, and mobility.', 'Tell your veterinarian about appetite, energy, or behavior changes.', 'Review food and preventive care in light of the dog’s history.']
+        puppy: [
+          'Coordinate vaccines, deworming, and parasite protection with your veterinarian.',
+          'Train ramp use and calm handling of teeth, ears, and paws early with positive rewards.',
+          'Offer brief, positive, gradual experiences and log appetite, sleep, and growth.'
+        ],
+        youngAdult: [
+          'Keep your dachshund lean (ribs easily felt without excess fat) to reduce load on intervertebral discs.',
+          'Use a well-fitted Y-front harness instead of neck-pulling collars on walks.',
+          'Pair steady walks with scent-based enrichment to engage both body and mind.'
+        ],
+        matureAdult: [
+          'Step up preventive check-ups (annual or semi-annual for seniors) covering back, heart, and teeth.',
+          'Seek immediate veterinary care for sudden back pain, hunched posture, wobbling, or weakness.',
+          'Adapt flooring, ramps, and walk length to preserve joint comfort and independence.'
+        ]
       },
       timelineLabel: 'Broad life stages',
-      stageNames: { puppy: 'Puppy', youngAdult: 'Young adult', matureAdult: 'Mature adult' },
+      stageNames: { puppy: 'Puppy', youngAdult: 'Young adult', matureAdult: 'Mature adult / Senior' },
       stageDescriptions: {
-        puppy: 'AAHA defines this stage from birth until rapid growth ends, often around 6–9 months, depending on breed and size.',
-        youngAdult: 'Physical and social maturity progress at different rates; in many dogs, they may continue until about 3–4 years.',
-        matureAdult: 'This stage follows maturity. Senior status is estimated within the last quarter of an individual lifespan, not at one universal month.'
+        puppy: 'AAHA defines this stage from birth until rapid growth ends, often around 6–9 months depending on size variety.',
+        youngAdult: 'Physical and social maturity progress individually and may continue until about 3–4 years.',
+        matureAdult: 'Follows full maturity. Senior status falls within the final quarter of individual lifespan—proactive care supports longevity.'
       },
-      focusTitle: 'Educational focus for this stage',
+      focusTitle: 'Educational focus for this moment',
       focus: {
         earlyWeeks: 'The first weeks',
         socialization: 'Socialization and positive experiences',
-        puppyGrowth: 'Learning and growth',
-        youngAdultCare: 'Young adult routine',
-        matureAdultCare: 'Prevention for mature adults'
+        puppyGrowth: 'Safe learning and growth',
+        youngAdultCare: 'Conditioning and adult routine',
+        matureAdultCare: 'Preventive care and longevity'
       },
       focusCopy: {
-        earlyWeeks: 'In the first weeks, prioritize age-appropriate care, a safe environment, and developmental follow-up with a responsible adult and veterinarian. This profile does not assess individual health.',
-        socialization: 'The most sensitive socialization period is described as approximately 3–14 weeks. Offer brief, positive, gradual experiences; discuss exposure and vaccination with your veterinarian.',
-        puppyGrowth: 'Keep routines predictable, use reward-based training, introduce grooming calmly, and choose age-appropriate activity. Rapid growth often slows around 6–9 months, with variation by breed and size.',
-        youngAdultCare: 'Build habits for movement, enrichment, grooming, and preventive care. Physical and social maturity may continue until 3–4 years; adjust routine and diet with veterinary guidance.',
-        matureAdultCare: 'Track body condition, oral health, mobility, and behavior changes during preventive visits. Senior status depends on estimated lifespan, size, and individual health.'
+        earlyWeeks: 'Prioritize warmth, hygiene, age-appropriate nutrition, and veterinary follow-up. This screen is educational and does not replace an exam.',
+        socialization: 'The most sensitive socialization window runs roughly 3–14 weeks. Offer calm, positive, gradual exposures aligned with vaccination.',
+        puppyGrowth: 'Build predictable routines, reward-based training, ramp habits, and calm grooming. Rapid growth typically slows around 6–9 months.',
+        youngAdultCare: 'Maintain steady physical conditioning, lean body weight, mental enrichment, and annual check-ups through full maturity.',
+        matureAdultCare: 'Monitor body condition, dental health, spinal comfort, and subtle shifts in energy or appetite during preventive visits.'
       },
-      variation: 'Life stages are broad care guides, not exact biological milestones for each month. Breed, size, health, and individual development vary.',
-      seniorNote: 'There is no universal maximum age or cutoff for the senior stage. Ask your veterinarian to consider your dog’s history and expected lifespan.',
+      variation: 'Educational telemetry informed by AAHA, AVMA, Cornell, and WSAVA guidelines. Individual pace varies by size, genetics, and health history.',
+      seniorNote: 'No fixed maximum age: many dachshunds thrive to 14–16+ years with lean weight and regular veterinary prevention.',
       shareOpenLabel: 'Open the shareable profile in a new tab',
       share: 'Create a shareable link',
       sharePrivacy: 'The link includes the dog’s name and date of birth in its address. Share it only with people you trust.',
@@ -133,7 +280,7 @@
       copied: 'Link copied. It contains the dog’s name and date of birth.',
       copyFailed: 'Automatic copying failed. Select and copy the link below.',
       sharingCancelled: 'Sharing was cancelled; the link remains available below.',
-      sourcesTitle: 'Educational references',
+      sourcesTitle: 'Veterinary references',
       sources: {
         aaha: 'AAHA — canine life stages',
         avma: 'AVMA — socialization of dogs and cats',
@@ -145,59 +292,135 @@
         future: 'The date of birth cannot be in the future.',
         invalid: 'Check the date of birth and try again.'
       },
-      messages: { copied: 'Link copied. It contains the dog’s name and date of birth.', copyFailed: 'Automatic copying failed. Select and copy the link below.', sharingCancelled: 'Sharing was cancelled; the link remains available below.', storageFail: 'Your browser did not allow this profile to be saved; you can still view it during this visit.' },
+      messages: {
+        copied: 'Link copied. It contains the dog’s name and date of birth.',
+        copyFailed: 'Automatic copying failed. Select and copy the link below.',
+        sharingCancelled: 'Sharing was cancelled; the link remains available below.',
+        storageFail: 'Your browser did not allow this profile to be saved; you can still view it during this visit.'
+      },
       days: ['day', 'days'], months: ['month', 'months'], years: ['year', 'years']
     },
     es: {
-      eyebrow: 'PERFIL DE TU DACHSHUND',
-      title: 'Cada etapa tiene su propia forma de cuidado.',
-      intro: 'Escribe el nombre y la fecha de nacimiento para ver la edad cronológica y un enfoque educativo de la etapa actual.',
-      formTitle: '¿Quién es tu compañero?',
+      eyebrow: 'PANTALLA BIOLÓGICA · EDAD Y MOMENTO',
+      title: 'Descubre la edad y el momento de tu dachshund.',
+      intro: 'Escribe el nombre y la fecha de nacimiento —o prueba un perfil rápido— para ver en pantalla la edad exacta, el equivalente educativo en años humanos y el panel actualizado de cuidados.',
+      formTitle: 'Consola del compañero',
+      formSubtitle: 'Completa los datos para activar la pantalla al lado',
+      quickLabel: 'Probar un momento en pantalla:',
+      quickPresets: { puppy: 'Cachorro · 4m', adult: 'Adulto · 3a', senior: 'Sénior · 9a' },
       nameLabel: 'Nombre del dachshund',
       namePlaceholder: 'Ej.: Mora',
       birthLabel: 'Fecha de nacimiento',
       remember: 'Recordar en este dispositivo',
       rememberNote: 'Opcional. El nombre y la fecha se guardan solo en este navegador; déjalo sin marcar para no guardarlos.',
-      calculate: 'Ver edad y etapa',
-      emptyTitle: 'El perfil aparecerá aquí',
-      emptyCopy: 'Completa ambos campos para calcular la edad en años, meses y días completos.',
-      resultEyebrow: 'ETAPA DE VIDA',
+      calculate: 'Analizar en pantalla',
+      screenBrand: 'PANTALLA BIOLÓGICA · MONITOR DE ETAPA',
+      screenStandby: 'EN ESPERA',
+      screenLive: 'PERFIL ACTIVO · EN VIVO',
+      emptyTitle: 'Pantalla lista para lectura',
+      emptyCopy: 'Introduce el nombre y la fecha de nacimiento en la consola (o elige un ejemplo rápido) para mostrar el panel educativo completo de tu dachshund.',
+      resultEyebrow: 'MOMENTO ACTUAL DEL COMPAÑERO',
       agePhrase: 'de edad',
+      humanAgeLabel: 'Equivalente educativo',
+      humanAgeUnit: (y) => `~${y} ${y === 1 ? 'año humano' : 'años humanos'}`,
       monthLabel: 'Mes de referencia',
       totalDaysLabel: 'Días completos de vida',
       milestoneTitle: 'Próximo hito mensual',
       milestoneProgressLabel: 'Progreso hasta el próximo mes completo',
       milestoneText: (month, date, days) => `Próximo hito: ${month} ${month === 1 ? 'mes completo' : 'meses completos'} el ${date}. Faltan ${days} ${days === 1 ? 'día' : 'días'}.`,
-      stageTipsTitle: 'Ideas prácticas para esta etapa',
+      careGridTitle: 'Telemetría de cuidados para este momento',
+      careLabels: {
+        spine: 'Columna y Movimiento (IVDD)',
+        nutrition: 'Nutrición y Peso ideal',
+        vet: 'Veterinario y Prevención',
+        mind: 'Mente y Enriquecimiento'
+      },
+      moments: {
+        neonatal: {
+          badge: '0–1 MES · NEONATAL',
+          spine: 'Manejo suave sosteniendo siempre pecho y cadera; cero escaleras o superficies elevadas.',
+          nutrition: 'Lactancia materna o fórmula específica indicada por el veterinario; seguimiento diario de peso.',
+          vet: 'Entorno cálido, limpio y tranquilo; planifica la desparasitación inicial y primera consulta pediátrica.',
+          mind: 'Contacto suave y olores seguros junto a la camada respetando largos periodos de descanso.'
+        },
+        socialization: {
+          badge: '2–3 MESES · VENTANA DE SOCIALIZACIÓN',
+          spine: 'Placas de crecimiento muy delicadas: usa suelos antideslizantes y sujeta toda la espalda al levantarlo.',
+          nutrition: 'Alimento completo para cachorros pequeños (WSAVA) repartido en 3 a 4 tomas medidas al día.',
+          vet: 'Calendario vacunal y control antiparasitario en curso; confirma con tu veterinario cuándo pisar la calle.',
+          mind: 'Ventana clave (3–14 semanas): presenta sonidos, texturas, personas y salidas en brazos con refuerzo positivo.'
+        },
+        puppyGrowth: {
+          badge: '4–8 MESES · CRECIMIENTO RÁPIDO',
+          spine: 'Instala rampas desde temprano para sofá y cama. Evita saltos repetidos mientras se alarga su columna.',
+          nutrition: 'Mantén condición corporal delgada (4–5/9) durante el cambio dental; controla los premios calóricos.',
+          vet: 'Revisa refuerzos de vacunas, dentición permanente y conversa con el veterinario sobre el momento individual de esterilizar.',
+          mind: 'Autocontrol con refuerzo positivo, paseos breves con arnés en Y y juegos de olfato sin impacto.'
+        },
+        youngAdult: {
+          badge: '9–35 MESES · ADULTO JOVEN ACTIVO',
+          spine: 'Una musculatura fuerte protege los discos: prioriza paseos regulares y conserva las rampas a diario.',
+          nutrition: 'Transición a alimento de adulto completo hacia los 10–12 meses con raciones pesadas.',
+          vet: 'Revisión anual, actualización vacunal, cepillado dental habitual y prevención antiparasitaria todo el año.',
+          mind: 'Alfombras olfativas, búsqueda de premios y entrenamiento positivo canalizan la curiosidad del teckel.'
+        },
+        primeAdult: {
+          badge: '3–6 AÑOS · ETAPA ADULTA PLENA',
+          spine: 'Ventana de mayor atención a la hernia discal (IVDD): peso impecable, cero saltos de muebles y consulta rápida ante rigidez o dolor.',
+          nutrition: 'Control estricto de calorías diarias (premios ≤ 10%) y revisión frecuente de cintura y costillas.',
+          vet: 'Chequeos preventivos anuales con valoración ortopédica, neurológica básica, salud dental y analíticas.',
+          mind: 'Rutina estable, paseos de 20–40 minutos para olfatear y abrigo cómodo en días fríos.'
+        },
+        seniorCare: {
+          badge: '7+ AÑOS · MADUREZ Y SÉNIOR',
+          spine: 'Rampas de pendiente suave, alfombras antideslizantes, cama ortopédica y paseos más cortos y frecuentes.',
+          nutrition: 'Revisa proteína de calidad, omega-3 y calorías con tu veterinario según masa muscular y análisis.',
+          vet: 'Consultas semestrales recomendadas por AAHA: corazón, riñones, hígado, vista, presión y boca.',
+          mind: 'Estimulación cognitiva tranquila mediante olfato, hogar predecible y mucho confort diario.'
+        }
+      },
+      stageTipsTitle: 'Checklist práctico de la etapa',
       stageTips: {
-        puppy: ['Coordina vacunas y consultas con el veterinario.', 'Ofrece experiencias breves, positivas y graduales.', 'Observa apetito, sueño y conducta; comenta los cambios en consulta.'],
-        youngAdult: ['Mantén movimiento y juegos adecuados para cada perro.', 'Usa refuerzo positivo y actividades que estimulen su mente.', 'Observa el peso y la comodidad al moverse; consulta tus dudas.'],
-        matureAdult: ['Controla condición corporal, salud oral y movilidad.', 'Comenta con el veterinario cambios de apetito, energía o conducta.', 'Revisa alimentación y prevención según su historial individual.']
+        puppy: [
+          'Coordina vacunas, desparasitación y prevención de parásitos con tu veterinario.',
+          'Enseña desde cachorro a usar rampa y aceptar el cuidado de dientes, orejas y patas con refuerzo positivo.',
+          'Ofrece experiencias breves y positivas; observa apetito, sueño y crecimiento.'
+        ],
+        youngAdult: [
+          'Mantén a tu dachshund delgado (costillas palpables sin exceso de grasa) para cuidar sus discos intervertebrales.',
+          'Usa arnés en formato Y en lugar de collar que tire del cuello durante los paseos.',
+          'Combina caminatas constantes con juegos de olfato para equilibrar cuerpo y mente.'
+        ],
+        matureAdult: [
+          'Aumenta la frecuencia de chequeos preventivos (anuales o semestrales en etapa sénior) cuidando espalda, corazón y boca.',
+          'Acude de inmediato al veterinario ante dolor súbito, espalda arqueada, debilidad o dificultad al caminar.',
+          'Adapta suelos, rampas y paseos para preservar la movilidad y comodidad articular.'
+        ]
       },
       timelineLabel: 'Etapas generales de la vida',
-      stageNames: { puppy: 'Cachorro', youngAdult: 'Adulto joven', matureAdult: 'Adulto maduro' },
+      stageNames: { puppy: 'Cachorro', youngAdult: 'Adulto joven', matureAdult: 'Adulto maduro / Sénior' },
       stageDescriptions: {
-        puppy: 'La AAHA define esta etapa desde el nacimiento hasta el fin del crecimiento rápido, que suele ocurrir hacia los 6–9 meses y varía según raza y tamaño.',
-        youngAdult: 'La madurez física y social avanza a ritmos distintos; en muchos perros puede continuar hasta los 3–4 años.',
-        matureAdult: 'Esta etapa sigue a la madurez. La etapa sénior se estima en el último cuarto de la esperanza de vida individual, no en un mes universal.'
+        puppy: 'La AAHA define esta etapa desde el nacimiento hasta el fin del crecimiento rápido, hacia los 6–9 meses según tamaño.',
+        youngAdult: 'La madurez física y social avanza a ritmos individuales y puede continuar hasta los 3–4 años.',
+        matureAdult: 'Sigue a la madurez plena. La etapa sénior corresponde al último cuarto de la esperanza de vida individual.'
       },
-      focusTitle: 'Enfoque educativo de esta etapa',
+      focusTitle: 'Enfoque educativo del momento',
       focus: {
         earlyWeeks: 'Las primeras semanas',
         socialization: 'Socialización y experiencias positivas',
-        puppyGrowth: 'Aprendizaje y crecimiento',
-        youngAdultCare: 'Rutina de adulto joven',
-        matureAdultCare: 'Prevención en el adulto maduro'
+        puppyGrowth: 'Aprendizaje y crecimiento seguro',
+        youngAdultCare: 'Acondicionamiento y rutina adulta',
+        matureAdultCare: 'Prevención continua y longevidad'
       },
       focusCopy: {
-        earlyWeeks: 'En las primeras semanas, prioriza los cuidados adecuados a la edad, un entorno seguro y el seguimiento del desarrollo con una persona responsable y el veterinario. Este perfil no evalúa la salud individual.',
-        socialization: 'El periodo más sensible para la socialización se describe aproximadamente entre las 3 y 14 semanas. Ofrece experiencias breves, positivas y graduales; consulta con el veterinario sobre exposición y vacunación.',
-        puppyGrowth: 'Mantén rutinas previsibles, usa refuerzo positivo, acostúmbralo al aseo con calma y elige actividad adecuada a su edad. El crecimiento rápido suele desacelerarse entre los 6 y 9 meses, con variación por raza y tamaño.',
-        youngAdultCare: 'Consolida hábitos de movimiento, enriquecimiento, higiene y prevención. La madurez física y social puede continuar hasta los 3–4 años; adapta la rutina y la alimentación con orientación veterinaria.',
-        matureAdultCare: 'Controla la condición corporal, la salud oral, la movilidad y los cambios de conducta en las consultas preventivas. La etapa sénior depende de la esperanza de vida estimada, el tamaño y la salud individual.'
+        earlyWeeks: 'Prioriza calor, higiene, nutrición adecuada a su edad y seguimiento veterinario. Esta pantalla es educativa y no sustituye una consulta.',
+        socialization: 'El periodo más sensible va aproximadamente de las 3 a las 14 semanas. Ofrece experiencias breves, positivas y acordes a su vacunación.',
+        puppyGrowth: 'Consolida rutinas previsibles, refuerzo positivo, uso de rampas y aseo tranquilo. El crecimiento rápido suele desacelerarse entre 6 y 9 meses.',
+        youngAdultCare: 'Mantén buena forma física, peso magro, enriquecimiento mental y revisiones anuales durante su madurez.',
+        matureAdultCare: 'Controla condición corporal, salud oral, comodidad de la columna y cambios sutiles de energía o apetito.'
       },
-      variation: 'Las etapas son referencias generales de cuidado, no hitos biológicos exactos de cada mes. El desarrollo varía según raza, tamaño, salud e individuo.',
-      seniorNote: 'No existe una edad máxima ni un límite universal para la etapa sénior. Consulta con el veterinario el historial y la esperanza de vida de tu perro.',
+      variation: 'Datos educativos basados en AAHA, AVMA, Cornell y WSAVA. El ritmo de cada dachshund varía según tamaño, genética e historial clínico.',
+      seniorNote: 'Sin edad máxima fija: muchos dachshunds viven 14–16+ años con peso saludable y prevención veterinaria constante.',
       shareOpenLabel: 'Abrir el perfil para compartir en una pestaña nueva',
       share: 'Crear enlace para compartir',
       sharePrivacy: 'El enlace incluye el nombre y la fecha de nacimiento en la dirección. Compártelo solo con personas de confianza.',
@@ -205,7 +428,7 @@
       copied: 'Enlace copiado. Incluye el nombre y la fecha de nacimiento.',
       copyFailed: 'No se pudo copiar automáticamente. Selecciona y copia el enlace de abajo.',
       sharingCancelled: 'Se canceló el uso compartido; el enlace sigue disponible abajo.',
-      sourcesTitle: 'Referencias educativas',
+      sourcesTitle: 'Referencias veterinarias',
       sources: {
         aaha: 'AAHA — etapas de vida canina',
         avma: 'AVMA — socialización de perros y gatos',
@@ -217,7 +440,12 @@
         future: 'La fecha de nacimiento no puede ser futura.',
         invalid: 'Comprueba la fecha de nacimiento e inténtalo de nuevo.'
       },
-      messages: { copied: 'Enlace copiado. Incluye el nombre y la fecha de nacimiento.', copyFailed: 'No se pudo copiar automáticamente. Selecciona y copia el enlace de abajo.', sharingCancelled: 'Se canceló el uso compartido; el enlace sigue disponible abajo.', storageFail: 'El navegador no permitió guardar el perfil; aún puedes consultarlo durante esta visita.' },
+      messages: {
+        copied: 'Enlace copiado. Incluye el nombre y la fecha de nacimiento.',
+        copyFailed: 'No se pudo copiar automáticamente. Selecciona y copia el enlace de abajo.',
+        sharingCancelled: 'Se canceló el uso compartido; el enlace sigue disponible abajo.',
+        storageFail: 'El navegador no permitió guardar el perfil; aún puedes consultarlo durante esta visita.'
+      },
       days: ['día', 'días'], months: ['mes', 'meses'], years: ['año', 'años']
     }
   };
@@ -227,19 +455,28 @@
     title: document.querySelector('#age-title'),
     intro: document.querySelector('#age-intro'),
     formTitle: document.querySelector('#age-form-title'),
+    formSubtitle: document.querySelector('#age-form-subtitle'),
+    quickLabel: document.querySelector('#age-quick-label'),
+    quickButtons: [...document.querySelectorAll('[data-age-preset]')],
     nameLabel: document.querySelector('#age-name-label'),
     name: document.querySelector('#dog-name'),
     birthLabel: document.querySelector('#age-birth-label'),
     remember: document.querySelector('#age-remember-label'),
     rememberNote: document.querySelector('#age-remember-note'),
+    submitLabel: document.querySelector('#age-submit-label'),
     submit: document.querySelector('#age-submit'),
+    screenBrand: document.querySelector('#age-screen-brand'),
+    screenState: document.querySelector('#age-screen-state'),
     emptyTitle: document.querySelector('#age-empty-title'),
     emptyCopy: document.querySelector('#age-empty-copy'),
     output: document.querySelector('#age-output'),
     empty: document.querySelector('#age-empty'),
     resultEyebrow: document.querySelector('#age-result-eyebrow'),
+    momentBadge: document.querySelector('#age-moment-badge'),
     resultName: document.querySelector('#age-result-name'),
     resultAge: document.querySelector('#age-result-age'),
+    humanAgeLabel: document.querySelector('#age-human-label'),
+    humanAgeValue: document.querySelector('#age-human-value'),
     ageMonth: document.querySelector('#age-month-reference'),
     totalDays: document.querySelector('#age-total-days'),
     milestoneTitle: document.querySelector('#age-milestone-title'),
@@ -247,6 +484,15 @@
     milestoneProgressLabel: document.querySelector('#age-milestone-progress-label'),
     milestoneProgress: document.querySelector('#age-milestone-progress'),
     milestonePercent: document.querySelector('#age-milestone-percent'),
+    careGridTitle: document.querySelector('#age-care-grid-title'),
+    careSpineLabel: document.querySelector('#age-care-spine-label'),
+    careSpineCopy: document.querySelector('#age-care-spine-copy'),
+    careNutritionLabel: document.querySelector('#age-care-nutrition-label'),
+    careNutritionCopy: document.querySelector('#age-care-nutrition-copy'),
+    careVetLabel: document.querySelector('#age-care-vet-label'),
+    careVetCopy: document.querySelector('#age-care-vet-copy'),
+    careMindLabel: document.querySelector('#age-care-mind-label'),
+    careMindCopy: document.querySelector('#age-care-mind-copy'),
     stage: document.querySelector('#age-stage'),
     stageDescription: document.querySelector('#age-stage-description'),
     focusTitle: document.querySelector('#age-focus-title'),
@@ -286,6 +532,13 @@
     return `${year}-${month}-${day}`;
   }
 
+  function dateMonthsAgo(monthsAgo) {
+    const d = new Date();
+    d.setDate(Math.min(d.getDate(), 28));
+    d.setMonth(d.getMonth() - monthsAgo);
+    return localDateString(d);
+  }
+
   function setLocale(nextLocale) {
     locale = ['pt', 'en', 'es'].includes(nextLocale) ? nextLocale : 'pt';
     const words = copy[locale];
@@ -294,17 +547,33 @@
     set(elements.title, words.title);
     set(elements.intro, words.intro);
     set(elements.formTitle, words.formTitle);
+    set(elements.formSubtitle, words.formSubtitle);
+    set(elements.quickLabel, words.quickLabel);
+    elements.quickButtons.forEach(btn => {
+      const preset = btn.dataset.agePreset;
+      if (words.quickPresets[preset]) btn.textContent = words.quickPresets[preset];
+    });
     set(elements.nameLabel, words.nameLabel);
     set(elements.birthLabel, words.birthLabel);
     set(elements.remember, words.remember);
     set(elements.rememberNote, words.rememberNote);
-    set(elements.submit, words.calculate);
+    if (elements.submitLabel) elements.submitLabel.textContent = words.calculate;
+    else set(elements.submit, words.calculate);
+    set(elements.screenBrand, words.screenBrand);
+    const isActive = elements.output && !elements.output.hidden;
+    set(elements.screenState, isActive ? words.screenLive : words.screenStandby);
     set(elements.emptyTitle, words.emptyTitle);
     set(elements.emptyCopy, words.emptyCopy);
     set(elements.resultEyebrow, words.resultEyebrow);
+    set(elements.humanAgeLabel, words.humanAgeLabel);
     set(elements.focusTitle, words.focusTitle);
     set(elements.milestoneTitle, words.milestoneTitle);
     set(elements.milestoneProgressLabel, words.milestoneProgressLabel);
+    set(elements.careGridTitle, words.careGridTitle);
+    set(elements.careSpineLabel, words.careLabels.spine);
+    set(elements.careNutritionLabel, words.careLabels.nutrition);
+    set(elements.careVetLabel, words.careLabels.vet);
+    set(elements.careMindLabel, words.careLabels.mind);
     set(elements.stageTipsTitle, words.stageTipsTitle);
     set(elements.variation, words.variation);
     set(elements.seniorNote, words.seniorNote);
@@ -325,7 +594,7 @@
     });
     const messageKey = elements.status?.dataset.messageKey;
     if (messageKey) set(elements.status, words.messages[messageKey] || words.errors[messageKey] || '');
-    if (elements.output && !elements.output.hidden && elements.resultName?.dataset.dogName) {
+    if (isActive && elements.resultName?.dataset.dogName) {
       renderResult(elements.resultName.dataset.dogName, elements.resultName.dataset.birthDate);
     }
     if (elements.shareOpen && !elements.shareOpen.hidden && elements.shareUrl?.value) {
@@ -359,13 +628,24 @@
     const words = copy[locale];
     const stageKey = calculator.getLifeStage(age.completedMonths);
     const focusKey = calculator.getFocusKey(age.completedMonths);
+    const momentKey = calculator.getDetailedMomentKey ? calculator.getDetailedMomentKey(age.completedMonths) : 'youngAdult';
+    const momentData = words.moments[momentKey] || words.moments.youngAdult;
+    const humanYears = calculator.estimateHumanYears ? calculator.estimateHumanYears(age.completedMonths) : 15;
+
     elements.output.hidden = false;
     elements.empty.hidden = true;
+    if (elements.screenState) {
+      elements.screenState.textContent = words.screenLive;
+      elements.screenState.classList.add('is-live');
+    }
     elements.resultName.textContent = name;
     elements.resultName.dataset.dogName = name;
     elements.resultName.dataset.birthDate = birthDate;
+    if (elements.momentBadge) elements.momentBadge.textContent = momentData.badge;
     elements.resultAge.textContent = `${formatAge(age)} ${words.agePhrase}`;
+    if (elements.humanAgeValue) elements.humanAgeValue.textContent = words.humanAgeUnit(humanYears);
     elements.ageMonth.textContent = `${words.monthLabel}: ${age.completedMonths}`;
+
     const milestone = calculator.getNextMonthMilestone(birthDate, new Date());
     const numberLocale = locale === 'pt' ? 'pt-BR' : locale;
     const milestoneDate = new Date(`${milestone.date}T00:00:00Z`);
@@ -381,6 +661,12 @@
     elements.milestoneProgress.value = milestone.progressPercent;
     elements.milestoneProgress.setAttribute('aria-valuetext', `${milestone.progressPercent}%`);
     elements.milestonePercent.textContent = `${milestone.progressPercent}%`;
+
+    if (elements.careSpineCopy) elements.careSpineCopy.textContent = momentData.spine;
+    if (elements.careNutritionCopy) elements.careNutritionCopy.textContent = momentData.nutrition;
+    if (elements.careVetCopy) elements.careVetCopy.textContent = momentData.vet;
+    if (elements.careMindCopy) elements.careMindCopy.textContent = momentData.mind;
+
     elements.stage.textContent = words.stageNames[stageKey];
     elements.stageDescription.textContent = words.stageDescriptions[stageKey];
     elements.focusHeading.textContent = words.focus[focusKey];
@@ -417,6 +703,24 @@
       setStatus(copy[locale].messages.storageFail, 'storageFail');
     }
   }
+
+  elements.quickButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const preset = button.dataset.agePreset;
+      const sampleNames = {
+        pt: { puppy: 'Bento', adult: 'Amora', senior: 'Otto' },
+        en: { puppy: 'Milo', adult: 'Poppy', senior: 'Oscar' },
+        es: { puppy: 'Luka', adult: 'Mora', senior: 'Bruno' }
+      };
+      const monthsMap = { puppy: 4, adult: 38, senior: 112 };
+      const sampleName = sampleNames[locale]?.[preset] || 'Amora';
+      const sampleDob = dateMonthsAgo(monthsMap[preset] || 36);
+      elements.name.value = sampleName;
+      elements.birth.value = sampleDob;
+      setStatus('');
+      renderResult(sampleName, sampleDob);
+    });
+  });
 
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -520,7 +824,7 @@
         renderResult(elements.name.value, elements.birth.value);
       }
     } catch (error) {
-      // Invalid or unavailable local storage is ignored; the form remains usable.
+      // Ignore unavailable storage.
     }
   }
 })();

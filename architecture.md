@@ -12,13 +12,13 @@ Site editorial responsivo sobre dachshunds, com páginas para o guia da raça e 
 
 **Paleta:** alto contraste editorial — na página inicial, superfícies quentes em pedra/marfim alternadas com blocos escuros em verde-pinho profundo (`#172b23`), obsidiana (`#0d1713`), dourado champanhe (`#e7c082`) e terracota (`#d47a55`); no Ateliê IA (`caricatura.html`), estética de estúdio noturno em obsidiana, vidro fosco, LED esmeralda ao vivo (`#41e29d`) e moldura metálica de ecrã; o Natal opt-in acrescenta aura carmim festiva, brilho dourado e neve sutil.
 
-**Layout:** cabeçalho compacto com idioma e controle sazonal; hero editorial; seções de largura controlada; cartões arredondados; formulários e resultados organizados para telas estreitas. O ateliê usa uma área de trabalho em duas colunas no desktop, empilhada em celular, e um mural em painel lateral sobreposto.
+**Layout:** cabeçalho compacto com idioma e controle sazonal; abertura em Ecrã Cinematográfico com dachshund raro emergindo em foco e informações sobrepostas; arquitetura de múltiplos ecrãs ao longo de toda a página inicial (Hero Ecrã, Ecrã de Variedades interativo, Ecrã Preventivo de Saúde/IVDD, Ecrã Vitrine das 19 pelagens com 10 cores raras, Mini Ecrã Público do Ateliê IA e Ecrã Biológico de Idade & Momento em duas colunas com console esquerdo e monitor com base à direita). O ateliê (`/caricatura.html`) mantém área de trabalho escura em duas colunas com Ecrã Público ao vivo e comparador Antes/Depois.
 
 **Elementos assinatura:** wordmark “Dachshund.”, botões em cápsula, fotografia editorial, contorno arredondado e pequenos detalhes de pata/aventura.
 
 **Interação:** localização sincronizada via `localStorage` e parâmetro `lang`; idade calculada no navegador; upload consentido; geração por endpoint Python; mural em IndexedDB; visualizador acessível com miniaturas, setas e gesto lateral; download e compartilhamento; botão sazonal sem persistência.
 
-**Animação:** transições curtas, com redução por `prefers-reduced-motion`. O tema sazonal usa acentos alegres sem esconder conteúdo ou interferir na leitura.
+**Animação:** abertura cinematográfica `heroRareEmerge` (foco e escala suaves do dachshund raro com brilho diagonal sutil e entrada escalonada dos textos sobrepostos), transições fluidas nos ecrãs de variedades e pelagens, totalmente desativadas sob `prefers-reduced-motion`. O tema sazonal usa acentos alegres sem esconder conteúdo ou interferir na leitura.
 
 **Essência:** guia editorial acolhedor e ateliê para celebrar a convivência com dachshunds. Personalidade curiosa, afetuosa e confiável.
 

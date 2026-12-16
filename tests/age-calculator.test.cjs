@@ -1,6 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { calculateAge, getNextMonthMilestone, getLifeStage, getFocusKey } = require('../public/age-calculator.js');
+const {
+  calculateAge,
+  getNextMonthMilestone,
+  getLifeStage,
+  getFocusKey,
+  getDetailedMomentKey,
+  estimateHumanYears
+} = require('../public/age-calculator.js');
 
 test('birth date today starts at zero days', () => {
   assert.deepEqual(calculateAge('2026-12-15', '2026-12-15'), {
@@ -103,4 +110,18 @@ test('next milestone handles leap-day births and rejects invalid or future dates
   assert.equal(getNextMonthMilestone('2024-02-29', '2025-02-28').date, '2025-03-29');
   assert.equal(getNextMonthMilestone('2027-01-01', '2026-12-15'), null);
   assert.equal(getNextMonthMilestone('2025-02-29', '2026-12-15'), null);
+});
+
+test('detailed moment windows and educational human-year estimates stay accurate', () => {
+  assert.equal(getDetailedMomentKey(0), 'neonatal');
+  assert.equal(getDetailedMomentKey(3), 'socialization');
+  assert.equal(getDetailedMomentKey(6), 'puppyGrowth');
+  assert.equal(getDetailedMomentKey(24), 'youngAdult');
+  assert.equal(getDetailedMomentKey(48), 'primeAdult');
+  assert.equal(getDetailedMomentKey(96), 'seniorCare');
+  assert.equal(estimateHumanYears(0), 1);
+  assert.equal(estimateHumanYears(12), 15);
+  assert.equal(estimateHumanYears(24), 24);
+  assert.equal(estimateHumanYears(84), 44);
+  assert.equal(estimateHumanYears(-1), null);
 });

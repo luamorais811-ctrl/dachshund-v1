@@ -963,3 +963,806 @@ html.holiday-season .promo-gold-btn span { color: #fff; }
   .editorial-cinema-band { height: 260px; border-radius: 20px; }
   .hero-studio-cta { min-height: 44px; padding: 0 14px; font-size: 9px; }
 }
+
+
+/* ==========================================================================
+   SISTEMA GLOBAL DE ECRÃS INTERATIVOS — NÍVEL OURO
+   Hero Cinemático (Dachshund Raro) · Variedades · Saúde · 19 Pelagens · Idade
+   ========================================================================== */
+
+/* 1. ECRÃ DE ABERTURA CINEMATOGRÁFICA COM DACHSHUND RARO */
+.hero-screen-outer {
+  padding: 12px clamp(12px, 2.4vw, 30px) 0;
+  background: linear-gradient(180deg, #0b1410 0%, #111f1a 78%, transparent 100%);
+}
+.hero.hero-screen {
+  height: min(740px, 76vw);
+  min-height: 600px;
+  margin-inline: 0;
+  border-radius: 30px;
+  border: 1px solid rgba(231, 192, 130, 0.34);
+  background: #08100d;
+  box-shadow: 0 32px 90px rgba(4, 11, 8, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.hero-screen-hud {
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  left: max(3.6vw, 24px);
+  right: max(3.6vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.hud-live-chip,
+.hud-rare-spec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 192, 130, 0.28);
+  background: rgba(8, 16, 13, 0.66);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f4ead6;
+}
+.hud-rare-spec {
+  color: #e7c082;
+}
+.hero-rare-emerge {
+  object-position: 68% 38%;
+  animation: heroRareEmerge 1.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, filter, opacity;
+}
+@keyframes heroRareEmerge {
+  0% {
+    opacity: 0.25;
+    transform: scale(1.13);
+    filter: blur(10px) brightness(0.42) saturate(0.85);
+  }
+  55% {
+    opacity: 0.92;
+    filter: blur(1.5px) brightness(0.92) saturate(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0) brightness(1) saturate(1.05);
+  }
+}
+.hero-screen-veil {
+  background:
+    radial-gradient(circle at 72% 45%, rgba(231, 192, 130, 0.08), transparent 46%),
+    linear-gradient(95deg, rgba(6, 13, 10, 0.9) 0%, rgba(7, 16, 12, 0.72) 44%, rgba(7, 16, 12, 0.18) 76%, rgba(6, 13, 10, 0.34) 100%),
+    linear-gradient(0deg, rgba(6, 13, 10, 0.62) 0%, transparent 32%);
+}
+.hero-scan-sheen {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 36%, rgba(231, 192, 130, 0.16) 49%, transparent 62%);
+  transform: translateX(-100%);
+  animation: heroScreenSheen 2.2s 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes heroScreenSheen {
+  to { transform: translateX(120%); }
+}
+.hero-overlay-stack {
+  z-index: 3;
+  left: max(5.2vw, 34px);
+  max-width: 650px;
+}
+.hero-stagger-1 { animation: overlayRise 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-stagger-2 { animation: overlayRise 0.9s 0.48s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-stagger-3 { animation: overlayRise 0.9s 0.66s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-stagger-4 { animation: overlayRise 0.9s 0.84s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes overlayRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero.hero-screen h1 em {
+  color: #edd09a;
+}
+.hero-specimen-card {
+  position: absolute;
+  z-index: 4;
+  right: max(4.2vw, 28px);
+  bottom: 58px;
+  width: 274px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(231, 192, 130, 0.32);
+  background: rgba(9, 18, 14, 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: #f6f1e7;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
+}
+.specimen-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(231, 192, 130, 0.18);
+  color: #e7c082;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.hero-specimen-card strong {
+  display: block;
+  margin-top: 8px;
+  font: 400 20px / 1.15 var(--brand-serif);
+  color: #fff;
+}
+.hero-specimen-card p {
+  margin: 6px 0 11px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: rgba(246, 241, 231, 0.8);
+}
+.hero-specimen-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #e7c082;
+  border-bottom: 1px solid rgba(231, 192, 130, 0.45);
+  padding-bottom: 3px;
+}
+.hero-specimen-card a:hover { color: #fff; border-color: #fff; }
+.hero.hero-screen .seasonal-note {
+  top: 66px;
+  right: max(3.6vw, 24px);
+}
+
+/* Shared hardware screen header labels */
+.screen-top-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #eaf6ef;
+}
+.screen-top-meta {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #e7c082;
+}
+
+/* 2. ECRÃ DE VARIEDADES (#variedades) */
+.variety-screen-shell {
+  padding: 13px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #1b2f27 0%, #0b1410 100%);
+  border: 1px solid rgba(231, 192, 130, 0.28);
+  box-shadow: 0 28px 70px rgba(10, 20, 16, 0.24);
+}
+.variety-screen-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px 12px;
+}
+.variety-feature-screen {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #101d18;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f6f2ea;
+}
+.variety-feature-screen .variety-copy {
+  background: linear-gradient(155deg, #12221c, #0c1713);
+  color: #f6f2ea;
+}
+.variety-feature-screen .variety-copy .eyebrow { color: #e7c082; }
+.variety-feature-screen .variety-copy h3 { color: #fff; }
+.variety-feature-screen .variety-copy h3 em { color: #ecc98c; }
+.variety-feature-screen .variety-copy > p:not(.eyebrow) { color: rgba(246, 242, 234, 0.8); max-width: 360px; }
+.variety-feature-screen .round-stamp { border-color: rgba(231, 192, 130, 0.5); color: #e7c082; }
+.variety-gold-btn {
+  background: linear-gradient(135deg, #ecc98c, #d47a55);
+  color: #101b16;
+  border-radius: 999px;
+}
+.variety-gold-btn span { color: #101b16; }
+
+.variety-chips .variety-chip-btn {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  background: #14241e;
+  color: #f6f2ea;
+  padding: 17px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(231, 192, 130, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.variety-chips .variety-chip-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(231, 192, 130, 0.55);
+}
+.variety-chips .variety-chip-btn.is-active {
+  background: linear-gradient(135deg, #1d352c, #13241d);
+  border-color: #e7c082;
+  box-shadow: 0 12px 28px rgba(13, 25, 20, 0.22);
+}
+.variety-chips .variety-chip-btn b { display: block; font: 17px var(--serif); color: #fff; }
+.variety-chips .variety-chip-btn small { display: block; font-size: 9px; color: rgba(246, 242, 234, 0.72); margin-top: 3px; }
+.variety-chips .variety-chip-btn .chip-arrow { margin-left: auto; color: #e7c082; }
+
+/* 3. ECRÃ PREVENTIVO DE SAÚDE & COLUNA (#saude) */
+.health-telemetry-screen {
+  margin-bottom: 18px;
+  padding: 16px 20px 18px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #11211b, #0a1410);
+  border: 1px solid rgba(231, 192, 130, 0.28);
+  color: #f6f2ea;
+  box-shadow: 0 20px 50px rgba(10, 20, 16, 0.2);
+}
+.telemetry-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.telemetry-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.telemetry-metrics > div {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.telemetry-metrics small {
+  display: block;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  color: #e7c082;
+}
+.telemetry-metrics strong {
+  display: block;
+  margin: 6px 0 4px;
+  font: 400 clamp(22px, 2.3vw, 29px) / 1.1 var(--brand-serif);
+  color: #fff;
+}
+.telemetry-metrics span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(246, 242, 234, 0.76);
+}
+
+/* 4. ECRÃ VITRINE DAS 19 PELAGENS & 10 CORES RARAS (#galeria) */
+.rare-coat-screen {
+  margin-bottom: 22px;
+}
+.rare-screen-bezel {
+  padding: 14px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #1b2f27 0%, #0b1410 100%);
+  border: 1px solid rgba(231, 192, 130, 0.34);
+  box-shadow: 0 28px 66px rgba(10, 20, 16, 0.28);
+  color: #f6f2ea;
+}
+.rare-screen-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 12px;
+}
+.rare-screen-counter {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #e7c082;
+}
+.rare-screen-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.rare-screen-visual {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #060c09;
+}
+.rare-screen-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.rare-screen-visual:hover img { transform: scale(1.03); }
+.rare-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 16, 13, 0.68);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.rare-nav:hover { background: rgba(231, 192, 130, 0.3); border-color: #e7c082; }
+.rare-prev { left: 12px; }
+.rare-next { right: 12px; }
+.rare-screen-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.rare-screen-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.rare-badge-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e4ede8;
+}
+.rare-badge-pill.is-rare {
+  background: linear-gradient(135deg, rgba(236, 201, 140, 0.24), rgba(212, 122, 85, 0.28));
+  border: 1px solid rgba(231, 192, 130, 0.5);
+  color: #f3d296;
+}
+.rare-screen-info h4 {
+  margin: 0 0 10px;
+  font: 400 clamp(26px, 3vw, 36px) / 1.08 var(--brand-serif);
+  color: #fff;
+}
+.rare-screen-info p {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(246, 242, 234, 0.82);
+}
+.rare-screen-controls {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.rare-ctrl-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 192, 130, 0.4);
+  background: rgba(231, 192, 130, 0.12);
+  color: #f3d296;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.rare-ctrl-btn:hover { background: rgba(231, 192, 130, 0.25); }
+.rare-screen-hint {
+  font: italic 16px var(--brand-serif);
+  color: rgba(231, 192, 130, 0.85);
+}
+
+.gallery-card {
+  cursor: pointer;
+  background: #14241e;
+  border: 1px solid rgba(31, 41, 36, 0.16);
+  color: #f6f2ea;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.gallery-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(231, 192, 130, 0.55);
+  box-shadow: 0 14px 32px rgba(10, 20, 16, 0.2);
+}
+.gallery-card.is-projected {
+  border-color: #e7c082;
+  box-shadow: 0 0 0 2px rgba(231, 192, 130, 0.45), 0 14px 32px rgba(10, 20, 16, 0.26);
+}
+.gallery-card-media {
+  position: relative;
+  overflow: hidden;
+}
+.gallery-rare-pill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(11, 20, 16, 0.82);
+  border: 1px solid rgba(231, 192, 130, 0.55);
+  color: #f2cf91;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.gallery-card figcaption {
+  min-height: 54px;
+  padding: 10px 11px;
+  color: #f6f2ea;
+}
+.gallery-card figcaption strong {
+  display: block;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #fff;
+}
+.gallery-card figcaption small {
+  display: block;
+  margin-top: 2px;
+  font-size: 8px;
+  color: rgba(231, 192, 130, 0.84);
+}
+
+/* 5. ECRÃ BIOLÓGICO DE IDADE E MOMENTO (#idade) */
+.age-explorer.age-screen-section {
+  background:
+    radial-gradient(circle at 84% 18%, rgba(231, 192, 130, 0.14), transparent 44%),
+    linear-gradient(155deg, #0d1814 0%, #14261f 55%, #0c1713 100%);
+  border: 1px solid rgba(231, 192, 130, 0.26);
+  color: #f6f2ea;
+  box-shadow: 0 32px 84px rgba(8, 17, 13, 0.34);
+}
+.age-screen-section .age-heading .eyebrow { color: #e7c082; }
+.age-screen-section .age-heading h2 { color: #fff; }
+.age-screen-section .age-heading > p:last-child { color: rgba(246, 242, 234, 0.78); max-width: 700px; }
+
+.age-console-card {
+  background: linear-gradient(165deg, rgba(26, 46, 38, 0.92), rgba(14, 26, 21, 0.96)) !important;
+  border: 1px solid rgba(231, 192, 130, 0.22) !important;
+  color: #f6f2ea !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+}
+.age-console-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+.age-step-badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(231, 192, 130, 0.16);
+  border: 1px solid rgba(231, 192, 130, 0.45);
+  color: #e7c082;
+  font: 800 11px var(--sans);
+  flex: none;
+}
+.age-console-card h3 {
+  margin: 0 !important;
+  color: #fff;
+}
+.age-console-sub {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: rgba(246, 242, 234, 0.72);
+}
+.age-console-card > label:not(.age-remember) {
+  color: #e9d4b0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 9px !important;
+}
+.age-console-card > input,
+.age-console-card > .age-date-field > input {
+  background: rgba(7, 14, 11, 0.72) !important;
+  border: 1px solid rgba(231, 192, 130, 0.26) !important;
+  color: #fff !important;
+  color-scheme: dark;
+}
+.age-console-card > input::placeholder { color: rgba(246, 242, 234, 0.45); }
+.age-console-card > input:focus,
+.age-console-card > .age-date-field > input:focus {
+  border-color: #e7c082 !important;
+  box-shadow: 0 0 0 3px rgba(231, 192, 130, 0.18) !important;
+}
+.age-quick-presets {
+  margin: 0 0 18px;
+}
+.age-quick-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 234, 0.68);
+}
+.age-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.age-preset-chip {
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 192, 130, 0.34);
+  background: rgba(231, 192, 130, 0.1);
+  color: #f3d6a2;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.age-preset-chip:hover {
+  background: rgba(231, 192, 130, 0.24);
+  transform: translateY(-1px);
+}
+.age-console-card .age-remember { color: rgba(246, 242, 234, 0.9); }
+.age-console-card .age-remember-note { color: rgba(246, 242, 234, 0.62); }
+.age-console-submit {
+  background: linear-gradient(135deg, #ecc98c, #d47a55) !important;
+  color: #101b16 !important;
+  box-shadow: 0 14px 32px rgba(212, 122, 85, 0.3) !important;
+}
+.age-console-submit:hover {
+  background: linear-gradient(135deg, #f3d7a3, #de8763) !important;
+}
+.age-console-submit .age-submit-spark {
+  color: #101b16 !important;
+}
+
+.age-screen-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.age-result-card.age-screen-bezel {
+  width: 100%;
+  padding: 20px 24px 26px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #162922 0%, #09120e 100%);
+  border: 1px solid rgba(231, 192, 130, 0.38);
+  box-shadow: 0 30px 72px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.age-screen-stand {
+  width: 34%;
+  height: 14px;
+  margin-top: -1px;
+  display: flex;
+  justify-content: center;
+}
+.age-screen-stand span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(180deg, rgba(231, 192, 130, 0.3), rgba(231, 192, 130, 0.06));
+  border: 1px solid rgba(231, 192, 130, 0.25);
+  border-top: 0;
+}
+.age-screen-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+}
+.age-screen-state {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(246, 242, 234, 0.72);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.age-screen-state.is-live {
+  background: rgba(65, 226, 157, 0.16);
+  border: 1px solid rgba(65, 226, 157, 0.45);
+  color: #8bf5c5;
+}
+.age-output-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.age-moment-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(231, 192, 130, 0.16);
+  border: 1px solid rgba(231, 192, 130, 0.44);
+  color: #f3d296;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.age-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.age-metric-tile {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.age-metric-primary {
+  background: linear-gradient(145deg, rgba(231, 192, 130, 0.14), rgba(255, 255, 255, 0.04));
+  border-color: rgba(231, 192, 130, 0.34);
+}
+.age-metric-tile small {
+  display: block;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e7c082;
+  margin-bottom: 5px;
+}
+.age-metric-tile .age-result-age {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+.age-human-value {
+  display: block;
+  font: 400 20px / 1.2 var(--brand-serif);
+  color: #f6e0b5;
+}
+.age-metric-tile .age-month-reference {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 11px;
+  color: #fff;
+}
+.age-metric-tile .age-total-days {
+  margin: 5px 0 0;
+  font-size: 10px;
+  color: rgba(246, 242, 234, 0.72);
+}
+
+.age-care-telemetry {
+  margin-top: 18px;
+}
+.age-care-grid-title {
+  margin: 0 0 11px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e7c082;
+}
+.age-care-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.age-care-tile {
+  padding: 14px 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.care-tile-icon {
+  display: inline-block;
+  margin-right: 6px;
+  color: #e7c082;
+}
+.age-care-tile strong {
+  font-size: 12px;
+  color: #fff;
+}
+.age-care-tile p {
+  margin: 7px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(246, 242, 234, 0.8);
+}
+
+/* Edição Natalina nos novos Ecrãs */
+html.holiday-season .hero.hero-screen,
+html.holiday-season .variety-screen-shell,
+html.holiday-season .health-telemetry-screen,
+html.holiday-season .rare-screen-bezel,
+html.holiday-season .age-explorer.age-screen-section,
+html.holiday-season .age-result-card.age-screen-bezel {
+  border-color: rgba(243, 206, 134, 0.48);
+}
+html.holiday-season .age-console-submit,
+html.holiday-season .variety-gold-btn {
+  background: linear-gradient(135deg, #f3ce86, #c83e3b) !important;
+  color: #fff !important;
+}
+html.holiday-season .age-console-submit .age-submit-spark,
+html.holiday-season .variety-gold-btn span { color: #fff !important; }
+
+@media (max-width: 960px) {
+  .hero-specimen-card { display: none; }
+  .telemetry-metrics { grid-template-columns: 1fr; }
+  .rare-screen-body { grid-template-columns: 1fr; }
+  .age-telemetry-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .hero-screen-outer { padding: 8px 8px 0; }
+  .hero.hero-screen {
+    height: 750px;
+    min-height: 750px;
+    border-radius: 22px;
+  }
+  .hero-screen-hud {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .hud-live-chip, .hud-rare-spec { font-size: 7.5px; padding: 5px 10px; }
+  .hero-rare-emerge { object-position: 64% 35%; }
+  .hero-overlay-stack { left: 20px; right: 20px; bottom: 38px; }
+  .hero.hero-screen h1 { font-size: clamp(34px, 9.2vw, 42px); }
+  .variety-screen-shell { padding: 10px; border-radius: 22px; }
+  .variety-screen-topbar { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .health-telemetry-screen { padding: 14px; border-radius: 18px; }
+  .telemetry-bar-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .rare-screen-bezel { padding: 10px; border-radius: 20px; }
+  .rare-screen-info { padding: 16px; }
+  .age-care-cards { grid-template-columns: 1fr; }
+  .age-result-card.age-screen-bezel { padding: 18px 16px 22px; border-radius: 20px; }
+  .age-screen-topbar { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rare-emerge,
+  .hero-scan-sheen,
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4 {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

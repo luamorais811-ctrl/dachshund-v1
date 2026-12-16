@@ -6,8 +6,10 @@ Manter um site editorial premium e responsivo sobre dachshunds e acrescentar um 
 
 ## Página editorial
 
-- Apresentar informações de raça, variedades, cores, pelagens, saúde, ciclo estral, castração, coluna, nutrição, treinamento e filhotes.
-- Incluir um perfil interativo por nome e nascimento, com idade em anos, meses, dias, total de dias completos e próximo marco mensal.
+- Abrir a página inicial com um Ecrã Cinematográfico exibindo um dachshund raro (Isabella & Canela Dapple de pelo longo) emergindo progressivamente em foco enquanto as informações e CTAs se sobrepõem, respeitando `prefers-reduced-motion`.
+- Aplicar estética de Ecrã interativo ao longo de toda a página inicial: Hero Ecrã, Ecrã de Variedades (`#variedades`), Ecrã Preventivo de Saúde & Coluna (`#saude`), Ecrã Vitrine das 19 Pelagens (`#galeria`), Mini Ecrã Público do Ateliê IA (`#retratos`) e Ecrã Biológico de Idade & Momento (`#idade`).
+- Expandir a galeria de variedades/cores com 10 novas fotos de pelagens raras e lindas (`gallery/10.webp` a `gallery/19.webp`), totalizando 19 retratos navegáveis com filtros (`Raras (10)`, `Dapple`, `Diluídas`, `Creme`, `Pelo duro`, `Clássicas`), projeção no ecrã e reprodução automática com pausa.
+- Transformar “Descubra a idade do seu cão e o momento” em um Ecrã Biológico interativo atualizado com 6 janelas detalhadas de vida (Neonatal, Socialização, Crescimento, Adulto Jovem, Adulto Maduro e Cuidado Sênior), estimativa educativa em anos humanos, telemetria em 4 pilares (Coluna/IVDD, Nutrição/Peso ideal, Veterinário/Prevenção e Mente/Enriquecimento), presets rápidos, total de dias completos e próximo marco mensal.
 - Localizar texto, rótulos, mensagens, metadados e controles em PT-BR, EN e ES.
 - Manter a opção de lembrar o perfil somente mediante consentimento e gerar URL compartilhável somente após clique explícito. A URL inclui nome e data.
 - Manter o crédito centralizado “Desenvolvido por Luana Morais de Almeida” e o link do LinkedIn no rodapé.

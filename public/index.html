@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f7f5ef" />
-  <meta name="description" content="Um guia acolhedor e confiável sobre dachshunds: variedades, cuidados, saúde, comportamento e vida com seu teckel." />
+  <meta name="theme-color" content="#0e1915" />
+  <meta name="description" content="Um guia acolhedor e confiável sobre dachshunds: pelagens raras em ecrã, cuidados, saúde da coluna, perfil de idade e ateliê IA em tempo real." />
   <title>Dachshund — O guia completo da raça</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,7 +19,7 @@
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
     <a class="brand" href="#inicio" aria-label="Dachshund — início"><span class="brand-mark" aria-hidden="true">d</span><span>Dachshund<span class="brand-dot">.</span></span></a>
     <nav class="main-nav" aria-label="Navegação principal">
-      <a href="#variedades">A raça</a><a href="#cores">Cores</a><a href="#cuidados">Cuidados</a><a href="#saude">Saúde</a><a href="#idade">Idade e fases</a><a href="/caricatura.html">Ateliê de retratos</a><a href="#artigos">Artigos</a>
+      <a href="#variedades">A raça</a><a href="#galeria">Cores raras</a><a href="#cuidados">Cuidados</a><a href="#saude">Saúde</a><a href="#idade">Idade e fases</a><a href="/caricatura.html">Ateliê de retratos</a><a href="#artigos">Artigos</a>
     </nav>
     <a class="header-cta" href="#idade">Perfil do seu dachshund <span aria-hidden="true">↗</span></a>
     <button class="seasonal-toggle" type="button" aria-pressed="false" aria-label="Ativar edição de Natal" hidden><span class="seasonal-toggle-icon" aria-hidden="true">✦</span><span class="seasonal-toggle-label">Natal</span></button>
@@ -30,38 +30,93 @@
     </div>
     <select id="language-switch" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="pt">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select>
   </header>
+
   <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <img class="hero-image" src="/images/hero.jpg" alt="Dachshund vermelho em um terraço ensolarado" fetchpriority="high" />
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow light"><span class="eyebrow-line"></span> UM GUIA FEITO COM CARINHO</p>
-        <h1 id="hero-title">Pequeno no tamanho.<br /><em>Gigante em personalidade.</em></h1>
-        <p class="hero-intro">Tudo sobre o dachshund — suas variedades, seus cuidados e o jeito único de transformar qualquer casa em lar.</p>
-        <div class="hero-actions">
-          <a class="button button-light hero-age-cta" href="#idade"><span>Descubra a idade do seu dachshund</span><span class="hero-cta-arrow" aria-hidden="true">↗</span></a>
-          <a class="hero-studio-cta" href="/caricatura.html"><span class="live-pulse-dot" aria-hidden="true"></span><span>Ateliê IA + Ecrã ao vivo</span><span aria-hidden="true">↗</span></a>
-          <a class="hero-secondary-cta" href="#variedades">Conheça a raça <span aria-hidden="true">↓</span></a>
+    <!-- ECRÃ 1: ABERTURA CINEMATOGRÁFICA COM DACHSHUND RARO EMERGINDO EM FOCO -->
+    <section class="hero-screen-outer" id="inicio" aria-labelledby="hero-title">
+      <div class="hero hero-screen">
+        <div class="hero-screen-hud">
+          <span class="hud-live-chip"><span class="live-pulse-dot" aria-hidden="true"></span><span>ECRÃ EDITORIAL · PELAGEM RARA EM FOCO</span></span>
+          <span class="hud-rare-spec">ISABELLA &amp; CANELA DAPPLE · PELO LONGO</span>
         </div>
+
+        <img
+          class="hero-image hero-rare-emerge"
+          src="/images/hero-rare.webp"
+          alt="Dachshund raro Isabella e Canela Dapple de pelo longo sob iluminação cinematográfica dourada"
+          fetchpriority="high"
+          onerror="this.src='/images/hero.jpg'"
+        />
+        <div class="hero-shade hero-screen-veil"></div>
+        <div class="hero-scan-sheen" aria-hidden="true"></div>
+
+        <div class="hero-content hero-overlay-stack">
+          <p class="eyebrow light hero-stagger-1"><span class="eyebrow-line"></span> UM GUIA FEITO COM CARINHO</p>
+          <h1 id="hero-title" class="hero-stagger-2">Pequeno no tamanho.<br /><em>Gigante em personalidade.</em></h1>
+          <p class="hero-intro hero-stagger-3">Tudo sobre o dachshund — pelagens raras em ecrã ao vivo, saúde da coluna, perfil biológico da idade e ateliê de caricaturas com IA em tempo real.</p>
+          <div class="hero-actions hero-stagger-4">
+            <a class="button button-light hero-age-cta" href="#idade"><span>Descubra a idade e o momento</span><span class="hero-cta-arrow" aria-hidden="true">↗</span></a>
+            <a class="hero-studio-cta" href="/caricatura.html"><span class="live-pulse-dot" aria-hidden="true"></span><span>Ateliê IA + Ecrã ao vivo</span><span aria-hidden="true">↗</span></a>
+            <a class="hero-secondary-cta" href="#galeria">Explorar 19 pelagens <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <aside class="hero-specimen-card hero-stagger-4" aria-label="Ficha da pelagem rara em destaque">
+          <span class="specimen-tag">DESTAQUE RARO</span>
+          <strong>Isabella &amp; Canela Dapple</strong>
+          <p>Diluição genética do chocolate com padrão merle prateado e pelagem longa sedosa.</p>
+          <a href="#galeria">Ver 10 cores raras no ecrã <span aria-hidden="true">→</span></a>
+        </aside>
+
+        <div class="hero-note"><span>TECKEL · DACHSHUND · SALSICHA</span><span>DESDE 1888 · EDIÇÃO ECRÃ INTERATIVO</span></div>
+        <span class="hero-index">01 / 06</span>
       </div>
-      <div class="hero-note"><span>TECKEL · DACHSHUND · SALSICHA</span><span>DESDE 1888, MAIS OU MENOS</span></div>
-      <span class="hero-index">01 / 06</span>
     </section>
 
     <section class="intro section-wrap" id="sobre">
       <div class="intro-label"><span class="sun-symbol">✳</span><span>ANTES DE TUDO,<br />UM GRANDE COMPANHEIRO</span></div>
       <div class="intro-copy"><p class="eyebrow">UMA RAÇA, MUITAS HISTÓRIAS</p><h2>Corajoso por natureza.<br /><em>Companheiro por escolha.</em></h2><p>Com corpo comprido, patas curtinhas e curiosidade sem fim, o dachshund nasceu para explorar. Hoje, conquista corações com sua inteligência, lealdade e uma personalidade que nunca cabe no tamanho.</p><a class="text-link" href="#historia">Uma história que vem de longe <span>↗</span></a></div>
-      <div class="intro-stats"><div><strong>3</strong><span>tamanhos reconhecidos</span></div><div><strong>3</strong><span>tipos de pelagem</span></div><div><strong>∞</strong><span>jeitos de amar</span></div></div>
+      <div class="intro-stats"><div><strong>3</strong><span>tamanhos reconhecidos</span></div><div><strong>3</strong><span>tipos de pelagem</span></div><div><strong>19</strong><span>retratos e cores raras</span></div></div>
     </section>
 
+    <!-- ECRÃ 2: VARIEDADES E PELAGENS EM ECRÃ INTERATIVO -->
     <section class="varieties section-wrap" id="variedades">
-      <div class="section-heading"><div><p class="eyebrow">UM MUNDO DE VARIEDADES</p><h2>Qual é o seu <em>teckel?</em></h2></div><a class="text-link desktop-link" href="#artigos">Explore os guias <span>↗</span></a></div>
-      <div class="variety-feature">
-        <div class="variety-photo"><img src="/images/varieties.jpg" alt="Dachshunds de pelo curto, longo e duro lado a lado" loading="lazy"/><span class="photo-caption">TÃO DIFERENTES. TÃO DACHSHUND.</span></div>
-        <div class="variety-copy"><span class="round-stamp">O GUIA<br />DA RAÇA</span><p class="eyebrow">3 PELAGENS · 3 TAMANHOS</p><h3>Uma família<br />de grandes<br /><em>personalidades.</em></h3><p>Do pelo sedoso ao ar desalinhado do wirehair, cada variedade tem seu charme — e seus próprios cuidados.</p><a class="button button-dark" href="#artigos">Descobrir as variedades <span>→</span></a></div>
+      <div class="section-heading"><div><p class="eyebrow">UM MUNDO DE VARIEDADES</p><h2>Qual é o seu <em>teckel?</em></h2></div><a class="text-link desktop-link" href="#galeria">Ver 19 pelagens no ecrã <span>↗</span></a></div>
+
+      <div class="variety-screen-shell">
+        <div class="variety-screen-topbar">
+          <span class="screen-top-label"><span class="live-pulse-dot" aria-hidden="true"></span><span>ECRÃ DE VARIEDADES · PELAGENS &amp; PORTES</span></span>
+          <span class="screen-top-meta" id="variety-screen-tag">3 PELAGENS · 3 TAMANHOS</span>
+        </div>
+        <div class="variety-feature variety-feature-screen">
+          <div class="variety-photo">
+            <img id="variety-screen-img" src="/images/varieties.jpg" alt="Dachshunds de pelo curto, longo e duro lado a lado" loading="lazy" />
+            <span class="photo-caption" id="variety-screen-caption">TÃO DIFERENTES. TÃO DACHSHUND.</span>
+          </div>
+          <div class="variety-copy">
+            <span class="round-stamp">O GUIA<br />DA RAÇA</span>
+            <p class="eyebrow" id="variety-screen-eyebrow">3 PELAGENS · 3 TAMANHOS</p>
+            <h3 id="variety-screen-title">Uma família<br />de grandes<br /><em>personalidades.</em></h3>
+            <p id="variety-screen-desc">Do pelo sedoso ao ar desalinhado do wirehair, cada variedade tem seu charme — e seus próprios cuidados. Toque em uma pelagem abaixo para projetar no ecrã.</p>
+            <a class="button variety-gold-btn" href="#galeria">Explorar cores raras no ecrã <span>→</span></a>
+          </div>
+        </div>
       </div>
-      <div class="variety-chips" aria-label="Tipos de pelagem"><a href="#artigos"><span class="coat-dot smooth"></span><span><b>Pelo curto</b><small>Clássico e brilhante</small></span><span class="chip-arrow">↗</span></a><a href="#artigos"><span class="coat-dot long"></span><span><b>Pelo longo</b><small>Elegante e sedoso</small></span><span class="chip-arrow">↗</span></a><a href="#artigos"><span class="coat-dot wire"></span><span><b>Pelo duro</b><small>Espirituoso e rústico</small></span><span class="chip-arrow">↗</span></a></div>
+
+      <div class="variety-chips" id="variety-selector" aria-label="Tipos de pelagem">
+        <button type="button" class="variety-chip-btn is-active" data-coat="smooth">
+          <span class="coat-dot smooth"></span><span><b>Pelo curto</b><small>Clássico e brilhante</small></span><span class="chip-arrow">↗</span>
+        </button>
+        <button type="button" class="variety-chip-btn" data-coat="long">
+          <span class="coat-dot long"></span><span><b>Pelo longo</b><small>Elegante e sedoso</small></span><span class="chip-arrow">↗</span>
+        </button>
+        <button type="button" class="variety-chip-btn" data-coat="wire">
+          <span class="coat-dot wire"></span><span><b>Pelo duro</b><small>Espirituoso e rústico</small></span><span class="chip-arrow">↗</span>
+        </button>
+      </div>
+
       <div class="size-guide"><span class="eyebrow">TAMBÉM EM TRÊS PORTES</span><p><b>Standard</b> · <b>Miniatura</b> · <b>Kaninchen</b></p><small>A classificação de porte segue padrões cinológicos próprios; critérios podem variar entre entidades.</small></div>
+
       <figure class="editorial-cinema-band">
         <img src="/images/studio/home-lifestyle-luxury.webp" alt="Três dachshunds em um sofá verde-floresta sob luz dourada" loading="lazy" onerror="this.src='/images/varieties.jpg'" />
         <figcaption>
@@ -76,10 +131,36 @@
 
     <section class="care section-wrap" id="cuidados"><div class="care-image"><img src="/images/care.jpg" alt="Dachshund sendo escovado com cuidado em casa" loading="lazy"/><span class="image-vertical-label">CARINHO TAMBÉM É CUIDADO</span></div><div class="care-copy"><p class="eyebrow">ROTINA DE BEM-ESTAR</p><h2>Cuidar bem começa<br />por <em>conhecer.</em></h2><p>Uma vida feliz para o dachshund passa por pequenos hábitos: movimento na medida, atenção ao peso, escovação adequada e um lar preparado para seu corpinho tão especial.</p><div class="care-list"><a href="#artigos"><span>01</span><b>Higiene e pelagem</b><span>↗</span></a><a href="#artigos"><span>02</span><b>Alimentação equilibrada</b><span>↗</span></a><a href="#saude"><span>03</span><b>Movimento com segurança</b><span>↗</span></a></div><a class="text-link" href="#artigos">Ver todos os cuidados <span>↗</span></a></div></section>
 
-    <section class="health section-wrap" id="saude"><div class="health-top"><div><p class="eyebrow">INFORMAÇÃO QUE FAZ BEM</p><h2>Saúde em primeiro <em>lugar.</em></h2></div><p>Conhecer as particularidades da raça ajuda a conversar melhor com seu veterinário e a cuidar com mais tranquilidade.</p></div><div class="health-cards"><article class="health-card"><span class="health-num">01</span><h3>Coluna protegida</h3><p>O corpo alongado pede atenção especial a saltos e escadas. Mantenha o peso saudável e converse com o veterinário sobre prevenção de problemas nos discos intervertebrais.</p><a href="#artigos" aria-label="Leia sobre coluna protegida">Saiba mais <span>↗</span></a></article><article class="health-card featured-health"><span class="health-num">02</span><h3>Check-ups em dia</h3><p>Consultas preventivas, vacinação e cuidados dentários ajudam a acompanhar cada fase da vida do seu companheiro.</p><a href="#artigos" aria-label="Leia sobre check-ups">Saiba mais <span>↗</span></a></article><article class="health-card"><span class="health-num">03</span><h3>Olhar atento</h3><p>Mudanças no apetite, energia ou comportamento merecem atenção. Na dúvida, o profissional certo é sempre o médico-veterinário.</p><a href="#artigos" aria-label="Leia sobre sinais de saúde">Saiba mais <span>↗</span></a></article></div><p class="health-disclaimer">Conteúdo educativo. Não substitui avaliação, diagnóstico ou orientação de um médico-veterinário.</p></section>
+    <!-- ECRÃ 3: SAÚDE & TELEMETRIA PREVENTIVA DA COLUNA -->
+    <section class="health section-wrap" id="saude">
+      <div class="health-top">
+        <div><p class="eyebrow">INFORMAÇÃO QUE FAZ BEM</p><h2>Saúde em primeiro <em>lugar.</em></h2></div>
+        <p>Conhecer as particularidades da raça ajuda a conversar melhor com seu veterinário e a cuidar com mais tranquilidade.</p>
+      </div>
+
+      <div class="health-telemetry-screen" aria-label="Ecrã de prevenção da coluna e longevidade">
+        <div class="telemetry-bar-head">
+          <span class="screen-top-label"><span class="live-pulse-dot" aria-hidden="true"></span><span>ECRÃ PREVENTIVO · MONITOR DA RAÇA</span></span>
+          <span class="screen-top-meta">AAHA · CORNELL IVDD · WSAVA</span>
+        </div>
+        <div class="telemetry-metrics">
+          <div><small>ESCORE CORPORAL IDEAL</small><strong>4–5 / 9</strong><span>Costelas palpáveis sem sobrecarga dorsal</span></div>
+          <div><small>JANELA DE MAIOR ATENÇÃO IVDD</small><strong>3–6 anos</strong><span>Rampas, piso aderente e zero saltos repetidos</span></div>
+          <div><small>LONGEVIDADE MÉDIA</small><strong>12–16+ anos</strong><span>Check-ups semestrais após os 7 anos</span></div>
+        </div>
+      </div>
+
+      <div class="health-cards">
+        <article class="health-card"><span class="health-num">01</span><h3>Coluna protegida</h3><p>O corpo alongado pede atenção especial a saltos e escadas. Mantenha o peso saudável e converse com o veterinário sobre prevenção de problemas nos discos intervertebrais.</p><a href="#coluna" aria-label="Leia sobre coluna protegida">Saiba mais <span>↗</span></a></article>
+        <article class="health-card featured-health"><span class="health-num">02</span><h3>Check-ups em dia</h3><p>Consultas preventivas, vacinação e cuidados dentários ajudam a acompanhar cada fase da vida do seu companheiro.</p><a href="#idade" aria-label="Leia sobre check-ups">Abrir ecrã de idade <span>↗</span></a></article>
+        <article class="health-card"><span class="health-num">03</span><h3>Olhar atento</h3><p>Mudanças no apetite, energia ou comportamento merecem atenção. Na dúvida, o profissional certo é sempre o médico-veterinário.</p><a href="#cio-castracao" aria-label="Leia sobre sinais de saúde">Saiba mais <span>↗</span></a></article>
+      </div>
+      <p class="health-disclaimer">Conteúdo educativo. Não substitui avaliação, diagnóstico ou orientação de um médico-veterinário.</p>
+    </section>
 
     <section class="puppy section-wrap" id="filhotes"><div class="puppy-copy"><p class="eyebrow">A FAMÍLIA VAI CRESCER?</p><h2>As primeiras patinhas<br />de uma <em>grande aventura.</em></h2><p>Receber um filhote é preparar a casa, a rotina e o coração. Um começo gentil ajuda o pequeno explorador a se sentir seguro desde o primeiro dia.</p><a class="button button-dark" href="#artigos">Guia do filhote <span>→</span></a><span class="puppy-scribble" aria-hidden="true">♡</span></div><div class="puppy-photo"><img src="/images/puppy.jpg" alt="Filhote de dachshund vermelho descansando em uma manta macia" loading="lazy"/><span class="puppy-photo-note">PEQUENINHO, JÁ CHEIO DE IDEIAS.</span></div></section>
 
+    <!-- ECRÃ 5: MINI ECRÃ PÚBLICO DO ATELIÊ IA -->
     <section class="portrait-promo section-wrap" id="retratos" aria-labelledby="portrait-promo-title">
       <img class="portrait-promo-bg" src="/images/studio/home-studio-banner.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.src='/images/gallery/04.webp'" />
       <div class="portrait-promo-copy">
@@ -100,7 +181,7 @@
           <a class="mini-screen-stage" href="/caricatura.html#mural-publico">
             <img id="home-screen-img" src="/images/studio/style-urban.webp" alt="Caricatura em destaque no ecrã público" loading="lazy" onerror="this.src='/images/hero.jpg'" />
             <div class="mini-screen-overlay">
-              <strong id="home-screen-title">Amora & Luana</strong>
+              <strong id="home-screen-title">Amora &amp; Luana</strong>
               <span id="home-screen-caption">Capa Urbana · Criada no Ateliê IA</span>
             </div>
           </a>
@@ -113,44 +194,134 @@
       </div>
     </section>
 
-    <section class="age-explorer" id="idade" aria-labelledby="age-title">
-      <div class="age-heading"><p class="eyebrow" id="age-eyebrow">PERFIL DO SEU DACHSHUND</p><h2 id="age-title">Cada fase tem seu próprio jeito de cuidar.</h2><p id="age-intro">Informe o nome e a data de nascimento para ver a idade cronológica e um foco educativo da fase atual.</p></div>
-      <div class="age-layout">
-        <form class="age-form-card" id="age-form" novalidate>
-          <h3 id="age-form-title">Quem é seu companheiro?</h3>
+    <!-- ECRÃ 6: DESCUBRA A IDADE DO SEU CÃO E MOMENTO (CONSOLE + ECRÃ BIOLÓGICO) -->
+    <section class="age-explorer age-screen-section" id="idade" aria-labelledby="age-title">
+      <div class="age-heading">
+        <p class="eyebrow" id="age-eyebrow">ECRÃ BIOLÓGICO · IDADE &amp; MOMENTO</p>
+        <h2 id="age-title">Descubra a idade e o momento do seu dachshund.</h2>
+        <p id="age-intro">Informe o nome e a data de nascimento — ou teste um perfil rápido — para abrir no ecrã a idade exata, o equivalente educativo em anos humanos e o painel completo de cuidados do momento atual.</p>
+      </div>
+
+      <div class="age-layout age-screen-layout">
+        <!-- CONSOLE ESQUERDO -->
+        <form class="age-form-card age-console-card" id="age-form" novalidate>
+          <div class="age-console-head">
+            <span class="age-step-badge">01</span>
+            <div>
+              <h3 id="age-form-title">Console do companheiro</h3>
+              <p class="age-console-sub" id="age-form-subtitle">Preencha os dados para ativar o ecrã ao lado</p>
+            </div>
+          </div>
+
           <label for="dog-name" id="age-name-label">Nome do dachshund</label>
           <input id="dog-name" name="dogName" type="text" maxlength="40" autocomplete="off" required placeholder="Ex.: Amora" />
+
           <label for="dog-birth" id="age-birth-label">Data de nascimento</label>
           <div class="age-date-field"><input id="dog-birth" name="dogDob" type="date" required /></div>
+
+          <div class="age-quick-presets">
+            <span class="age-quick-label" id="age-quick-label">Testar um momento no ecrã:</span>
+            <div class="age-quick-row">
+              <button type="button" class="age-preset-chip" data-age-preset="puppy">Filhote · 4m</button>
+              <button type="button" class="age-preset-chip" data-age-preset="adult">Adulto · 3a</button>
+              <button type="button" class="age-preset-chip" data-age-preset="senior">Sênior · 9a</button>
+            </div>
+          </div>
+
           <label class="age-remember"><input type="checkbox" id="age-remember" /><span id="age-remember-label">Lembrar neste dispositivo</span></label>
           <p class="age-remember-note" id="age-remember-note">Opcional. O nome e a data ficam apenas neste navegador; desmarque para não salvar.</p>
-          <button class="age-submit" type="submit" id="age-submit">Ver idade e fase <span aria-hidden="true">→</span></button>
+
+          <button class="age-submit age-console-submit" type="submit" id="age-submit">
+            <span id="age-submit-label">Analisar no ecrã</span>
+            <span class="age-submit-spark" aria-hidden="true">✦</span>
+          </button>
         </form>
-        <div class="age-result-card">
-          <div class="age-empty" id="age-empty"><span class="age-empty-mark" aria-hidden="true">d.</span><h3 id="age-empty-title">O perfil aparece aqui</h3><p id="age-empty-copy">Preencha os dois campos para calcular a idade em anos, meses e dias completos.</p></div>
-          <div class="age-output" id="age-output" aria-live="polite" hidden>
-            <p class="age-result-eyebrow" id="age-result-eyebrow">FASE DE VIDA</p>
-            <h3 class="age-result-name" id="age-result-name"></h3>
-            <p class="age-result-age" id="age-result-age"></p>
-            <p class="age-month-reference" id="age-month-reference"></p>
-            <p class="age-total-days" id="age-total-days"></p>
-            <div class="age-milestone" role="group" aria-labelledby="age-milestone-title">
-              <div><p class="age-milestone-label" id="age-milestone-title">Próximo marco mensal</p><p class="age-milestone-copy" id="age-milestone-copy"></p></div>
-              <div class="age-milestone-meter"><label for="age-milestone-progress" id="age-milestone-progress-label">Progresso até o próximo mês completo</label><div class="age-milestone-meter-row"><progress id="age-milestone-progress" max="100" value="0" aria-describedby="age-milestone-copy"></progress><span id="age-milestone-percent" aria-hidden="true">0%</span></div></div>
+
+        <!-- ECRÃ BIOLÓGICO DIREITO -->
+        <div class="age-screen-shell">
+          <div class="age-result-card age-screen-bezel">
+            <div class="age-screen-topbar">
+              <span class="screen-top-label"><span class="live-pulse-dot" aria-hidden="true"></span><span id="age-screen-brand">ECRÃ BIOLÓGICO · MONITOR DE FASE</span></span>
+              <span class="age-screen-state" id="age-screen-state">EM ESPERA</span>
             </div>
-            <div class="age-stage-block"><div class="age-stage-name" id="age-stage"></div><p id="age-stage-description"></p></div>
-            <ol class="age-stage-track" id="age-stage-track" aria-label="Etapas amplas da vida">
-              <li data-age-stage="puppy"><span>01</span><b class="age-stage-name">Filhote</b></li>
-              <li data-age-stage="youngAdult"><span>02</span><b class="age-stage-name">Jovem adulto</b></li>
-              <li data-age-stage="matureAdult"><span>03</span><b class="age-stage-name">Adulto maduro</b></li>
-            </ol>
-            <div class="age-focus"><p class="age-focus-label" id="age-focus-title">Foco educativo desta fase</p><h4 id="age-focus-heading"></h4><p id="age-focus-copy"></p></div>
-            <section class="age-stage-tips" aria-labelledby="age-stage-tips-title"><h4 id="age-stage-tips-title">Sugestões práticas para esta fase</h4><ul id="age-stage-tips"></ul></section>
-            <p class="age-variation" id="age-variation"></p><p class="age-senior-note" id="age-senior-note"></p>
-            <div class="age-share-block"><button class="age-share" type="button" id="age-share">Criar link para compartilhar</button><p id="age-share-privacy">O link inclui o nome e a data de nascimento no endereço. Compartilhe apenas com pessoas de confiança.</p><a class="age-share-open" id="age-share-open" href="#" target="_blank" rel="noopener noreferrer" aria-describedby="age-share-privacy" hidden></a><label for="age-share-url" id="age-share-link-label" hidden>Endereço do perfil</label><input id="age-share-url" type="url" aria-describedby="age-share-privacy" readonly hidden /></div>
-            <p class="age-status" id="age-status" role="status" aria-live="polite"></p>
-            <div class="age-sources"><h4 id="age-sources-title">Referências educativas</h4><ul><li><a data-age-source="aaha" href="https://www.aaha.org/resources/life-stage-canine-2019/canine-life-stage-definitions/" target="_blank" rel="noopener noreferrer">AAHA — fases da vida canina</a></li><li><a data-age-source="avma" href="https://www.avma.org/resources-tools/animal-health-and-welfare/socialization-dogs-and-cats" target="_blank" rel="noopener noreferrer">AVMA — socialização de cães e gatos</a></li><li><a data-age-source="ucDavis" href="https://healthtopics.vetmed.ucdavis.edu/health-topics/canine/puppy-socialization" target="_blank" rel="noopener noreferrer">UC Davis — socialização de filhotes</a></li></ul></div>
+
+            <div class="age-empty" id="age-empty">
+              <span class="age-empty-mark" aria-hidden="true">d.</span>
+              <h3 id="age-empty-title">Ecrã pronto para leitura</h3>
+              <p id="age-empty-copy">Digite o nome e a data de nascimento no console ao lado (ou clique em um exemplo rápido) para exibir o diagnóstico educativo completo do momento do seu dachshund.</p>
+            </div>
+
+            <div class="age-output" id="age-output" aria-live="polite" hidden>
+              <div class="age-output-header">
+                <div>
+                  <p class="age-result-eyebrow" id="age-result-eyebrow">MOMENTO ATUAL DO COMPANHEIRO</p>
+                  <h3 class="age-result-name" id="age-result-name"></h3>
+                </div>
+                <span class="age-moment-badge" id="age-moment-badge"></span>
+              </div>
+
+              <div class="age-telemetry-grid">
+                <div class="age-metric-tile age-metric-primary">
+                  <small>IDADE CRONOLÓGICA</small>
+                  <p class="age-result-age" id="age-result-age"></p>
+                </div>
+                <div class="age-metric-tile">
+                  <small id="age-human-label">Equivalente educativo</small>
+                  <strong class="age-human-value" id="age-human-value"></strong>
+                </div>
+                <div class="age-metric-tile">
+                  <p class="age-month-reference" id="age-month-reference"></p>
+                  <p class="age-total-days" id="age-total-days"></p>
+                </div>
+              </div>
+
+              <div class="age-milestone" role="group" aria-labelledby="age-milestone-title">
+                <div><p class="age-milestone-label" id="age-milestone-title">Próximo marco mensal</p><p class="age-milestone-copy" id="age-milestone-copy"></p></div>
+                <div class="age-milestone-meter"><label for="age-milestone-progress" id="age-milestone-progress-label">Progresso até o próximo mês completo</label><div class="age-milestone-meter-row"><progress id="age-milestone-progress" max="100" value="0" aria-describedby="age-milestone-copy"></progress><span id="age-milestone-percent" aria-hidden="true">0%</span></div></div>
+              </div>
+
+              <div class="age-care-telemetry">
+                <h4 class="age-care-grid-title" id="age-care-grid-title">Telemetria de cuidados para este momento</h4>
+                <div class="age-care-cards">
+                  <article class="age-care-tile">
+                    <span class="care-tile-icon" aria-hidden="true">◈</span>
+                    <strong id="age-care-spine-label">Coluna &amp; Movimento (IVDD)</strong>
+                    <p id="age-care-spine-copy"></p>
+                  </article>
+                  <article class="age-care-tile">
+                    <span class="care-tile-icon" aria-hidden="true">◉</span>
+                    <strong id="age-care-nutrition-label">Nutrição &amp; Peso ideal</strong>
+                    <p id="age-care-nutrition-copy"></p>
+                  </article>
+                  <article class="age-care-tile">
+                    <span class="care-tile-icon" aria-hidden="true">✚</span>
+                    <strong id="age-care-vet-label">Veterinário &amp; Prevenção</strong>
+                    <p id="age-care-vet-copy"></p>
+                  </article>
+                  <article class="age-care-tile">
+                    <span class="care-tile-icon" aria-hidden="true">✦</span>
+                    <strong id="age-care-mind-label">Mente &amp; Enriquecimento</strong>
+                    <p id="age-care-mind-copy"></p>
+                  </article>
+                </div>
+              </div>
+
+              <div class="age-stage-block"><div class="age-stage-name" id="age-stage"></div><p id="age-stage-description"></p></div>
+              <ol class="age-stage-track" id="age-stage-track" aria-label="Etapas amplas da vida">
+                <li data-age-stage="puppy"><span>01</span><b class="age-stage-name">Filhote</b></li>
+                <li data-age-stage="youngAdult"><span>02</span><b class="age-stage-name">Jovem adulto</b></li>
+                <li data-age-stage="matureAdult"><span>03</span><b class="age-stage-name">Adulto maduro / Sênior</b></li>
+              </ol>
+
+              <div class="age-focus"><p class="age-focus-label" id="age-focus-title">Foco educativo do momento</p><h4 id="age-focus-heading"></h4><p id="age-focus-copy"></p></div>
+              <section class="age-stage-tips" aria-labelledby="age-stage-tips-title"><h4 id="age-stage-tips-title">Checklist prático da fase</h4><ul id="age-stage-tips"></ul></section>
+              <p class="age-variation" id="age-variation"></p><p class="age-senior-note" id="age-senior-note"></p>
+              <div class="age-share-block"><button class="age-share" type="button" id="age-share">Criar link para compartilhar</button><p id="age-share-privacy">O link inclui o nome e a data de nascimento no endereço. Compartilhe apenas com pessoas de confiança.</p><a class="age-share-open" id="age-share-open" href="#" target="_blank" rel="noopener noreferrer" aria-describedby="age-share-privacy" hidden></a><label for="age-share-url" id="age-share-link-label" hidden>Endereço do perfil</label><input id="age-share-url" type="url" aria-describedby="age-share-privacy" readonly hidden /></div>
+              <p class="age-status" id="age-status" role="status" aria-live="polite"></p>
+              <div class="age-sources"><h4 id="age-sources-title">Referências veterinárias</h4><ul><li><a data-age-source="aaha" href="https://www.aaha.org/resources/life-stage-canine-2019/canine-life-stage-definitions/" target="_blank" rel="noopener noreferrer">AAHA — fases da vida canina</a></li><li><a data-age-source="avma" href="https://www.avma.org/resources-tools/animal-health-and-welfare/socialization-dogs-and-cats" target="_blank" rel="noopener noreferrer">AVMA — socialização de cães e gatos</a></li><li><a data-age-source="ucDavis" href="https://healthtopics.vetmed.ucdavis.edu/health-topics/canine/puppy-socialization" target="_blank" rel="noopener noreferrer">UC Davis — socialização de filhotes</a></li></ul></div>
+            </div>
           </div>
+          <div class="age-screen-stand" aria-hidden="true"><span></span></div>
         </div>
       </div>
     </section>

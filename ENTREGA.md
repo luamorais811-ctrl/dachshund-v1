@@ -27,6 +27,7 @@ Os arquivos abaixo são independentes e mantêm a estrutura necessária para abr
 
 Imagens editoriais:
 
+- [Hero Cinematográfico — Dachshund Raro Isabella & Canela Dapple `hero-rare.webp`](/home/ubuntu/dachshund/public/images/hero-rare.webp)
 - [Hero `hero.jpg`](/home/ubuntu/dachshund/public/images/hero.jpg)
 - [Variedades `varieties.jpg`](/home/ubuntu/dachshund/public/images/varieties.jpg)
 - [Aventura `adventure.jpg`](/home/ubuntu/dachshund/public/images/adventure.jpg)
@@ -44,7 +45,20 @@ Novas imagens de estúdio e vitrine de estilos (`public/images/studio/`):
 - [Editorial 3 pelagens no sofá `home-lifestyle-luxury.webp`](/home/ubuntu/dachshund/public/images/studio/home-lifestyle-luxury.webp)
 - [Palco escuro do Ateliê `studio-dark-stage.webp`](/home/ubuntu/dachshund/public/images/studio/studio-dark-stage.webp)
 
-Galeria de nove retratos — as legendas equivalentes em inglês e espanhol estão em [IMAGE_ASSETS.md](IMAGE_ASSETS.md):
+10 Novas fotos de pelagens raras e lindas (`public/images/gallery/10.webp` a `19.webp`):
+
+- [10.webp — Isabella e Canela (pelo curto)](/home/ubuntu/dachshund/public/images/gallery/10.webp)
+- [11.webp — Azul e Canela (pelo curto)](/home/ubuntu/dachshund/public/images/gallery/11.webp)
+- [12.webp — Dapple Prateado (pelo longo)](/home/ubuntu/dachshund/public/images/gallery/12.webp)
+- [13.webp — Dapple Chocolate (pelo longo)](/home/ubuntu/dachshund/public/images/gallery/13.webp)
+- [14.webp — Piebald Branco e Vermelho (pelo curto)](/home/ubuntu/dachshund/public/images/gallery/14.webp)
+- [15.webp — Creme Inglês Sombreado (pelo longo)](/home/ubuntu/dachshund/public/images/gallery/15.webp)
+- [16.webp — Zibelina / Sable (pelo longo)](/home/ubuntu/dachshund/public/images/gallery/16.webp)
+- [17.webp — Dapple Azul e Canela (pelo curto)](/home/ubuntu/dachshund/public/images/gallery/17.webp)
+- [18.webp — Tigrado Chocolate (pelo duro)](/home/ubuntu/dachshund/public/images/gallery/18.webp)
+- [19.webp — Creme Platina Miniatura (pelo longo)](/home/ubuntu/dachshund/public/images/gallery/19.webp)
+
+9 Retratos clássicos da galeria — legendas em PT-BR, EN e ES em [IMAGE_ASSETS.md](IMAGE_ASSETS.md):
 
 - [01.webp — vermelho sólido](/home/ubuntu/dachshund/public/images/gallery/01.webp)
 - [02.webp — preto e canela, pelo curto](/home/ubuntu/dachshund/public/images/gallery/02.webp)

@@ -120,5 +120,31 @@
     return 'matureAdultCare';
   }
 
-  return { calculateAge, getNextMonthMilestone, getLifeStage, getFocusKey };
+  function getDetailedMomentKey(completedMonths) {
+    if (!Number.isInteger(completedMonths) || completedMonths < 0) return null;
+    if (completedMonths <= 1) return 'neonatal';
+    if (completedMonths <= 3) return 'socialization';
+    if (completedMonths <= 8) return 'puppyGrowth';
+    if (completedMonths <= 35) return 'youngAdult';
+    if (completedMonths <= 83) return 'primeAdult';
+    return 'seniorCare';
+  }
+
+  function estimateHumanYears(completedMonths) {
+    if (!Number.isInteger(completedMonths) || completedMonths < 0) return null;
+    if (completedMonths === 0) return 1;
+    if (completedMonths <= 12) return Math.max(1, Math.round((completedMonths / 12) * 15));
+    if (completedMonths <= 24) return Math.round(15 + ((completedMonths - 12) / 12) * 9);
+    const yearsAfterTwo = (completedMonths - 24) / 12;
+    return Math.round(24 + yearsAfterTwo * 4);
+  }
+
+  return {
+    calculateAge,
+    getNextMonthMilestone,
+    getLifeStage,
+    getFocusKey,
+    getDetailedMomentKey,
+    estimateHumanYears,
+  };
 });
