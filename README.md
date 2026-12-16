@@ -1,113 +1,80 @@
-# Dachshund — guia para VS Code e Python
+# Dachshund — V1
 
-Site editorial responsivo sobre dachshunds, em português brasileiro, inglês e espanhol. Inclui perfil de idade, tema natalino opcional, Ateliê IA de caricaturas em tempo real (com foto da pessoa com o pet ou somente do pet), comparador Antes & Depois, Ecrã Público ao vivo com legendas opcionais e mural privado no navegador. O frontend usa HTML, CSS e JavaScript nativos; o servidor Python (`server.py`) serve as páginas, mantém a chave Gemini fora do navegador e persiste a galeria pública em SQLite (`data/public_gallery.db`).
+**Um projeto independente feito para celebrar a raça Dachshund e transformar curiosidade em experiências digitais.**
 
-## Estrutura do projeto
+Dachshund — V1 reúne conteúdo sobre a raça, ferramentas úteis para tutores e uma experiência visual pensada para funcionar em português brasileiro, inglês e espanhol. A ideia é que a pessoa não apenas leia sobre seu cão: ela possa acompanhar etapas da vida, explorar cuidados e criar uma lembrança ilustrada com seu pet.
 
-```text
-dachshund/
-├── .env.example
-├── .gitignore
-├── .vscode/extensions.json
-├── server.py
-├── requirements.txt
-├── tests/
-│   ├── test_studio_server.py
-│   ├── age-calculator.test.cjs
-│   └── seasonal-theme.test.cjs
-└── public/
-    ├── index.html
-    ├── styles.css
-    ├── site.js
-    ├── age-calculator.js
-    ├── age-profile.js
-    ├── seasonal-theme.js
-    ├── caricatura.html
-    ├── portrait-studio.css
-    ├── portrait-studio.js
-    ├── manus-routes.json
-    └── images/
-        ├── hero.jpg, varieties.jpg, adventure.jpg, care.jpg, puppy.jpg
-        ├── dogmark.svg, icon.png
-        ├── gallery/01.webp … 09.webp
-        └── studio/
-            ├── style-urban.webp, style-comic.webp, style-storybook.webp
-            └── home-studio-banner.webp, home-lifestyle-luxury.webp, studio-dark-stage.webp
-```
+Este projeto nasceu do desejo de aprender construindo. Cada tela, recurso e interação foi reunido para dar forma a uma experiência própria — acolhedora para quem ama Dachshunds e prática para quem quer conhecer melhor a raça.
 
-Mantenha os caminhos e nomes. Abra a pasta `dachshund` inteira no VS Code, não apenas `public`. Assim o Python encontra `server.py`, `requirements.txt` e o `.env` na raiz.
+> **Criadora:** Luana Morais de Almeida
 
-## Extensões recomendadas do VS Code
+> **Projeto:** Dachshund — V1
 
-- **Python** (`ms-python.python`) e **Pylance** (`ms-python.vscode-pylance`) para Python, ambientes virtuais e diagnósticos.
-- **Prettier** (`esbenp.prettier-vscode`) para HTML, CSS e JavaScript.
-- **HTMLHint** (`HTMLHint.vscode-htmlhint`) e **Stylelint** (`stylelint.vscode-stylelint`) como verificações opcionais.
+> **Canil demonstrativo:** Canil Filhotes do Vale (conteúdo fictício e personalizável)
 
-As recomendações também estão em `.vscode/extensions.json`. Live Server não é necessário: ele entrega arquivos estáticos e não atende `/api/generate`. Para testar o ateliê, rode o servidor Python descrito abaixo.
+## O que você encontra
 
-## Preparar Python e a chave Gemini
+- **Conteúdo trilíngue:** navegação em português brasileiro, inglês e espanhol.
+- **Perfil de idade:** informa idade em dias, meses e anos e apresenta uma leitura educativa da fase do cão. A ferramenta não substitui avaliação veterinária.
+- **Conteúdo editorial:** páginas sobre características, variedade de pelagens, cuidados, coluna, alimentação e bem-estar.
+- **Tema sazonal opcional:** visual clássico como padrão; opção natalina disponível de 3 a 26 de dezembro, inclusive, todos os anos, no fuso `America/Sao_Paulo`. A escolha não fica gravada entre visitas.
+- **Ateliê de caricaturas:** envia a imagem ao servidor Python, que encaminha a solicitação ao serviço de geração de imagens configurado. A pessoa pode escolher entre estilos visuais e, com consentimento explícito, publicar a arte no mural comunitário.
+- **Mural local e mural público:** a arte pode ser mantida no dispositivo ou compartilhada no mural público com legenda opcional e opção de remoção para quem publicou.
+- **Contato demonstrativo:** formulário de interesse por filhotes, apresentado como exemplo personalizável para um canil.
+- **Experiência responsiva:** interface em HTML, CSS e JavaScript nativos, com atenção especial a telas de celular.
 
-Instale Python 3.10 ou superior. Na raiz do projeto, crie e ative um ambiente virtual.
+## Tecnologias
 
-**Windows (PowerShell):**
+- **Frontend:** HTML, CSS e JavaScript nativos em `public/`.
+- **Backend:** Python (`server.py`), usando `http.server` e endpoints JSON.
+- **Persistência:** SQLite e arquivos de galeria sob o diretório `STUDIO_DATA_DIR` (por padrão `data/`).
+- **IA de imagem:** integração pelo servidor, sem expor a chave ao navegador.
+- **Testes:** `unittest` para o servidor e `node:test` para as ferramentas do frontend.
+
+## Começar no computador
+
+Requisitos: Python 3.10 ou superior e Node.js para rodar os testes JavaScript. Não é necessário `npm install`.
+
+### Windows (PowerShell)
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
+python server.py --host 127.0.0.1 --port 3000
 ```
 
-**macOS ou Linux:**
+### macOS ou Linux
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 cp .env.example .env
-```
-
-Abra `.env` e cole sua própria chave Gemini depois de `GEMINI_API_KEY=`. Crie a chave no Google AI Studio, conforme a documentação oficial do [Gemini API para geração de imagens](https://ai.google.dev/gemini-api/docs/image-generation). Nunca cole a chave em `public/`, `site.js`, capturas de tela, GitHub público ou mensagens para visitantes. O `.gitignore` exclui `.env` e `.venv`.
-
-`GEMINI_IMAGE_MODEL` é opcional. O padrão é `gemini-nano-banana-3`. O backend só comunica ao navegador se a geração está configurada; não devolve nem registra a chave.
-
-## Iniciar o site
-
-Com o ambiente virtual ativo, execute na raiz:
-
-**Windows:**
-
-```powershell
-python server.py --host 127.0.0.1 --port 3000
-```
-
-**macOS ou Linux:**
-
-```bash
 python3 server.py --host 127.0.0.1 --port 3000
 ```
 
-Abra `http://localhost:3000/` para a página principal e `http://localhost:3000/caricatura.html` para o ateliê. `http://localhost:3000/api/health` mostra apenas se o serviço está configurado. Deixe o terminal aberto. Para parar, pressione `Ctrl+C`.
+Abra `http://localhost:3000/` para a página inicial ou `http://localhost:3000/caricatura.html` para o Ateliê. O endpoint `http://localhost:3000/api/health` verifica se o backend está respondendo. Para encerrar o servidor, pressione `Ctrl+C` no terminal.
 
-Se a porta 3000 estiver ocupada, escolha outra, como 3001, e use o mesmo número nos endereços. Para uma prévia acessível na rede da sandbox, o comando usa `--host 0.0.0.0`; para seu computador pessoal, mantenha `127.0.0.1`.
+### Configurar a geração de imagens
 
-## Como funciona o ateliê
+A geração precisa de uma chave própria do Google Gemini. Coloque-a no arquivo `.env` local, na variável `GEMINI_API_KEY`, seguindo o exemplo em `.env.example`. O backend lê a chave no servidor; não a copie para arquivos em `public/`, JavaScript, capturas de tela ou para um repositório público. O `.gitignore` exclui `.env`, `.venv`, caches e `data/`.
 
-1. A pessoa escolhe uma foto dela com o dachshund — ou somente do pet — escolhe um dos 4 acabamentos (`urban`, `comic`, `storybook`, `neon`), pode escrever o nome do pet e uma legenda opcional (até 160 caracteres) e marca o consentimento antes do envio.
-2. O navegador reduz a imagem para envio. O servidor aceita JPEG, PNG ou WebP, valida o arquivo e não grava a foto original em disco.
-3. A chave fica somente no servidor Python. A foto é enviada em tempo real ao Gemini (`gemini-nano-banana-3`) para criar uma caricatura original, enquanto o Ecrã mostra a telemetria de geração ao vivo e depois libera o comparador interativo Antes & Depois.
-4. A caricatura gerada é guardada automaticamente no mural privado (IndexedDB) do navegador.
-5. Com consentimento explícito (automático ou após revisar a arte), a caricatura e sua legenda opcional são publicadas em `POST /api/gallery` (armazenadas em `data/public_gallery.db` + `data/gallery_uploads/`) para aparecer imediatamente no Ecrã Público ao vivo ao lado do console, no Mural Comunitário e no Mini Ecrã da página inicial. Quem publicou também recebe um token local para remover a própria arte em `DELETE /api/gallery/<id>`.
+A geração depende da disponibilidade e dos limites da conta Google configurada. Como chamadas de IA podem ter custo, monitore os limites e o uso dessa conta antes de disponibilizar a função publicamente.
 
-A foto original não é guardada pelo servidor, mas é transmitida ao Google Gemini após o consentimento explícito. Consulte os termos de privacidade do serviço Google que você usar. A geração depende da disponibilidade do modelo, da chave e dos limites da conta.
+## Dados e privacidade
 
-## Tema de Natal
+- A foto original enviada para criar uma caricatura é encaminhada ao serviço de IA configurado e não é gravada pelo backend deste projeto.
+- A publicação no mural público é uma ação separada e requer consentimento explícito. A arte, nome opcional e legenda ficam no armazenamento do servidor até serem removidos.
+- A galeria privada no navegador é armazenada localmente no dispositivo.
+- Os dados digitados no formulário de interesse são salvos pelo backend. Antes de usar o formulário em um negócio real, configure aviso de privacidade, canal seguro de acesso aos contatos e rotina de retenção/exclusão.
+- O nome, a data de nascimento e as informações exibidas no perfil de idade são tratados no dispositivo, exceto quando a pessoa decide compartilhar um link com esses dados.
+- O conteúdo sobre saúde e nutrição tem caráter informativo e não substitui orientação profissional veterinária.
 
-O visual clássico é o padrão. De 3 a 26 de dezembro, inclusive, todos os anos, no fuso `America/Sao_Paulo`, um controle opt-in aparece perto dos idiomas. Ele pode ser ligado ou desligado e não memoriza a escolha entre visitas. Fora desse período, o controle some. O servidor só acrescenta elementos natalinos à geração quando a opção está ativa e a data também está dentro da janela.
+## Testes
 
-## Testes e verificações
-
-Com Python e Node.js instalados, rode na raiz:
+Na raiz do projeto:
 
 ```bash
 python -m unittest discover -s tests -p 'test_*.py' -v
@@ -119,16 +86,26 @@ node --check public/portrait-studio.js
 node --test tests/*.test.cjs
 ```
 
-Não é necessário `npm install` ou um processo de build. Para checar rotas em execução, abra `/`, `/caricatura.html`, `/manus-routes.json` e `/api/health`.
+## Publicação e hospedagem
 
-## Publicação
+O projeto precisa de um ambiente que execute Python para oferecer o Ateliê e os endpoints da API; hospedagem somente de arquivos estáticos não executa `server.py`. Em Render, o serviço deve escutar em `0.0.0.0` e na porta fornecida pela variável `PORT`.
 
-Hospedagem estática sozinha não consegue executar `server.py` nem a rota `/api/generate`. Para manter a geração Gemini, publique o frontend e o backend Python em um host que execute Python e configure `GEMINI_API_KEY` como segredo do ambiente. Não publique uma chave dentro de JavaScript. Sem backend, as páginas editoriais continuam estáticas, mas a geração de imagens não funciona.
+**Importante sobre o plano gratuito:** serviços gratuitos podem suspender após períodos sem acesso, e o armazenamento local pode ser apagado em reinícios ou implantações. Isso significa que mural público e contatos mantidos apenas em SQLite local não devem ser tratados como armazenamento durável nesse plano. Para uma demonstração, isso pode ser aceitável; para uso real com dados, configure armazenamento persistente ou banco/armazenamento gerenciado e confirme previamente os custos do plano escolhido. Não foi incluída neste repositório nenhuma chave Gemini.
 
-## Privacidade do perfil de idade
+## Estrutura principal
 
-O nome e a data de nascimento do dachshund ficam no navegador se a pessoa escolher “Lembrar neste dispositivo”. Um link de perfil compartilhável inclui nome e data na URL somente após ação explícita. A ferramenta não substitui orientação veterinária.
+```text
+.
+├── server.py
+├── requirements.txt
+├── .env.example
+├── tests/
+└── public/
+    ├── index.html
+    ├── caricatura.html
+    ├── styles.css
+    ├── site.js
+    └── images/
+```
 
-## Arquivos de referência
-
-Consulte [ENTREGA.md](ENTREGA.md) para os links individuais dos códigos, imagens, testes e documentos; [architecture.md](architecture.md) para arquitetura e visual; e [research_notes.md](research_notes.md) para fontes registradas. Não há arquivo ZIP nesta entrega.
+Consulte [ENTREGA.md](ENTREGA.md) para o inventário dos arquivos e recursos, [architecture.md](architecture.md) para a arquitetura e [research_notes.md](research_notes.md) para as referências reunidas durante o desenvolvimento.
