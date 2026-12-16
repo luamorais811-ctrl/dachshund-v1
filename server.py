@@ -22,8 +22,14 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
+
+def env_value(name: str, default: str = "") -> str:
+    """Read an environment value, treating an empty value as the documented default."""
+    return (os.getenv(name) or "").strip() or default
+
+
 PUBLIC_DIR = ROOT / "public"
-DATA_DIR = Path(os.getenv("STUDIO_DATA_DIR", str(ROOT / "data")))
+DATA_DIR = Path(env_value("STUDIO_DATA_DIR", str(ROOT / "data")))
 GALLERY_DB = DATA_DIR / "public_gallery.db"
 GALLERY_UPLOADS_DIR = DATA_DIR / "gallery_uploads"
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
@@ -35,9 +41,9 @@ MAX_LEAD_NAME_CHARS = 64
 MAX_LEAD_CONTACT_CHARS = 40
 MAX_LEAD_CITY_CHARS = 64
 MAX_LEAD_MESSAGE_CHARS = 420
-RATE_LIMIT = int(os.getenv("STUDIO_RATE_LIMIT", "12"))
-GALLERY_POST_LIMIT = int(os.getenv("GALLERY_POST_LIMIT", "20"))
-LEAD_POST_LIMIT = int(os.getenv("LEAD_POST_LIMIT", "25"))
+RATE_LIMIT = int(env_value("STUDIO_RATE_LIMIT", "12"))
+GALLERY_POST_LIMIT = int(env_value("GALLERY_POST_LIMIT", "20"))
+LEAD_POST_LIMIT = int(env_value("LEAD_POST_LIMIT", "25"))
 RATE_WINDOW_SECONDS = 60 * 60
 TIME_ZONE = ZoneInfo("America/Sao_Paulo")
 
@@ -175,11 +181,11 @@ def allow_lead_post(client_id: str, now: float | None = None) -> bool:
 
 
 def _manus_image_configured() -> bool:
-    return bool(os.getenv("MANUS_API_URL", "").strip() and os.getenv("MANUS_API_KEY", "").strip())
+    return bool(env_value("MANUS_API_URL") and env_value("MANUS_API_KEY"))
 
 
 def _gemini_direct_configured() -> bool:
-    return bool(os.getenv("GEMINI_API_KEY", "").strip())
+    return bool(env_value("GEMINI_API_KEY"))
 
 
 def image_generation_available() -> bool:
@@ -191,9 +197,9 @@ def _generate_via_manus_image_service(
     mime_type: str,
     prompt: str,
 ) -> dict[str, str]:
-    api_url = os.getenv("MANUS_API_URL", "").strip().rstrip("/")
-    api_key = os.getenv("MANUS_API_KEY", "").strip()
-    model_enum = os.getenv("GEMINI_MANUS_MODEL", "MODEL_GEMINI_NANO_BANANA_3").strip()
+    api_url = env_value("MANUS_API_URL").rstrip("/")
+    api_key = env_value("MANUS_API_KEY")
+    model_enum = env_value("GEMINI_MANUS_MODEL", "MODEL_GEMINI_NANO_BANANA_3")
     payload: dict[str, object] = {
         "prompt": prompt,
         "originalImages": [{"b64Json": image_b64, "mimeType": mime_type}],
@@ -239,10 +245,10 @@ def _generate_via_google_gemini(
     mime_type: str,
     prompt: str,
 ) -> dict[str, str]:
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    api_key = env_value("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("gemini_not_configured")
-    model = os.getenv("GEMINI_IMAGE_MODEL", "gemini-nano-banana-3").strip()
+    model = env_value("GEMINI_IMAGE_MODEL", "gemini-nano-banana-3")
 
     from google import genai
     from google.genai import types
@@ -628,7 +634,7 @@ class DachshundHandler(SimpleHTTPRequestHandler):
                 {
                     "ready": True,
                     "imageGenerationAvailable": image_generation_available(),
-                    "engine": os.getenv("GEMINI_IMAGE_MODEL", "gemini-nano-banana-3"),
+                    "engine": env_value("GEMINI_IMAGE_MODEL", "gemini-nano-banana-3"),
                     "publicGalleryEnabled": True,
                     "publicGalleryCount": len(items),
                     "conciergeEnabled": True,
@@ -776,8 +782,8 @@ class DachshundHandler(SimpleHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description="Dachshund site, Gemini portrait server, and public showcase gallery")
-    parser.add_argument("--host", default=os.getenv("HOST", "0.0.0.0"))
-    parser.add_argument("--port", type=int, default=int(os.getenv("PORT", "3000")))
+    parser.add_argument("--host", default=env_value("HOST", "0.0.0.0"))
+    parser.add_argument("--port", type=int, default=int(env_value("PORT", "3000")))
     args = parser.parse_args()
     _ensure_gallery_storage()
     server = ThreadingHTTPServer((args.host, args.port), DachshundHandler)

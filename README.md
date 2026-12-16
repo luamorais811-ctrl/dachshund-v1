@@ -1,41 +1,108 @@
-# Dachshund — V1
+# Portal Canil Filhotes do Vale
 
-**Um projeto independente feito para celebrar a raça Dachshund e transformar curiosidade em experiências digitais.**
+Portal web demonstrativo para apresentar Dachshunds, orientar tutores e receber contatos de pessoas interessadas em filhotes. O projeto combina conteúdo editorial, ferramentas interativas e um fluxo de atendimento comercial personalizável para o canil.
 
-Dachshund — V1 reúne conteúdo sobre a raça, ferramentas úteis para tutores e uma experiência visual pensada para funcionar em português brasileiro, inglês e espanhol. A ideia é que a pessoa não apenas leia sobre seu cão: ela possa acompanhar etapas da vida, explorar cuidados e criar uma lembrança ilustrada com seu pet.
-
-Este projeto nasceu do desejo de aprender construindo. Cada tela, recurso e interação foi reunido para dar forma a uma experiência própria — acolhedora para quem ama Dachshunds e prática para quem quer conhecer melhor a raça.
-
+> **Nome do projeto:** Dachshund — V1
+> **Marca demonstrativa configurada:** Canil Filhotes do Vale
 > **Criadora:** Luana Morais de Almeida
 
-> **Projeto:** Dachshund — V1
+## 1. Visão geral e funcionalidades
 
-> **Canil demonstrativo:** Canil Filhotes do Vale (conteúdo fictício e personalizável)
+- **Concierge de Filhotes:** apresenta perfis demonstrativos de pelagem e disponibilidade. A pessoa pode pré-selecionar preferências, enviar uma consulta pelo formulário e continuar o atendimento pelo WhatsApp.
+- **Calculadora de Idade e Comportamento:** calcula a idade cronológica em dias, meses e anos e oferece informações educativas sobre etapas de vida e marcos mensais.
+- **Gerador de Caricaturas + Galeria ao Vivo:** envia uma foto ao backend, que solicita a criação de uma ilustração à API configurada. Com consentimento, a pessoa pode publicar a caricatura no mural público, usar legenda, compartilhar, baixar ou remover a própria publicação com o token recebido.
+- **Galeria privada no dispositivo:** mantém criações locais no navegador, separadas do mural público.
+- **Aba Royal Canin:** mostra opções de nutrição, links de redirecionamento e espaço para aplicação de cupom.
+- **Suporte multilíngue:** português brasileiro, inglês e espanhol.
+- **Botão flutuante de conversão:** leva a pessoa ao concierge de filhotes e ao atendimento do canil.
+- **Tema natalino opcional:** aparece entre 3 e 26 de dezembro, inclusive, no fuso `America/Sao_Paulo`. O tema clássico continua como padrão e a preferência natalina não persiste entre visitas.
+- **Layout responsivo:** inclui ajustes para navegação em celulares e telas maiores.
 
-## O que você encontra
+A calculadora e os textos de saúde têm caráter informativo e não substituem avaliação de médico-veterinário. Os cartões de ninhadas e as informações comerciais são demonstrativos; atualize-os antes de apresentar disponibilidade real.
 
-- **Conteúdo trilíngue:** navegação em português brasileiro, inglês e espanhol.
-- **Perfil de idade:** informa idade em dias, meses e anos e apresenta uma leitura educativa da fase do cão. A ferramenta não substitui avaliação veterinária.
-- **Conteúdo editorial:** páginas sobre características, variedade de pelagens, cuidados, coluna, alimentação e bem-estar.
-- **Tema sazonal opcional:** visual clássico como padrão; opção natalina disponível de 3 a 26 de dezembro, inclusive, todos os anos, no fuso `America/Sao_Paulo`. A escolha não fica gravada entre visitas.
-- **Ateliê de caricaturas:** envia a imagem ao servidor Python, que encaminha a solicitação ao serviço de geração de imagens configurado. A pessoa pode escolher entre estilos visuais e, com consentimento explícito, publicar a arte no mural comunitário.
-- **Mural local e mural público:** a arte pode ser mantida no dispositivo ou compartilhada no mural público com legenda opcional e opção de remoção para quem publicou.
-- **Contato demonstrativo:** formulário de interesse por filhotes, apresentado como exemplo personalizável para um canil.
-- **Experiência responsiva:** interface em HTML, CSS e JavaScript nativos, com atenção especial a telas de celular.
+## 2. Stack tecnológica
 
-## Tecnologias
+| Camada | Tecnologia |
+|---|---|
+| Interface | HTML5, CSS3 e JavaScript nativo |
+| Backend e APIs próprias | Python 3.10+ com `http.server` e `ThreadingHTTPServer` |
+| Geração de imagens | Google Gemini API pela biblioteca `google-genai`; integração Manus Image Service opcional |
+| Banco de dados | SQLite para mural público e consultas do concierge |
+| Arquivos de galeria | Sistema de arquivos sob `STUDIO_DATA_DIR` |
+| Testes | Python `unittest` e Node.js `node:test` |
 
-- **Frontend:** HTML, CSS e JavaScript nativos em `public/`.
-- **Backend:** Python (`server.py`), usando `http.server` e endpoints JSON.
-- **Persistência:** SQLite e arquivos de galeria sob o diretório `STUDIO_DATA_DIR` (por padrão `data/`).
-- **IA de imagem:** integração pelo servidor, sem expor a chave ao navegador.
-- **Testes:** `unittest` para o servidor e `node:test` para as ferramentas do frontend.
+Não há framework frontend, etapa de compilação nem `package.json`. O frontend é servido pelo próprio backend Python. A API Gemini é externa e pode ter limites ou cobrança conforme a conta e o modelo; consulte os termos e o painel de uso da conta antes de liberar o recurso ao público.
 
-## Começar no computador
+## 3. Estrutura de pastas
 
-Requisitos: Python 3.10 ou superior e Node.js para rodar os testes JavaScript. Não é necessário `npm install`.
+```text
+.
+├── server.py                    # Servidor web, endpoints, Gemini e persistência
+├── requirements.txt             # Dependências Python do backend
+├── .env.example                 # Modelo sem chaves secretas
+├── .gitignore                   # Exclui segredos, dados e caches
+├── tests/
+│   ├── test_studio_server.py    # Testes de API, galeria e validações
+│   ├── age-calculator.test.cjs  # Testes da calculadora
+│   └── seasonal-theme.test.cjs  # Testes do tema sazonal
+└── public/
+    ├── index.html               # Página, seções do canil e cartões de ninhadas
+    ├── caricatura.html          # Ateliê de caricaturas e galeria
+    ├── styles.css               # Estilos globais e responsivos
+    ├── site.js                  # Idiomas, dados do canil, WhatsApp e Royal Canin
+    ├── age-calculator.js        # Cálculo de idade
+    ├── age-profile.js           # Perfil e marcos da idade
+    ├── seasonal-theme.js       # Opção sazonal de Natal
+    ├── portrait-studio.js      # Fluxo visual de caricaturas e mural
+    ├── portrait-studio.css     # Estilos do Ateliê
+    └── images/                  # Imagens do portal, galeria e Ateliê
+```
+
+### Onde alterar informações comuns
+
+| Tarefa | Arquivo e local |
+|---|---|
+| Trocar fotos das ninhadas | Substitua as imagens em `public/images/` e atualize os caminhos/descrições nos cartões de `public/index.html`. Mantenha nomes de arquivo ou corrija o `src` correspondente. |
+| Alterar nome, cidade ou WhatsApp | Edite `KENNEL_BRAND` no início de `public/site.js`. Use somente dígitos no WhatsApp, com código do país e DDD. |
+| Atualizar status e detalhes das ninhadas | Edite os cartões e atributos `data-litter-*` em `public/index.html`; atualize também as traduções correspondentes em `public/site.js`. |
+| Alterar textos e traduções | Edite o HTML em `public/index.html` ou `public/caricatura.html` e atualize as traduções em `public/site.js`. Consulte também `public/portrait-studio.js` para textos exclusivos do Ateliê. |
+| Atualizar cupom ou links Royal Canin | Edite `NUTRITION_PARTNER` no início de `public/site.js`. O campo `suggestedCoupon` define o cupom sugerido; cada `products.*.url` define um destino. |
+| Alterar comportamento visual | Edite `public/styles.css` ou `public/portrait-studio.css`. |
+| Alterar validações e limites da API | Edite `server.py` e rode os testes Python. |
+
+Os dados demonstrativos em `public/index.html` não devem ser apresentados como disponibilidade real de filhotes. Substitua fotos apenas por imagens que você tem autorização para usar.
+
+## 4. Variáveis de ambiente
+
+Copie `.env.example` para `.env` no computador local. O exemplo deixa os campos sem valores secretos. Variáveis numéricas, de porta e de armazenamento têm valores padrão no servidor; deixe-as vazias para usar esses padrões.
+
+| Variável | Uso | Obrigatória? |
+|---|---|---|
+| `GEMINI_API_KEY` | Chave privada da Google Gemini API, usada pelo backend para gerar caricaturas. Obtenha no [Google AI Studio](https://aistudio.google.com/apikey). | Para gerar imagens via Gemini |
+| `GEMINI_IMAGE_MODEL` | Identificador do modelo de geração de imagem. Padrão do código: `gemini-nano-banana-3`. | Não |
+| `GEMINI_MANUS_MODEL` | Identificador do modelo no serviço Manus Image Service. | Não; somente com serviço Manus |
+| `MANUS_API_URL` | URL-base do serviço Manus Image Service. | Não; alternativa à Gemini direta |
+| `MANUS_API_KEY` | Token de acesso ao serviço Manus Image Service. | Não; somente com serviço Manus |
+| `STUDIO_DATA_DIR` | Pasta para o SQLite e os arquivos de caricaturas publicadas. Padrão local: `data/`. | Não |
+| `STUDIO_RATE_LIMIT` | Máximo de solicitações de geração por endereço IP em uma janela de uma hora. Padrão: `12`. | Não |
+| `GALLERY_POST_LIMIT` | Máximo de publicações de galeria por endereço IP em uma janela de uma hora. Padrão: `20`. | Não |
+| `LEAD_POST_LIMIT` | Máximo de consultas do concierge por endereço IP em uma janela de uma hora. Padrão: `25`. | Não |
+| `HOST` | Endereço de escuta do servidor. O padrão atual é `0.0.0.0`, necessário em serviços como Render. | Não |
+| `PORT` | Porta de escuta. Render define essa variável automaticamente; localmente, o padrão é `3000`. | Não |
+
+**Proteja as chaves:** não publique `.env`, não coloque segredos em arquivos de `public/` e não inclua chaves em commits. No Render, configure cada segredo na seção de variáveis de ambiente do serviço. Não use uma chave pessoal sem configurar limites de uso e monitoramento adequados.
+
+## 5. Como rodar localmente
+
+### Pré-requisitos
+
+- Python 3.10 ou superior.
+- Node.js 20 LTS recomendado para executar os testes JavaScript. Node não é necessário para servir o site.
+- Git e Visual Studio Code são recomendados para desenvolvimento.
 
 ### Windows (PowerShell)
+
+Na pasta raiz do projeto:
 
 ```powershell
 py -m venv .venv
@@ -55,57 +122,43 @@ cp .env.example .env
 python3 server.py --host 127.0.0.1 --port 3000
 ```
 
-Abra `http://localhost:3000/` para a página inicial ou `http://localhost:3000/caricatura.html` para o Ateliê. O endpoint `http://localhost:3000/api/health` verifica se o backend está respondendo. Para encerrar o servidor, pressione `Ctrl+C` no terminal.
+Se for testar a geração de caricaturas, edite `.env` e adicione a chave em `GEMINI_API_KEY`. Sem ela, as páginas e demais recursos continuam acessíveis, mas a geração de imagens retorna indisponibilidade de configuração.
 
-### Configurar a geração de imagens
+Acesse `http://localhost:3000/` e `http://localhost:3000/caricatura.html`. O endpoint `http://localhost:3000/api/health` verifica o backend. Pare o servidor com `Ctrl+C`.
 
-A geração precisa de uma chave própria do Google Gemini. Coloque-a no arquivo `.env` local, na variável `GEMINI_API_KEY`, seguindo o exemplo em `.env.example`. O backend lê a chave no servidor; não a copie para arquivos em `public/`, JavaScript, capturas de tela ou para um repositório público. O `.gitignore` exclui `.env`, `.venv`, caches e `data/`.
-
-A geração depende da disponibilidade e dos limites da conta Google configurada. Como chamadas de IA podem ter custo, monitore os limites e o uso dessa conta antes de disponibilizar a função publicamente.
-
-## Dados e privacidade
-
-- A foto original enviada para criar uma caricatura é encaminhada ao serviço de IA configurado e não é gravada pelo backend deste projeto.
-- A publicação no mural público é uma ação separada e requer consentimento explícito. A arte, nome opcional e legenda ficam no armazenamento do servidor até serem removidos.
-- A galeria privada no navegador é armazenada localmente no dispositivo.
-- Os dados digitados no formulário de interesse são salvos pelo backend. Antes de usar o formulário em um negócio real, configure aviso de privacidade, canal seguro de acesso aos contatos e rotina de retenção/exclusão.
-- O nome, a data de nascimento e as informações exibidas no perfil de idade são tratados no dispositivo, exceto quando a pessoa decide compartilhar um link com esses dados.
-- O conteúdo sobre saúde e nutrição tem caráter informativo e não substitui orientação profissional veterinária.
-
-## Testes
-
-Na raiz do projeto:
+### Rodar os testes
 
 ```bash
 python -m unittest discover -s tests -p 'test_*.py' -v
-node --check public/site.js
-node --check public/age-calculator.js
-node --check public/age-profile.js
-node --check public/seasonal-theme.js
-node --check public/portrait-studio.js
 node --test tests/*.test.cjs
 ```
 
-## Publicação e hospedagem
+## 6. Deploy no Render
 
-O projeto precisa de um ambiente que execute Python para oferecer o Ateliê e os endpoints da API; hospedagem somente de arquivos estáticos não executa `server.py`. Em Render, o serviço deve escutar em `0.0.0.0` e na porta fornecida pela variável `PORT`.
+Crie um **Web Service** conectado ao repositório GitHub. O projeto usa a raiz do repositório e executa o backend Python. Valores para copiar no formulário:
 
-**Importante sobre o plano gratuito:** serviços gratuitos podem suspender após períodos sem acesso, e o armazenamento local pode ser apagado em reinícios ou implantações. Isso significa que mural público e contatos mantidos apenas em SQLite local não devem ser tratados como armazenamento durável nesse plano. Para uma demonstração, isso pode ser aceitável; para uso real com dados, configure armazenamento persistente ou banco/armazenamento gerenciado e confirme previamente os custos do plano escolhido. Não foi incluída neste repositório nenhuma chave Gemini.
+- **Runtime:** Python 3.12 (compatível com a aplicação; não há dependência de Node para a execução).
+- **Root Directory:** deixar em branco, usando a raiz do repositório.
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `python server.py`
+- **Health Check Path:** `/api/health`
 
-## Estrutura principal
+O servidor usa `HOST=0.0.0.0` por padrão e lê a porta `PORT` fornecida pelo Render. Configure no painel, como variável secreta, `GEMINI_API_KEY` se quiser habilitar caricaturas. Para `GEMINI_IMAGE_MODEL`, use o modelo escolhido e habilitado na sua conta; o código tem um padrão caso o campo não seja configurado.
 
-```text
-.
-├── server.py
-├── requirements.txt
-├── .env.example
-├── tests/
-└── public/
-    ├── index.html
-    ├── caricatura.html
-    ├── styles.css
-    ├── site.js
-    └── images/
-```
+### Persistência e plano gratuito
 
-Consulte [ENTREGA.md](ENTREGA.md) para o inventário dos arquivos e recursos, [architecture.md](architecture.md) para a arquitetura e [research_notes.md](research_notes.md) para as referências reunidas durante o desenvolvimento.
+O aplicativo grava o mural público, as caricaturas publicadas e as consultas do concierge em SQLite e em arquivos locais. O disco efêmero de um serviço gratuito pode ser apagado durante reinícios, suspensões ou implantações; nesse plano, esses dados não são persistentes. O plano gratuito também pode suspender o serviço após inatividade. Use-o apenas para demonstração se puder aceitar essas limitações.
+
+Para conservar dados em produção, configure um disco persistente compatível com o serviço escolhido e defina `STUDIO_DATA_DIR` para o caminho montado, por exemplo `/var/data`. No Render, discos persistentes e certos serviços podem gerar cobrança. Confirme preço e condições diretamente no painel antes de selecionar plano pago ou anexar disco. Para maior escala, considere migrar SQLite e imagens para serviços gerenciados de banco e armazenamento.
+
+### Opção de VPS
+
+Em uma VPS Linux, instale Python 3.12, clone o repositório, crie um ambiente virtual e instale `requirements.txt`. Configure as variáveis secretas no serviço de sistema ou em arquivo de ambiente fora do repositório. Execute `python server.py` por um gerenciador de processos e coloque Nginx ou Caddy com HTTPS na frente do servidor. Configure `STUDIO_DATA_DIR` em armazenamento durável e faça cópias de segurança do banco e das imagens. A administração de atualizações, firewall, backups, HTTPS e monitoramento fica por conta de quem opera a VPS.
+
+## Segurança e privacidade
+
+- A chave Gemini fica no backend e nunca deve ser enviada ao navegador.
+- A foto enviada para geração é encaminhada à API de imagem configurada; o backend não grava a foto original.
+- Uma caricatura só é enviada ao mural público após consentimento explícito.
+- Formulários de interesse são salvos no armazenamento configurado. Antes do uso comercial, defina aviso de privacidade, controle de acesso e retenção desses dados.
+- A aplicação limita solicitações por endereço IP, mas esse controle em memória não substitui proteção contra abuso em produção.
