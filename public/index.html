@@ -13,14 +13,22 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
     <a class="brand" href="#inicio" aria-label="Dachshund — início"><span class="brand-mark" aria-hidden="true">d</span><span>Dachshund<span class="brand-dot">.</span></span></a>
     <nav class="main-nav" aria-label="Navegação principal">
-      <a href="#variedades">A raça</a><a href="#cuidados">Cuidados</a><a href="#saude">Saúde</a><a href="#artigos">Artigos</a>
+      <a href="#variedades">A raça</a><a href="#cores">Cores</a><a href="#cuidados">Cuidados</a><a href="#saude">Saúde</a><a href="#idade">Idade e fases</a><a href="/caricatura.html">Ateliê de retratos</a><a href="#artigos">Artigos</a>
     </nav>
-    <a class="header-cta" href="#filhotes">Seu primeiro dachshund <span aria-hidden="true">↗</span></a>
+    <a class="header-cta" href="#idade">Perfil do seu dachshund <span aria-hidden="true">↗</span></a>
+    <button class="seasonal-toggle" type="button" aria-pressed="false" aria-label="Ativar edição de Natal" hidden><span class="seasonal-toggle-icon" aria-hidden="true">✦</span><span class="seasonal-toggle-label">Natal</span></button>
+    <div class="language-control" role="group" aria-label="Idioma">
+      <button class="language-option is-active" type="button" data-locale="pt" aria-label="Português do Brasil" aria-pressed="true"><svg class="language-flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009b3a"/><path d="M12 1.7 22 8l-10 6.3L2 8z" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8 7.5c2.1-.6 4.3.1 6.1 1.2" fill="none" stroke="#fff" stroke-width=".65"/></svg><span>PT-BR</span></button>
+      <button class="language-option" type="button" data-locale="en" aria-label="English" aria-pressed="false"><svg class="language-flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#24477b"/><path d="M0 0l24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="M0 0l24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.6"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="2.3"/></svg><span>EN</span></button>
+      <button class="language-option" type="button" data-locale="es" aria-label="Español" aria-pressed="false"><svg class="language-flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#c8172c"/><rect y="4" width="24" height="8" fill="#f1c40f"/><circle cx="7" cy="8" r="1.25" fill="#bd2934"/><path d="M7 6.7v2.6" stroke="#f5d777" stroke-width=".55"/></svg><span>ES</span></button>
+    </div>
+    <select id="language-switch" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="pt">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select>
   </header>
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
@@ -30,7 +38,11 @@
         <p class="eyebrow light"><span class="eyebrow-line"></span> UM GUIA FEITO COM CARINHO</p>
         <h1 id="hero-title">Pequeno no tamanho.<br /><em>Gigante em personalidade.</em></h1>
         <p class="hero-intro">Tudo sobre o dachshund — suas variedades, seus cuidados e o jeito único de transformar qualquer casa em lar.</p>
-        <a class="button button-light" href="#variedades">Conheça a raça <span aria-hidden="true">→</span></a>
+        <div class="hero-actions">
+          <a class="button button-light hero-age-cta" href="#idade"><span>Descubra a idade do seu dachshund</span><span class="hero-cta-arrow" aria-hidden="true">↗</span></a>
+          <a class="hero-studio-cta" href="/caricatura.html"><span class="live-pulse-dot" aria-hidden="true"></span><span>Ateliê IA + Ecrã ao vivo</span><span aria-hidden="true">↗</span></a>
+          <a class="hero-secondary-cta" href="#variedades">Conheça a raça <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="hero-note"><span>TECKEL · DACHSHUND · SALSICHA</span><span>DESDE 1888, MAIS OU MENOS</span></div>
       <span class="hero-index">01 / 06</span>
@@ -50,15 +62,98 @@
       </div>
       <div class="variety-chips" aria-label="Tipos de pelagem"><a href="#artigos"><span class="coat-dot smooth"></span><span><b>Pelo curto</b><small>Clássico e brilhante</small></span><span class="chip-arrow">↗</span></a><a href="#artigos"><span class="coat-dot long"></span><span><b>Pelo longo</b><small>Elegante e sedoso</small></span><span class="chip-arrow">↗</span></a><a href="#artigos"><span class="coat-dot wire"></span><span><b>Pelo duro</b><small>Espirituoso e rústico</small></span><span class="chip-arrow">↗</span></a></div>
       <div class="size-guide"><span class="eyebrow">TAMBÉM EM TRÊS PORTES</span><p><b>Standard</b> · <b>Miniatura</b> · <b>Kaninchen</b></p><small>A classificação de porte segue padrões cinológicos próprios; critérios podem variar entre entidades.</small></div>
+      <figure class="editorial-cinema-band">
+        <img src="/images/studio/home-lifestyle-luxury.webp" alt="Três dachshunds em um sofá verde-floresta sob luz dourada" loading="lazy" onerror="this.src='/images/varieties.jpg'" />
+        <figcaption>
+          <span class="eyebrow light">ELEGÂNCIA EM TRÊS PELAGENS</span>
+          <strong>Cada pelagem, uma presença inesquecível.</strong>
+          <span>Pelo curto, pelo longo e pelo duro reunidos em um retrato de estúdio.</span>
+        </figcaption>
+      </figure>
     </section>
 
-    <section class="story-band" id="historia"><div class="story-inner"><div class="story-text"><p class="eyebrow light">UMA RAÇA COM RAÍZES</p><h2>Feito para a toca.<br /><em>Pronto para o sofá.</em></h2><p>O nome vem do alemão <i>Dachs</i> (texugo) e <i>Hund</i> (cão). Criado para farejar e acompanhar caçadores, o dachshund acabou encontrando uma missão igualmente importante: ser o centro das atenções da família.</p><a class="button button-outline" href="#artigos">Conheça sua história <span>→</span></a></div><div class="story-image"><img src="/images/adventure.jpg" alt="Dachshund explorando uma trilha na floresta" loading="lazy"/><span class="story-photo-tag">CURIOSO DESDE SEMPRE</span></div></div><span class="story-decor" aria-hidden="true">D</span></section>
+    <section class="story-band" id="historia"><div class="story-inner"><div class="story-text"><p class="eyebrow light">UMA RAÇA COM RAÍZES</p><h2>Feito para a toca.<br /><em>Pronto para o sofá.</em></h2><p>O nome vem do alemão Dachs (texugo) e Hund (cão). Criado para farejar e acompanhar caçadores, o dachshund acabou encontrando uma missão igualmente importante: ser o centro das atenções da família.</p><a class="button button-outline" href="#artigos">Conheça sua história <span>→</span></a></div><div class="story-image"><img src="/images/adventure.jpg" alt="Dachshund explorando uma trilha na floresta" loading="lazy"/><span class="story-photo-tag">CURIOSO DESDE SEMPRE</span></div></div><span class="story-decor" aria-hidden="true">D</span></section>
 
     <section class="care section-wrap" id="cuidados"><div class="care-image"><img src="/images/care.jpg" alt="Dachshund sendo escovado com cuidado em casa" loading="lazy"/><span class="image-vertical-label">CARINHO TAMBÉM É CUIDADO</span></div><div class="care-copy"><p class="eyebrow">ROTINA DE BEM-ESTAR</p><h2>Cuidar bem começa<br />por <em>conhecer.</em></h2><p>Uma vida feliz para o dachshund passa por pequenos hábitos: movimento na medida, atenção ao peso, escovação adequada e um lar preparado para seu corpinho tão especial.</p><div class="care-list"><a href="#artigos"><span>01</span><b>Higiene e pelagem</b><span>↗</span></a><a href="#artigos"><span>02</span><b>Alimentação equilibrada</b><span>↗</span></a><a href="#saude"><span>03</span><b>Movimento com segurança</b><span>↗</span></a></div><a class="text-link" href="#artigos">Ver todos os cuidados <span>↗</span></a></div></section>
 
     <section class="health section-wrap" id="saude"><div class="health-top"><div><p class="eyebrow">INFORMAÇÃO QUE FAZ BEM</p><h2>Saúde em primeiro <em>lugar.</em></h2></div><p>Conhecer as particularidades da raça ajuda a conversar melhor com seu veterinário e a cuidar com mais tranquilidade.</p></div><div class="health-cards"><article class="health-card"><span class="health-num">01</span><h3>Coluna protegida</h3><p>O corpo alongado pede atenção especial a saltos e escadas. Mantenha o peso saudável e converse com o veterinário sobre prevenção de problemas nos discos intervertebrais.</p><a href="#artigos" aria-label="Leia sobre coluna protegida">Saiba mais <span>↗</span></a></article><article class="health-card featured-health"><span class="health-num">02</span><h3>Check-ups em dia</h3><p>Consultas preventivas, vacinação e cuidados dentários ajudam a acompanhar cada fase da vida do seu companheiro.</p><a href="#artigos" aria-label="Leia sobre check-ups">Saiba mais <span>↗</span></a></article><article class="health-card"><span class="health-num">03</span><h3>Olhar atento</h3><p>Mudanças no apetite, energia ou comportamento merecem atenção. Na dúvida, o profissional certo é sempre o médico-veterinário.</p><a href="#artigos" aria-label="Leia sobre sinais de saúde">Saiba mais <span>↗</span></a></article></div><p class="health-disclaimer">Conteúdo educativo. Não substitui avaliação, diagnóstico ou orientação de um médico-veterinário.</p></section>
 
     <section class="puppy section-wrap" id="filhotes"><div class="puppy-copy"><p class="eyebrow">A FAMÍLIA VAI CRESCER?</p><h2>As primeiras patinhas<br />de uma <em>grande aventura.</em></h2><p>Receber um filhote é preparar a casa, a rotina e o coração. Um começo gentil ajuda o pequeno explorador a se sentir seguro desde o primeiro dia.</p><a class="button button-dark" href="#artigos">Guia do filhote <span>→</span></a><span class="puppy-scribble" aria-hidden="true">♡</span></div><div class="puppy-photo"><img src="/images/puppy.jpg" alt="Filhote de dachshund vermelho descansando em uma manta macia" loading="lazy"/><span class="puppy-photo-note">PEQUENINHO, JÁ CHEIO DE IDEIAS.</span></div></section>
+
+    <section class="portrait-promo section-wrap" id="retratos" aria-labelledby="portrait-promo-title">
+      <img class="portrait-promo-bg" src="/images/studio/home-studio-banner.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.src='/images/gallery/04.webp'" />
+      <div class="portrait-promo-copy">
+        <p class="promo-live-pill"><span class="live-pulse-dot" aria-hidden="true"></span><span>IA EM TEMPO REAL · ECRÃ PÚBLICO AO VIVO</span></p>
+        <h2 id="portrait-promo-title">Sua foto vira caricatura.<br /><em>Ao vivo no ecrã.</em></h2>
+        <p>Envie uma foto sua com seu dachshund — ou só do seu pet — crie uma arte em tempo real com Gemini Nano Banana 3 e exiba no Ecrã Público com legenda opcional.</p>
+        <div class="promo-actions">
+          <a class="button promo-gold-btn" href="/caricatura.html">Abrir Ateliê IA agora <span aria-hidden="true">↗</span></a>
+          <a class="promo-ghost-link" href="/caricatura.html#mural-publico">Ver ecrã público <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="portrait-promo-screen" aria-label="Prévia do Ecrã Público ao Vivo">
+        <div class="mini-screen-bezel">
+          <div class="mini-screen-top">
+            <span class="mini-screen-label"><span class="live-pulse-dot" aria-hidden="true"></span> ECRÃ PÚBLICO · AO VIVO</span>
+            <span class="mini-screen-count" id="home-screen-count">3 obras</span>
+          </div>
+          <a class="mini-screen-stage" href="/caricatura.html#mural-publico">
+            <img id="home-screen-img" src="/images/studio/style-urban.webp" alt="Caricatura em destaque no ecrã público" loading="lazy" onerror="this.src='/images/hero.jpg'" />
+            <div class="mini-screen-overlay">
+              <strong id="home-screen-title">Amora & Luana</strong>
+              <span id="home-screen-caption">Capa Urbana · Criada no Ateliê IA</span>
+            </div>
+          </a>
+          <div class="mini-screen-thumbs" id="home-screen-thumbs">
+            <button type="button" class="mini-thumb is-active" data-home-idx="0" aria-label="Caricatura 1"><img src="/images/studio/style-urban.webp" alt="" onerror="this.src='/images/hero.jpg'" /></button>
+            <button type="button" class="mini-thumb" data-home-idx="1" aria-label="Caricatura 2"><img src="/images/studio/style-comic.webp" alt="" onerror="this.src='/images/gallery/06.webp'" /></button>
+            <button type="button" class="mini-thumb" data-home-idx="2" aria-label="Caricatura 3"><img src="/images/studio/style-storybook.webp" alt="" onerror="this.src='/images/gallery/04.webp'" /></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="age-explorer" id="idade" aria-labelledby="age-title">
+      <div class="age-heading"><p class="eyebrow" id="age-eyebrow">PERFIL DO SEU DACHSHUND</p><h2 id="age-title">Cada fase tem seu próprio jeito de cuidar.</h2><p id="age-intro">Informe o nome e a data de nascimento para ver a idade cronológica e um foco educativo da fase atual.</p></div>
+      <div class="age-layout">
+        <form class="age-form-card" id="age-form" novalidate>
+          <h3 id="age-form-title">Quem é seu companheiro?</h3>
+          <label for="dog-name" id="age-name-label">Nome do dachshund</label>
+          <input id="dog-name" name="dogName" type="text" maxlength="40" autocomplete="off" required placeholder="Ex.: Amora" />
+          <label for="dog-birth" id="age-birth-label">Data de nascimento</label>
+          <div class="age-date-field"><input id="dog-birth" name="dogDob" type="date" required /></div>
+          <label class="age-remember"><input type="checkbox" id="age-remember" /><span id="age-remember-label">Lembrar neste dispositivo</span></label>
+          <p class="age-remember-note" id="age-remember-note">Opcional. O nome e a data ficam apenas neste navegador; desmarque para não salvar.</p>
+          <button class="age-submit" type="submit" id="age-submit">Ver idade e fase <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="age-result-card">
+          <div class="age-empty" id="age-empty"><span class="age-empty-mark" aria-hidden="true">d.</span><h3 id="age-empty-title">O perfil aparece aqui</h3><p id="age-empty-copy">Preencha os dois campos para calcular a idade em anos, meses e dias completos.</p></div>
+          <div class="age-output" id="age-output" aria-live="polite" hidden>
+            <p class="age-result-eyebrow" id="age-result-eyebrow">FASE DE VIDA</p>
+            <h3 class="age-result-name" id="age-result-name"></h3>
+            <p class="age-result-age" id="age-result-age"></p>
+            <p class="age-month-reference" id="age-month-reference"></p>
+            <p class="age-total-days" id="age-total-days"></p>
+            <div class="age-milestone" role="group" aria-labelledby="age-milestone-title">
+              <div><p class="age-milestone-label" id="age-milestone-title">Próximo marco mensal</p><p class="age-milestone-copy" id="age-milestone-copy"></p></div>
+              <div class="age-milestone-meter"><label for="age-milestone-progress" id="age-milestone-progress-label">Progresso até o próximo mês completo</label><div class="age-milestone-meter-row"><progress id="age-milestone-progress" max="100" value="0" aria-describedby="age-milestone-copy"></progress><span id="age-milestone-percent" aria-hidden="true">0%</span></div></div>
+            </div>
+            <div class="age-stage-block"><div class="age-stage-name" id="age-stage"></div><p id="age-stage-description"></p></div>
+            <ol class="age-stage-track" id="age-stage-track" aria-label="Etapas amplas da vida">
+              <li data-age-stage="puppy"><span>01</span><b class="age-stage-name">Filhote</b></li>
+              <li data-age-stage="youngAdult"><span>02</span><b class="age-stage-name">Jovem adulto</b></li>
+              <li data-age-stage="matureAdult"><span>03</span><b class="age-stage-name">Adulto maduro</b></li>
+            </ol>
+            <div class="age-focus"><p class="age-focus-label" id="age-focus-title">Foco educativo desta fase</p><h4 id="age-focus-heading"></h4><p id="age-focus-copy"></p></div>
+            <section class="age-stage-tips" aria-labelledby="age-stage-tips-title"><h4 id="age-stage-tips-title">Sugestões práticas para esta fase</h4><ul id="age-stage-tips"></ul></section>
+            <p class="age-variation" id="age-variation"></p><p class="age-senior-note" id="age-senior-note"></p>
+            <div class="age-share-block"><button class="age-share" type="button" id="age-share">Criar link para compartilhar</button><p id="age-share-privacy">O link inclui o nome e a data de nascimento no endereço. Compartilhe apenas com pessoas de confiança.</p><a class="age-share-open" id="age-share-open" href="#" target="_blank" rel="noopener noreferrer" aria-describedby="age-share-privacy" hidden></a><label for="age-share-url" id="age-share-link-label" hidden>Endereço do perfil</label><input id="age-share-url" type="url" aria-describedby="age-share-privacy" readonly hidden /></div>
+            <p class="age-status" id="age-status" role="status" aria-live="polite"></p>
+            <div class="age-sources"><h4 id="age-sources-title">Referências educativas</h4><ul><li><a data-age-source="aaha" href="https://www.aaha.org/resources/life-stage-canine-2019/canine-life-stage-definitions/" target="_blank" rel="noopener noreferrer">AAHA — fases da vida canina</a></li><li><a data-age-source="avma" href="https://www.avma.org/resources-tools/animal-health-and-welfare/socialization-dogs-and-cats" target="_blank" rel="noopener noreferrer">AVMA — socialização de cães e gatos</a></li><li><a data-age-source="ucDavis" href="https://healthtopics.vetmed.ucdavis.edu/health-topics/canine/puppy-socialization" target="_blank" rel="noopener noreferrer">UC Davis — socialização de filhotes</a></li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="articles section-wrap" id="artigos"><div class="section-heading articles-heading"><div><p class="eyebrow">CADERNO DE DESCOBERTAS</p><h2>Leia, aprenda, <em>ame mais.</em></h2></div><div class="article-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="article-search" type="search" placeholder="Buscar um assunto" aria-label="Buscar artigos" /></label><a class="text-link desktop-link" href="#newsletter">Todos os artigos <span>↗</span></a></div></div>
       <div class="filter-row" aria-label="Filtrar artigos"><button class="filter-button active" data-filter="todos">Tudo</button><button class="filter-button" data-filter="cuidados">Cuidados</button><button class="filter-button" data-filter="saude">Saúde</button><button class="filter-button" data-filter="comportamento">Comportamento</button><button class="filter-button" data-filter="filhotes">Filhotes</button></div>
@@ -69,9 +164,13 @@
         <article class="article-card" data-category="comportamento" data-title="temperamento comportamento dachshund farejar curiosidade"><a href="#sobre" class="article-image"><img src="/images/varieties.jpg" alt="Dachshunds atentos e curiosos" loading="lazy"/><span class="article-category">COMPORTAMENTO</span></a><div class="article-meta"><span>PERSONALIDADE</span><span>5 MIN DE LEITURA</span></div><h3><a href="#sobre">Curioso, esperto e determinado: entendendo o teckel</a></h3><a class="article-read" href="#sobre">Continuar lendo <span>↗</span></a></article>
       </div><p class="no-results" hidden>Nenhum artigo encontrado. Tente outra palavra ou categoria.</p></section>
 
-    <section class="newsletter" id="newsletter"><div class="newsletter-inner"><span class="newsletter-flower" aria-hidden="true">✳</span><p class="eyebrow light">UMA DOSE DE DACHSHUND NO SEU DIA</p><h2>Fique por dentro.<br /><em>Abanar de cauda garantido.</em></h2><p>Novos guias, histórias e descobertas direto na sua caixa de entrada.</p><form id="newsletter-form"><label class="visually-hidden" for="email">Seu e-mail</label><input id="email" type="email" placeholder="Seu melhor e-mail" required/><button type="submit">Quero receber <span>→</span></button></form><p class="form-message" id="form-message" aria-live="polite">Sem spam, só coisas boas. Cancele quando quiser.</p></div><div class="newsletter-doodle" aria-hidden="true">w<br />w<br />w</div></section>
+    <section class="newsletter" id="newsletter"><div class="newsletter-inner"><span class="newsletter-flower" aria-hidden="true">✳</span><p class="eyebrow light">UMA DOSE DE DACHSHUND NO SEU DIA</p><h2>Fique por dentro.<br /><em>Abanar de cauda garantido.</em></h2><p>Novos guias, histórias e descobertas direto na sua caixa de entrada.</p><form id="newsletter-form"><label class="visually-hidden" for="email">Seu e-mail</label><input id="email" type="email" placeholder="Seu melhor e-mail" required/><button type="submit">Quero receber <span>→</span></button></form><p class="form-message" id="form-message" aria-live="polite">Esta demonstração não envia seu endereço de e-mail.</p></div><div class="newsletter-doodle" aria-hidden="true">w<br />w<br />w</div></section>
   </main>
-  <footer class="site-footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">d</span><span>Dachshund<span class="brand-dot">.</span></span></a><p>Um guia independente para quem ama<br />cães compridos e histórias grandes.</p><div class="footer-links"><a href="#sobre">Sobre a raça</a><a href="#cuidados">Cuidados</a><a href="#saude">Saúde</a><a href="#artigos">Artigos</a></div><div class="footer-bottom"><span>FEITO COM CARINHO PARA QUEM TEM UM TECKEL NO CORAÇÃO.</span><a href="#inicio">VOLTAR AO TOPO ↑</a><span>© 2026 DACHSHUND.</span></div></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">d</span><span>Dachshund<span class="brand-dot">.</span></span></a><p>Um guia independente para quem ama<br />cães compridos e histórias grandes.</p><div class="footer-links"><a href="#sobre">Sobre a raça</a><a href="#cuidados">Cuidados</a><a href="#saude">Saúde</a><a href="#artigos">Artigos</a></div><div class="footer-bottom"><span>FEITO COM CARINHO PARA QUEM TEM UM TECKEL NO CORAÇÃO.</span><a href="#inicio">VOLTAR AO TOPO ↑</a><span>© 2026 DACHSHUND.</span></div><div class="creator-credit"><span>Desenvolvido por</span><a class="creator-credit-link" href="https://www.linkedin.com/in/luana-morais-almeida/" target="_blank" rel="noopener noreferrer" aria-label="Luana Morais de Almeida no LinkedIn"><span>Luana Morais de Almeida</span><svg class="linkedin-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.46H4.96V9.02h2.97v9.44ZM6.45 7.73a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.01 10.73h-2.97v-4.59c0-1.09-.02-2.49-1.52-2.49-1.52 0-1.75 1.19-1.75 2.41v4.67H9.25V9.02h2.85v1.29h.04c.4-.75 1.37-1.53 2.82-1.53 3.01 0 3.57 1.98 3.57 4.55v5.13Z"/></svg></a></div></footer>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Voltar ao topo" hidden>↑</button>
   <script src="/site.js" defer></script>
+  <script src="/seasonal-theme.js" defer></script>
+  <script src="/age-calculator.js" defer></script>
+  <script src="/age-profile.js" defer></script>
 </body>
 </html>

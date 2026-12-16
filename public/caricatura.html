@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1613" />
+  <meta name="description" content="Transforme uma foto sua com seu dachshund — ou só do seu pet — em uma caricatura em tempo real com IA Gemini e compartilhe no Ecrã Público." />
+  <title>Ateliê IA & Ecrã Público — Dachshund</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/images/dogmark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/portrait-studio.css" />
+</head>
+<body class="portrait-studio-page">
+  <a class="skip-link" href="#studio-main" data-i18n="skip">Pular para o conteúdo</a>
+
+  <header class="site-header studio-header">
+    <a class="brand" href="/" aria-label="Dachshund — início"><span class="brand-mark" aria-hidden="true">d</span><span>Dachshund<span class="brand-dot">.</span></span></a>
+    <nav class="studio-nav" aria-label="Navegação do ateliê">
+      <a href="/" data-i18n="backHome">Voltar ao guia</a>
+      <a href="#studio-workspace" data-i18n="navCreate">Criar agora</a>
+      <a href="#mural-publico" data-i18n="navPublicWall">Ecrã público</a>
+    </nav>
+    <button class="seasonal-toggle" type="button" aria-pressed="false" aria-label="Ativar edição de Natal" hidden><span class="seasonal-toggle-icon" aria-hidden="true">✦</span><span class="seasonal-toggle-label">Natal</span></button>
+    <div class="language-control" role="group" aria-label="Idioma" data-i18n-aria-label="languageLabel">
+      <button class="language-option" type="button" data-locale="pt" aria-label="Português do Brasil" aria-pressed="false"><svg class="language-flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009b3a"/><path d="M12 1.7 22 8l-10 6.3L2 8z" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/></svg><span>PT-BR</span></button>
+      <button class="language-option" type="button" data-locale="en" aria-label="English" aria-pressed="false"><svg class="language-flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#24477b"/><path d="M0 0l24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="M0 0l24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.6"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="2.3"/></svg><span>EN</span></button>
+      <button class="language-option" type="button" data-locale="es" aria-label="Español" aria-pressed="false"><svg class="language-flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#c8172c"/><rect y="4" width="24" height="8" fill="#f1c40f"/><circle cx="7" cy="8" r="1.25" fill="#bd2934"/></svg><span>ES</span></button>
+    </div>
+  </header>
+
+  <main id="studio-main" class="studio-main">
+    <section class="portrait-hero" aria-labelledby="studio-title">
+      <img class="portrait-hero-backdrop" src="/images/studio/studio-dark-stage.webp" alt="" aria-hidden="true" onerror="this.src='/images/hero.jpg'" />
+      <div class="portrait-hero-veil" aria-hidden="true"></div>
+
+      <div class="portrait-hero-inner">
+        <div class="portrait-hero-copy">
+          <div class="hero-status-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="enginePill">IA EM TEMPO REAL · GEMINI NANO BANANA 3</span>
+          </div>
+          <h1 id="studio-title" data-i18n="title">Sua foto vira arte.<br /><em>Em tempo real no ecrã.</em></h1>
+          <p class="portrait-hero-intro" data-i18n="intro">Envie uma foto sua com seu dachshund — ou só do seu pet — gere uma caricatura estilo capa urbana em segundos e exiba no Ecrã Público com legenda opcional.</p>
+          <div class="hero-cta-row">
+            <a class="studio-primary-link" href="#studio-workspace"><span data-i18n="start">Criar minha caricatura</span><span aria-hidden="true">↓</span></a>
+            <a class="studio-secondary-link" href="#mural-publico"><span data-i18n="seePublicScreen">Explorar ecrã público</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="hero-tech-specs" aria-label="Recursos do ateliê">
+            <li><strong>4</strong><span data-i18n="specStyles">estilos artísticos</span></li>
+            <li><strong>2K</strong><span data-i18n="specRealtime">geração em tempo real</span></li>
+            <li><strong id="hero-public-count">3</strong><span data-i18n="specPublic">artes no ecrã público</span></li>
+          </ul>
+          <p class="portrait-style-note" data-i18n="styleNote">Ilustração original inspirada em capas cinematográficas de jogos urbanos — sem logotipos, armas ou franquias registradas.</p>
+        </div>
+
+        <div class="portrait-hero-triptych" aria-hidden="true">
+          <figure class="triptych-card triptych-card-left">
+            <img src="/images/studio/style-comic.webp" alt="" onerror="this.src='/images/gallery/06.webp'" />
+            <figcaption data-i18n="styleComic">Quadrinhos Pop</figcaption>
+          </figure>
+          <figure class="triptych-card triptych-card-center">
+            <img src="/images/studio/style-urban.webp" alt="" onerror="this.src='/images/hero.jpg'" />
+            <figcaption data-i18n="styleUrban">Capa Urbana</figcaption>
+          </figure>
+          <figure class="triptych-card triptych-card-right">
+            <img src="/images/studio/style-storybook.webp" alt="" onerror="this.src='/images/gallery/04.webp'" />
+            <figcaption data-i18n="styleStorybook">Conto Ilustrado</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio-workspace" class="studio-workspace" aria-labelledby="workspace-title">
+      <div class="workspace-heading">
+        <div>
+          <p class="eyebrow" data-i18n="workspaceEyebrow">CONSOLE DE CRIAÇÃO + ECRÃ AO VIVO</p>
+          <h2 id="workspace-title" data-i18n="workspaceTitle">Crie ao lado.<br /><em>Veja brilhar no ecrã.</em></h2>
+        </div>
+        <p data-i18n="workspaceIntro">Envie sua foto com o pet ou somente do seu dachshund. Acompanhe a IA trabalhando em tempo real, compare o antes e depois e escolha se deseja publicar no Ecrã Público com legenda.</p>
+      </div>
+
+      <div class="studio-workspace-grid">
+        <!-- LEFT PANEL: CREATOR CONSOLE -->
+        <form class="studio-form" id="portrait-form" novalidate>
+          <div class="studio-card-heading">
+            <span class="studio-step">01</span>
+            <div>
+              <h3 data-i18n="uploadTitle">Console de criação</h3>
+              <p class="studio-card-subtitle" data-i18n="uploadSubtitle">Foto sua com o pet ou foto só do seu dachshund</p>
+            </div>
+          </div>
+
+          <label class="upload-zone" for="portrait-photo" id="upload-zone">
+            <span class="upload-icon" aria-hidden="true">＋</span>
+            <strong data-i18n="uploadPrompt">Toque ou arraste sua foto aqui</strong>
+            <small data-i18n="uploadHint">JPEG, PNG, WebP ou imagem do celular · Até 12 MB</small>
+            <input id="portrait-photo" name="photo" type="file" accept="image/*" required aria-describedby="upload-error" />
+          </label>
+          <p class="studio-status" id="upload-error" aria-live="polite"></p>
+
+          <div class="selected-photo" id="selected-photo" hidden>
+            <img id="photo-preview" alt="Prévia da foto escolhida" data-i18n-alt="photoPreviewAlt" />
+            <div class="selected-photo-meta">
+              <strong id="photo-filename"></strong>
+              <span data-i18n="photoReady">Pronta para o motor Gemini</span>
+            </div>
+            <button class="photo-clear" id="clear-photo" type="button" data-i18n="removePhoto">Trocar</button>
+          </div>
+
+          <fieldset class="style-selector-fieldset">
+            <legend class="studio-field-label" data-i18n="styleLabel">Escolha o acabamento artístico</legend>
+            <div class="style-cards" id="style-cards" role="radiogroup" aria-label="Acabamento artístico">
+              <button type="button" class="style-card is-selected" data-style="urban" role="radio" aria-checked="true">
+                <span class="style-swatch swatch-urban" aria-hidden="true"></span>
+                <strong data-i18n="styleUrban">Capa Urbana</strong>
+                <small data-i18n="styleUrbanDesc">Clima cinematográfico de jogo</small>
+              </button>
+              <button type="button" class="style-card" data-style="comic" role="radio" aria-checked="false">
+                <span class="style-swatch swatch-comic" aria-hidden="true"></span>
+                <strong data-i18n="styleComic">Quadrinhos Pop</strong>
+                <small data-i18n="styleComicDesc">Traço vibrante e meio-tom</small>
+              </button>
+              <button type="button" class="style-card" data-style="storybook" role="radio" aria-checked="false">
+                <span class="style-swatch swatch-storybook" aria-hidden="true"></span>
+                <strong data-i18n="styleStorybook">Conto Ilustrado</strong>
+                <small data-i18n="styleStorybookDesc">Luz dourada e pintura fina</small>
+              </button>
+              <button type="button" class="style-card" data-style="neon" role="radio" aria-checked="false">
+                <span class="style-swatch swatch-neon" aria-hidden="true"></span>
+                <strong data-i18n="styleNeon">Noite Neon</strong>
+                <small data-i18n="styleNeonDesc">Editorial futurista noturno</small>
+              </button>
+            </div>
+            <input type="hidden" id="portrait-style" name="style" value="urban" />
+          </fieldset>
+
+          <div class="studio-inputs-row">
+            <div>
+              <label class="studio-field-label" for="pet-name" data-i18n="petNameLabel">Nome do dachshund (opcional)</label>
+              <input class="studio-text-input" id="pet-name" name="petName" type="text" maxlength="36" autocomplete="off" placeholder="Ex.: Amora & Luana" data-i18n-placeholder="petNamePlaceholder" />
+            </div>
+            <div>
+              <div class="field-label-row">
+                <label class="studio-field-label" for="public-caption" data-i18n="captionLabel">Legenda para o ecrã (opcional)</label>
+                <span class="char-counter" id="caption-counter">0/160</span>
+              </div>
+              <textarea class="studio-textarea" id="public-caption" name="caption" rows="2" maxlength="160" placeholder="Ex.: Nosso pôr do sol favorito depois do passeio!" data-i18n-placeholder="captionPlaceholder"></textarea>
+            </div>
+          </div>
+
+          <div class="consent-stack">
+            <label class="studio-consent" for="photo-consent">
+              <input id="photo-consent" type="checkbox" required />
+              <span data-i18n="consent">Autorizo o envio temporário desta foto à IA Gemini para criar a caricatura. A foto original nunca é salva nem publicada.</span>
+            </label>
+            <label class="studio-consent studio-consent-public" for="auto-publish-consent">
+              <input id="auto-publish-consent" type="checkbox" />
+              <span data-i18n="autoPublishConsent">Publicar automaticamente a caricatura gerada no Ecrã Público geral (com minha legenda, se preenchida).</span>
+            </label>
+          </div>
+
+          <button class="studio-generate-button" type="submit" id="generate-button">
+            <span data-i18n="generate">Gerar caricatura em tempo real</span>
+            <span class="generate-spark" aria-hidden="true">✦</span>
+          </button>
+          <p class="studio-status studio-submit-status" id="generate-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- RIGHT PANEL: LIVE HARDWARE-STYLE INTERACTIVE SCREEN (ECRÃ) -->
+        <section class="studio-display-shell" aria-labelledby="screen-heading">
+          <div class="display-bezel">
+            <div class="display-topbar">
+              <div class="display-brand">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="screen-heading" data-i18n="displayTitle">ECRÃ AO VIVO · DACHSHUND STUDIO</span>
+              </div>
+              <div class="display-mode-tabs" role="tablist" aria-label="Modos do ecrã">
+                <button type="button" class="display-tab is-active" id="tab-public" role="tab" aria-selected="true" aria-controls="panel-public" data-i18n="tabPublic">Ecrã público</button>
+                <button type="button" class="display-tab" id="tab-live" role="tab" aria-selected="false" aria-controls="panel-live" data-i18n="tabLive">Minha criação</button>
+              </div>
+            </div>
+
+            <!-- MODE A: PUBLIC LIVE SCREEN -->
+            <div class="display-panel" id="panel-public" role="tabpanel" aria-labelledby="tab-public">
+              <div class="screen-stage" id="public-screen-stage">
+                <img id="screen-featured-image" src="/images/studio/style-urban.webp" alt="Caricatura em destaque no ecrã público" onerror="this.src='/images/hero.jpg'" />
+                <div class="screen-stage-gradient" aria-hidden="true"></div>
+
+                <div class="screen-top-badges">
+                  <span class="screen-badge" id="screen-origin-badge">VITRINE DO ATELIÊ</span>
+                  <span class="screen-badge screen-badge-style" id="screen-style-badge">CAPA URBANA</span>
+                </div>
+
+                <button type="button" class="screen-nav-arrow screen-prev" id="screen-prev" aria-label="Arte anterior" data-i18n-aria-label="previousImage">‹</button>
+                <button type="button" class="screen-nav-arrow screen-next" id="screen-next" aria-label="Próxima arte" data-i18n-aria-label="nextImage">›</button>
+
+                <div class="screen-caption-overlay">
+                  <div class="screen-caption-text">
+                    <h3 id="screen-featured-title">Amora · Pôr do sol urbano</h3>
+                    <p id="screen-featured-caption">Exemplo do Ateliê: envie sua foto ao lado e publique sua própria história aqui.</p>
+                  </div>
+                  <div class="screen-quick-actions">
+                    <button type="button" class="screen-chip-btn" id="screen-toggle-play" aria-label="Pausar apresentação automática" title="Play/Pause">❚❚</button>
+                    <button type="button" class="screen-chip-btn" id="screen-open-lightbox" data-i18n="expandBtn">Ampliar ↗</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="screen-filmstrip-bar">
+                <div class="filmstrip-header">
+                  <span data-i18n="filmstripLabel">NAVEGUE PELO ECRÃ PÚBLICO</span>
+                  <span class="filmstrip-counter" id="screen-counter">1 / 3</span>
+                </div>
+                <div class="screen-filmstrip" id="screen-filmstrip" aria-label="Miniaturas do ecrã público"></div>
+              </div>
+            </div>
+
+            <!-- MODE B: LIVE REAL-TIME AI GENERATION & BEFORE/AFTER STAGE -->
+            <div class="display-panel" id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden>
+              <!-- Idle / Empty state -->
+              <div class="live-empty" id="result-empty">
+                <span class="live-empty-ring" aria-hidden="true">✦</span>
+                <h3 data-i18n="liveIdleTitle">Motor Gemini pronto</h3>
+                <p data-i18n="resultEmpty">Escolha sua foto no console ao lado e toque em gerar. O processamento aparece aqui em tempo real com comparador Antes & Depois.</p>
+              </div>
+
+              <!-- Real-time Generating Pipeline View -->
+              <div class="live-generating" id="live-generating" hidden>
+                <div class="scan-frame">
+                  <img id="scan-source-image" alt="" />
+                  <div class="scan-beam" aria-hidden="true"></div>
+                  <div class="scan-hud">
+                    <span class="scan-badge"><span class="live-dot" aria-hidden="true"></span><span data-i18n="processingLabel">IA GERANDO EM TEMPO REAL</span></span>
+                    <span class="scan-timer" id="scan-timer">00:00s</span>
+                  </div>
+                </div>
+                <ol class="pipeline-steps" id="pipeline-steps">
+                  <li data-step="0" class="is-active"><span class="step-dot"></span><span data-i18n="pipeStep1">Otimizando retrato</span></li>
+                  <li data-step="1"><span class="step-dot"></span><span data-i18n="pipeStep2">Mapeando traços & pelagem</span></li>
+                  <li data-step="2"><span class="step-dot"></span><span data-i18n="pipeStep3">Ilustrando no Gemini</span></li>
+                  <li data-step="3"><span class="step-dot"></span><span data-i18n="pipeStep4">Acabamento de alta definição</span></li>
+                </ol>
+              </div>
+
+              <!-- Completed Result + Before/After Interactive Slider -->
+              <div class="live-result" id="result-figure" hidden>
+                <div class="compare-stage" id="compare-stage">
+                  <img class="compare-after" id="result-image" alt="Caricatura gerada" data-i18n-alt="resultAlt" />
+                  <div class="compare-before-wrap" id="compare-before-wrap">
+                    <img class="compare-before" id="compare-before-image" alt="" />
+                  </div>
+                  <div class="compare-divider" id="compare-divider" aria-hidden="true"><span>⇄</span></div>
+                  <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="0" aria-label="Comparar foto original e caricatura" />
+                  <span class="compare-pill compare-pill-left" data-i18n="beforeLabel">Original</span>
+                  <span class="compare-pill compare-pill-right" data-i18n="afterLabel">Caricatura IA</span>
+                </div>
+
+                <div class="live-result-bar">
+                  <div>
+                    <strong id="result-caption"></strong>
+                    <p class="live-result-meta" id="result-meta-caption"></p>
+                  </div>
+                  <div class="result-actions" id="result-actions">
+                    <button class="result-action-button" id="result-download" type="button"><span aria-hidden="true">↓</span><span data-i18n="saveImage">Salvar</span></button>
+                    <button class="result-action-button" id="result-share" type="button"><span aria-hidden="true">↗</span><span data-i18n="shareImage">Compartilhar</span></button>
+                  </div>
+                </div>
+
+                <!-- Explicit Public Publishing Card right inside the Live Screen -->
+                <div class="publish-box" id="publish-box">
+                  <div class="publish-box-head">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <strong data-i18n="publishBoxTitle">Exibir no Ecrã Público Geral</strong>
+                  </div>
+                  <div class="publish-box-controls" id="publish-controls">
+                    <input type="text" class="publish-caption-input" id="post-publish-caption" maxlength="160" placeholder="Escreva uma legenda opcional para todos verem..." data-i18n-placeholder="postCaptionPlaceholder" />
+                    <button type="button" class="publish-now-button" id="publish-now-button" data-i18n="publishNowBtn">Publicar no ecrã ✦</button>
+                  </div>
+                  <div class="publish-done-row" id="publish-done-row" hidden>
+                    <span data-i18n="publishedLiveBadge">✦ Publicada no Ecrã Público para todos verem</span>
+                    <button type="button" class="publish-view-btn" id="view-on-public-btn" data-i18n="viewOnPublicBtn">Ver no ecrã</button>
+                  </div>
+                  <p class="studio-status publish-status" id="publish-status" role="status" aria-live="polite"></p>
+                </div>
+
+                <p class="studio-result-footnote" data-i18n="resultFootnote">A caricatura também entra automaticamente no seu mural privado deste aparelho. Confira o resultado antes de publicar ou compartilhar.</p>
+              </div>
+            </div>
+          </div>
+          <div class="display-stand" aria-hidden="true"><span></span></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- FULL-WIDTH PUBLIC COMMUNITY WALL -->
+    <section id="mural-publico" class="public-wall-section" aria-labelledby="public-wall-title">
+      <div class="public-wall-head">
+        <div>
+          <p class="eyebrow" data-i18n="publicWallEyebrow">GALERIA PÚBLICA EM TEMPO REAL</p>
+          <h2 id="public-wall-title" data-i18n="publicWallTitle">Mural de todos os <em>dachshunds.</em></h2>
+          <p class="public-wall-intro" data-i18n="publicWallIntro">Veja todas as caricaturas publicadas pelos visitantes com seus pets e suas legendas. Passe o mouse para aproximar ou toque para abrir em tela cheia.</p>
+        </div>
+        <div class="public-wall-filters" id="public-wall-filters" role="group" aria-label="Filtrar por estilo">
+          <button type="button" class="wall-filter is-active" data-filter="all" data-i18n="filterAll">Todos</button>
+          <button type="button" class="wall-filter" data-filter="urban" data-i18n="styleUrban">Capa Urbana</button>
+          <button type="button" class="wall-filter" data-filter="comic" data-i18n="styleComic">Quadrinhos Pop</button>
+          <button type="button" class="wall-filter" data-filter="storybook" data-i18n="styleStorybook">Conto Ilustrado</button>
+          <button type="button" class="wall-filter" data-filter="neon" data-i18n="styleNeon">Noite Neon</button>
+        </div>
+      </div>
+
+      <div class="public-wall-grid" id="public-wall-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="studio-privacy-band" aria-label="Privacidade">
+      <span aria-hidden="true">⌂</span>
+      <p data-i18n="privacyBand">Privacidade transparente: a foto original enviada ao Gemini nunca é salva ou exposta. Somente a caricatura vai para o Ecrã Público quando você autoriza; você também pode apagar suas publicações pelo mesmo navegador.</p>
+    </section>
+  </main>
+
+  <button class="floating-mural-button" id="open-mural" type="button" aria-haspopup="dialog" aria-controls="mural-dialog">
+    <span class="mural-button-icon" aria-hidden="true">▧</span>
+    <span data-i18n="muralButton">Meu mural privado</span>
+    <span class="mural-count" id="mural-count">0</span>
+  </button>
+
+  <dialog class="mural-dialog" id="mural-dialog" aria-labelledby="mural-title">
+    <section class="mural-panel">
+      <header class="mural-panel-header">
+        <div>
+          <p class="eyebrow" data-i18n="muralEyebrow">GUARDADO NESTE APARELHO</p>
+          <h2 id="mural-title" data-i18n="muralTitle">Meu mural privado</h2>
+        </div>
+        <button class="icon-button" id="close-mural" type="button" aria-label="Fechar mural" data-i18n-aria-label="closeMural">×</button>
+      </header>
+      <p class="mural-intro" data-i18n="muralIntro">Todas as caricaturas que você gerou ficam salvas aqui neste navegador, mesmo que você não as publique no Ecrã Público.</p>
+      <div class="mural-empty" id="mural-empty"><span aria-hidden="true">✳</span><p data-i18n="muralEmpty">Seu mural privado está esperando a primeira aventura.</p></div>
+      <div class="mural-grid" id="mural-grid" aria-label="Caricaturas salvas" data-i18n-aria-label="muralGridLabel"></div>
+      <p class="studio-status mural-status" id="mural-status" role="status" aria-live="polite"></p>
+      <div class="mural-panel-footer">
+        <button class="mural-clear-button" id="clear-mural" type="button" data-i18n="clearMural">Apagar mural privado</button>
+        <span id="mural-storage-note" data-i18n="storageNote">Armazenado somente neste dispositivo.</span>
+      </div>
+    </section>
+  </dialog>
+
+  <dialog class="portrait-viewer" id="portrait-viewer" aria-labelledby="viewer-caption">
+    <div class="viewer-shell">
+      <header class="viewer-header">
+        <div>
+          <p id="viewer-caption"></p>
+          <small id="viewer-subcaption"></small>
+        </div>
+        <button class="icon-button viewer-close" id="close-viewer" type="button" aria-label="Fechar imagem" data-i18n-aria-label="closeViewer">×</button>
+      </header>
+      <div class="viewer-stage">
+        <button class="viewer-arrow viewer-previous" id="viewer-previous" type="button" aria-label="Imagem anterior" data-i18n-aria-label="previousImage">‹</button>
+        <img id="viewer-image" alt="Caricatura selecionada" data-i18n-alt="viewerAlt" />
+        <button class="viewer-arrow viewer-next" id="viewer-next" type="button" aria-label="Próxima imagem" data-i18n-aria-label="nextImage">›</button>
+      </div>
+      <div class="viewer-actions">
+        <button class="result-action-button" id="viewer-download" type="button"><span aria-hidden="true">↓</span><span data-i18n="saveImage">Salvar</span></button>
+        <button class="result-action-button result-share-button" id="viewer-share" type="button"><span aria-hidden="true">↗</span><span data-i18n="shareImage">Compartilhar</span></button>
+        <button class="result-action-button viewer-delete-btn" id="viewer-delete-public" type="button" hidden><span aria-hidden="true">×</span><span data-i18n="removePublicBtn">Remover do público</span></button>
+      </div>
+      <div class="viewer-thumbnails" id="viewer-thumbnails" aria-label="Selecionar imagem" data-i18n-aria-label="selectImage"></div>
+      <p class="studio-status viewer-status" id="viewer-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <footer class="site-footer studio-footer">
+    <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">d</span><span>Dachshund<span class="brand-dot">.</span></span></a>
+    <p data-i18n="footerCopy">Um estúdio de arte em tempo real para celebrar a vida com seu dachshund.</p>
+    <div class="creator-credit">
+      <span data-i18n="developedBy">Desenvolvido por</span>
+      <a class="creator-credit-link" href="https://www.linkedin.com/in/luana-morais-almeida/" target="_blank" rel="noopener noreferrer" aria-label="Luana Morais de Almeida no LinkedIn">
+        <span>Luana Morais de Almeida</span>
+        <svg class="linkedin-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.46H4.96V9.02h2.97v9.44ZM6.45 7.73a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.01 10.73h-2.97v-4.59c0-1.09-.02-2.49-1.52-2.49-1.52 0-1.75 1.19-1.75 2.41v4.67H9.25V9.02h2.85v1.29h.04c.4-.75 1.37-1.53 2.82-1.53 3.01 0 3.57 1.98 3.57 4.55v5.13Z"/></svg>
+      </a>
+    </div>
+    <div class="studio-footer-bottom">
+      <span>© 2026 DACHSHUND.</span>
+      <a href="/" data-i18n="backHome">Voltar ao guia</a>
+    </div>
+  </footer>
+
+  <script src="/portrait-studio.js" defer></script>
+  <script src="/seasonal-theme.js" defer></script>
+</body>
+</html>
